@@ -6,6 +6,7 @@ import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
 import './styles/main.css';
 import './styles/refinements.css';
+import './styles/responsive.css';
 import { initMotion } from './features/motion.js';
 import { auth, supabase } from './lib/supabase.js';
 import { safeNext, authError } from './lib/auth-core.js';
@@ -68,15 +69,26 @@ function onForm(selector, handler) {
 }
 const params = new URLSearchParams(location.search);
 const next = safeNext(params.get('next'));
+function setMenu(open) {
+  const button = $('.mobile-menu');
+  if (!button) return;
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+  $('#main-nav').dataset.open = String(open);
+}
 $('.mobile-menu')?.addEventListener('click', (event) => {
-  const expanded = event.currentTarget.getAttribute('aria-expanded') === 'true';
-  event.currentTarget.setAttribute('aria-expanded', String(!expanded));
-  event.currentTarget.setAttribute('aria-label', expanded ? 'Mở menu' : 'Đóng menu');
-  $('#main-nav').dataset.open = String(!expanded);
+  setMenu(event.currentTarget.getAttribute('aria-expanded') !== 'true');
 });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && $('#main-nav')?.dataset.open === 'true') $('.mobile-menu').click();
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || $('#main-nav')?.dataset.open !== 'true') return;
+  setMenu(false);
+  $('.mobile-menu').focus();
 });
+document.addEventListener('pointerdown', (event) => {
+  if (!event.target.closest('.site-header')) setMenu(false);
+});
+$$('#main-nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+window.matchMedia('(max-width: 1100px)').addEventListener('change', () => setMenu(false));
 $$('[data-toggle-password]').forEach((button) =>
   button.addEventListener('click', () => {
     const input = document.getElementById(button.dataset.togglePassword);

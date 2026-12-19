@@ -66,19 +66,20 @@ Các bảng `profiles`, `lab_sessions`, `contact_messages` đều có RLS theo `
 
 ## 5. Sửa code đúng chỗ
 
-| Muốn sửa                              | File                          |
-| ------------------------------------- | ----------------------------- |
-| Nội dung, section, thư viện trang     | `src/templates/pages.mjs`     |
-| Menu, footer, field, bảng dùng chung  | `src/templates/components.js` |
-| Tailwind, màu, bố cục gốc             | `src/styles/main.css`         |
-| Cỡ chữ, full width, hover, responsive | `src/styles/refinements.css`  |
-| Form, menu, theme, tải dữ liệu        | `src/main.js`                 |
-| Hiệu ứng cuộn                         | `src/features/motion.js`      |
-| Mô phỏng Vật lý                       | `src/features/physics.js`     |
-| Dữ liệu đóng góp                      | `src/features/donations.js`   |
-| Validate và API Auth                  | `src/lib/auth-core.js`        |
-| Kết nối Supabase                      | `src/lib/supabase.js`         |
-| Ảnh/icon                              | `public/assets/`              |
+| Muốn sửa                                     | File                          |
+| -------------------------------------------- | ----------------------------- |
+| Nội dung, section, thư viện trang            | `src/templates/pages.mjs`     |
+| Menu, footer, field, bảng dùng chung         | `src/templates/components.js` |
+| Tailwind, màu, bố cục gốc                    | `src/styles/main.css`         |
+| Cỡ chữ, full width, hover                    | `src/styles/refinements.css`  |
+| Điện thoại/tablet, breakpoint, thao tác chạm | `src/styles/responsive.css`   |
+| Form, menu, theme, tải dữ liệu               | `src/main.js`                 |
+| Hiệu ứng cuộn                                | `src/features/motion.js`      |
+| Mô phỏng Vật lý                              | `src/features/physics.js`     |
+| Dữ liệu đóng góp                             | `src/features/donations.js`   |
+| Validate và API Auth                         | `src/lib/auth-core.js`        |
+| Kết nối Supabase                             | `src/lib/supabase.js`         |
+| Ảnh/icon                                     | `public/assets/`              |
 
 `web/*.html` chứa sẵn nội dung để dễ đọc và được commit, nhưng là bản sinh. Sau khi sửa template chạy `npm run generate`. Không chỉ sửa `web/` vì build sẽ ghi đè. CSS/JS cập nhật nóng qua Vite. Thêm trang vào đối tượng `pages` trong template; Vite tự nhận toàn bộ HTML khi build. Thêm liên kết vào thư viện nếu cần.
 

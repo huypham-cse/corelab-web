@@ -15,6 +15,8 @@ Mở [Trang chủ](http://127.0.0.1:5173/) hoặc [Thư viện giao diện](http
 
 **Hướng dẫn từ đầu đến cuối:** [docs/HUONG-DAN.md](docs/HUONG-DAN.md).
 
+**Responsive và thiết bị:** [docs/RESPONSIVE.md](docs/RESPONSIVE.md).
+
 ## Cấu trúc repo
 
 ```text
@@ -25,7 +27,8 @@ corelab-web/
 │   ├── templates/          Nội dung trang và thành phần HTML dùng chung
 │   ├── styles/
 │   │   ├── main.css        Tailwind, token và bố cục ban đầu
-│   │   └── refinements.css Full width, chữ, responsive, hiệu ứng
+│   │   ├── refinements.css Full width, chữ, hiệu ứng
+│   │   └── responsive.css  Điện thoại, tablet, hướng ngang và thao tác chạm
 │   ├── lib/                Supabase client, cấu hình public, xử lý Auth
 │   └── features/           Chuyển động, mô phỏng Vật lý, dữ liệu đóng góp
 ├── public/assets/          Ảnh/icon gốc, được copy vào bản build
