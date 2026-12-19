@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Xác nhận tài khoản | CoreLab</title>
+    <title>Tham gia quỹ — Xác nhận | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
   <body>
@@ -19,33 +19,64 @@
           <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
           ><a href="./virtual-lab.html"
             ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html"
+          ><a href="./fund.html" aria-current="page"
             ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
           ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./account.html" aria-current="page"
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+          ><a href="./account.html"
             ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
           >
         </nav>
       </div>
     </header>
     <main id="main">
-      <section class="auth-page">
-        <div class="auth-art">
-          <img src="./assets/figma-139fdefdb4c1.png" alt="Không gian phòng thực hành" class="" />
-          <div class="auth-art-content">
-            <img src="./assets/figma-15b86ae8a08b.png" alt="CoreLab" class="" />
-            <h1>Khám phá khoa học.<br />Chạm vào thực nghiệm.</h1>
-            <p>Cùng CoreLab đưa phòng thí nghiệm Vật lý đến mọi người. Bắt đầu hành trình học tập của bạn hôm nay.</p>
+      <section class="donation-page" data-step="4">
+        <div class="donation-left">
+          <h1>CHUNG TAY GÓP QUỸ CÙNG CORELAB</h1>
+          <div class="donation-panel confirm-panel">
+            <ol class="donation-steps" aria-label="Các bước đóng góp">
+              <li class="">
+                <a href="./donate.html"><b>1</b><span>Số tiền</span></a>
+              </li>
+              <li class="">
+                <a href="./donate-information.html"><b>2</b><span>Thông tin</span></a>
+              </li>
+              <li class="">
+                <a href="./donate-payment.html"><b>3</b><span>Thanh toán</span></a>
+              </li>
+              <li class="active">
+                <a href="./donate-confirm.html" aria-current="step"><b>4</b><span>Xác nhận</span></a>
+              </li>
+            </ol>
+            <div class="confirmation"><button class="button" id="donation-confirm">Xác nhận</button></div>
           </div>
+          <p class="donation-disclaimer">Xác nhận thông tin mẫu; thao tác này không thực hiện thanh toán.</p>
+          <p class="form-status" id="donation-confirm-status" aria-live="polite"></p>
+          <div class="step-actions"><a class="button button-soft" href="./donate-payment.html">← Quay lại</a></div>
         </div>
-        <div class="auth-container">
-          <section class="auth-form">
-            <p class="eyebrow">XÁC THỰC CORELAB</p>
-            <h2>Xác nhận tài khoản</h2>
-            <p id="callback-status" role="status" aria-live="polite">Đang kiểm tra liên kết xác nhận…</p>
-            <a class="button" href="./login.html">Đăng nhập</a>
-          </section>
-        </div>
+        <aside class="donation-summary">
+          <h2>TÓM TẮT THÔNG TIN</h2>
+          <dl>
+            <div>
+              <dt>Người đóng góp</dt>
+              <dd data-summary="name"></dd>
+            </div>
+            <div>
+              <dt>Tư cách</dt>
+              <dd data-summary="type"></dd>
+            </div>
+            <div>
+              <dt>Ghi nhận</dt>
+              <dd data-summary="recognition"></dd>
+            </div>
+            <div>
+              <dt>Lời nhắn</dt>
+              <dd data-summary="message"></dd>
+            </div>
+          </dl>
+          <div class="donation-total"><b>TỔNG TIỀN</b><strong data-donation-total>500.000</strong></div>
+        </aside>
       </section>
     </main>
     <footer class="site-footer">
@@ -83,6 +114,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="../src/main.js"></script>
   </body>
 </html>

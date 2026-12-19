@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createAuthService, validateRegistration, safeNext, authError } from '../src/auth-core.js';
+import { createAuthService, validateRegistration, safeNext, authError } from '../src/lib/auth-core.js';
 const input = {
   fullName: '  Nguyen An  ',
   username: 'nguyen_an',

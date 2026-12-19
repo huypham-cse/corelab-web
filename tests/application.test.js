@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
-import { validAmount, sanitizeDonation } from '../src/donation-core.js';
-import { pendulumPeriod, projectileRange } from '../src/physics.js';
+import { validAmount, sanitizeDonation } from '../src/features/donations.js';
+import { pendulumPeriod, projectileRange } from '../src/features/physics.js';
 test('donation amount rejects invalid and out-of-range values', () => {
   for (const n of [0, -10, 999, 1.5, Infinity, NaN, 1e12, 'not a number']) assert.throws(() => validAmount(n));
   assert.equal(validAmount('500000'), 500000);
@@ -14,14 +14,14 @@ test('ideal physics models match established analytical values', () => {
   assert.ok(Math.abs(projectileRange(10, Math.PI / 4, 10) - 10) < 1e-10);
 });
 test('all static HTML page links and referenced original assets resolve', () => {
-  const files = readdirSync('.').filter((f) => f.endsWith('.html'));
+  const files = readdirSync('web').filter((f) => f.endsWith('.html'));
   assert.equal(files.length, 18);
   for (const file of files) {
-    const html = readFileSync(file, 'utf8');
+    const html = readFileSync('web/' + file, 'utf8');
     for (const match of html.matchAll(/(?:href|src)="\.\/([^"?#]+)[^" ]*"/g)) {
       const target = match[1];
       if (target.startsWith('assets/')) assert.ok(existsSync('public/' + target), `${file}: ${target}`);
-      else assert.ok(existsSync(target), `${file}: ${target}`);
+      else assert.ok(existsSync('web/' + target), `${file}: ${target}`);
     }
   }
 });

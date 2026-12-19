@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Lịch sử | CoreLab</title>
+    <title>Tham gia quỹ — Thanh toán | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
-  <body data-protected="history">
+  <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
       <div class="nav-inner">
@@ -19,49 +19,70 @@
           <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
           ><a href="./virtual-lab.html"
             ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html"
+          ><a href="./fund.html" aria-current="page"
             ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
           ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./account.html" aria-current="page"
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+          ><a href="./account.html"
             ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
           >
         </nav>
       </div>
     </header>
     <main id="main">
-      <div class="preview-banner" hidden>
-        Bản xem mẫu theo Figma. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a>
-      </div>
-      <div class="account-shell">
-        <aside class="account-sidebar">
-          <h2>QUẢN LÍ</h2>
-          <p>Tài khoản</p>
-          <a href="./account.html"><img src="./assets/figma-1242e54bf6c7.png" alt="" class="" />Thông tin tài khoản</a
-          ><a href="./transactions.html"><img src="./assets/figma-3bb040647d91.png" alt="" class="" />Giao dịch</a>
-          <p>Học tập</p>
-          <a href="./history.html" aria-current="page"
-            ><img src="./assets/figma-2a95ce01f360.png" alt="" class="" />Lịch sử</a
-          ><button class="signout" data-signout>Đăng xuất ↗</button>
-        </aside>
-        <section class="account-content">
-          <h1>Lịch sử</h1>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Thời gian</th>
-                  <th scope="col">TÊN</th>
-                  <th scope="col">CHI TIẾT</th>
-                </tr>
-              </thead>
-              <tbody id="history-rows"></tbody>
-            </table>
+      <section class="donation-page" data-step="3">
+        <div class="donation-left">
+          <h1>CHUNG TAY GÓP QUỸ CÙNG CORELAB</h1>
+          <div class="donation-panel">
+            <ol class="donation-steps" aria-label="Các bước đóng góp">
+              <li class="">
+                <a href="./donate.html"><b>1</b><span>Số tiền</span></a>
+              </li>
+              <li class="">
+                <a href="./donate-information.html"><b>2</b><span>Thông tin</span></a>
+              </li>
+              <li class="active">
+                <a href="./donate-payment.html" aria-current="step"><b>3</b><span>Thanh toán</span></a>
+              </li>
+              <li class="">
+                <a href="./donate-confirm.html"><b>4</b><span>Xác nhận</span></a>
+              </li>
+            </ol>
+            <div class="payment-content">
+              <div class="qr-placeholder">Mã QR</div>
+              <p>Thông tin chuyển khoản sẽ được hiển thị khi quỹ kết nối đơn vị thanh toán.</p>
+            </div>
           </div>
-          <p class="empty-state" id="history-empty" hidden>
-            Bạn chưa thực hiện thí nghiệm nào. <a class="underline" href="./virtual-lab.html">Khám phá Virtual Lab</a>
-          </p>
-        </section>
-      </div>
+          <p class="donation-disclaimer">Thanh toán trực tuyến chưa được kích hoạt.</p>
+          <div class="step-actions">
+            <a class="button button-soft" href="./donate-information.html">← Quay lại</a
+            ><a class="button" href="./donate-confirm.html">Xem xác nhận mẫu →</a>
+          </div>
+        </div>
+        <aside class="donation-summary">
+          <h2>TÓM TẮT THÔNG TIN</h2>
+          <dl>
+            <div>
+              <dt>Người đóng góp</dt>
+              <dd data-summary="name"></dd>
+            </div>
+            <div>
+              <dt>Tư cách</dt>
+              <dd data-summary="type"></dd>
+            </div>
+            <div>
+              <dt>Ghi nhận</dt>
+              <dd data-summary="recognition"></dd>
+            </div>
+            <div>
+              <dt>Lời nhắn</dt>
+              <dd data-summary="message"></dd>
+            </div>
+          </dl>
+          <div class="donation-total"><b>TỔNG TIỀN</b><strong data-donation-total>500.000</strong></div>
+        </aside>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="footer-grid">
@@ -98,6 +119,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="../src/main.js"></script>
   </body>
 </html>

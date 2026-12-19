@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Tham gia quỹ — Xác nhận | CoreLab</title>
+    <title>Tham gia quỹ — Thông tin | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
   <body>
@@ -22,6 +22,8 @@
           ><a href="./fund.html" aria-current="page"
             ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
           ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
           ><a href="./account.html"
             ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
           >
@@ -29,29 +31,65 @@
       </div>
     </header>
     <main id="main">
-      <section class="donation-page" data-step="4">
+      <section class="donation-page donation-information" data-step="2">
         <div class="donation-left">
           <h1>CHUNG TAY GÓP QUỸ CÙNG CORELAB</h1>
-          <div class="donation-panel confirm-panel">
+          <div class="donation-panel">
             <ol class="donation-steps" aria-label="Các bước đóng góp">
               <li class="">
                 <a href="./donate.html"><b>1</b><span>Số tiền</span></a>
               </li>
-              <li class="">
-                <a href="./donate-information.html"><b>2</b><span>Thông tin</span></a>
+              <li class="active">
+                <a href="./donate-information.html" aria-current="step"><b>2</b><span>Thông tin</span></a>
               </li>
               <li class="">
                 <a href="./donate-payment.html"><b>3</b><span>Thanh toán</span></a>
               </li>
-              <li class="active">
-                <a href="./donate-confirm.html" aria-current="step"><b>4</b><span>Xác nhận</span></a>
+              <li class="">
+                <a href="./donate-confirm.html"><b>4</b><span>Xác nhận</span></a>
               </li>
             </ol>
-            <div class="confirmation"><button class="button" id="donation-confirm">Xác nhận</button></div>
+            <form id="donation-information" class="donation-info-form">
+              <label class="checkbox company-field"
+                ><input name="company" type="checkbox" />Doanh nghiệp, tổ chức đóng góp</label
+              ><label class="field" for="donor-name"
+                ><span>Họ và tên</span
+                ><input
+                  id="donor-name"
+                  name="donor-name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  maxlength="120" /></label
+              ><label class="field" for="donor-phone"
+                ><span>Số điện thoại</span
+                ><input id="donor-phone" name="donor-phone" type="tel" autocomplete="tel" maxlength="24" /></label
+              ><label class="field" for="donor-email"
+                ><span>Gmail</span
+                ><input id="donor-email" name="donor-email" type="email" required autocomplete="email" maxlength="254"
+              /></label>
+              <div></div>
+              <label class="field message-field" for="donor-message"
+                ><span>Lời nhắn</span><textarea id="donor-message" name="message" maxlength="1000"></textarea></label
+              ><label class="checkbox"
+                ><input name="anonymous" type="checkbox" /><span
+                  >Tôi muốn khoản đóng góp được ghi nhận ẩn danh.<small class="block font-light text-xs mt-1"
+                    >Khoản đóng góp vẫn được ghi nhận đầy đủ, chỉ không nêu tên.</small
+                  ></span
+                ></label
+              ><label class="checkbox"
+                ><input name="updates" type="checkbox" /><span
+                  >Tôi đồng ý nhận thông tin về các chương trình, hoạt động và cơ hội đóng góp cho Đại học trong tương
+                  lai.</span
+                ></label
+              >
+              <p class="form-status" aria-live="polite"></p>
+            </form>
           </div>
-          <p class="donation-disclaimer">Xác nhận thông tin mẫu; thao tác này không thực hiện thanh toán.</p>
-          <p class="form-status" id="donation-confirm-status" aria-live="polite"></p>
-          <div class="step-actions"><a class="button button-soft" href="./donate-payment.html">← Quay lại</a></div>
+          <div class="step-actions">
+            <a class="button button-soft" href="./donate.html">← Quay lại</a
+            ><button class="button" type="submit" form="donation-information">Tiếp tục →</button>
+          </div>
         </div>
         <aside class="donation-summary">
           <h2>TÓM TẮT THÔNG TIN</h2>
@@ -112,6 +150,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="../src/main.js"></script>
   </body>
 </html>

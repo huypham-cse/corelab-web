@@ -4,10 +4,12 @@ import '@fontsource/be-vietnam-pro/300.css';
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
-import './styles.css';
-import { auth, supabase } from './supabase.js';
-import { safeNext, authError } from './auth-core.js';
-import { defaultDonation, validAmount, sanitizeDonation } from './donation-core.js';
+import './styles/main.css';
+import './styles/refinements.css';
+import { initMotion } from './features/motion.js';
+import { auth, supabase } from './lib/supabase.js';
+import { safeNext, authError } from './lib/auth-core.js';
+import { defaultDonation, validAmount, sanitizeDonation } from './features/donations.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -261,14 +263,12 @@ onForm('#contact-form', async (data, form) => {
     $('.form-status', form).append(a);
     return;
   }
-  const { error } = await supabase
-    .from('contact_messages')
-    .insert({
-      user_id: user.id,
-      full_name: data.get('contact-name').trim(),
-      email: data.get('contact-email').trim(),
-      message: data.get('message').trim(),
-    });
+  const { error } = await supabase.from('contact_messages').insert({
+    user_id: user.id,
+    full_name: data.get('contact-name').trim(),
+    email: data.get('contact-email').trim(),
+    message: data.get('message').trim(),
+  });
   if (error) throw error;
   status(form, 'Đã gửi thông tin. Cảm ơn bạn đã liên hệ CoreLab.');
   form.reset();
@@ -465,4 +465,6 @@ async function labStart() {
 }
 labStart();
 if ($('#physics-canvas'))
-  import('./physics.js').then(({ initPhysics }) => initPhysics({ readStorage, saveStorage, toast }));
+  import('./features/physics.js').then(({ initPhysics }) => initPhysics({ readStorage, saveStorage, toast }));
+
+initMotion();

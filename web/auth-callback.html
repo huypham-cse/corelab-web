@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Quỹ CoreLab | CoreLab</title>
+    <title>Xác nhận tài khoản | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
   <body>
@@ -19,75 +19,36 @@
           <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
           ><a href="./virtual-lab.html"
             ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html" aria-current="page"
+          ><a href="./fund.html"
             ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
           ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./account.html"
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+          ><a href="./account.html" aria-current="page"
             ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
           >
         </nav>
       </div>
     </header>
     <main id="main">
-      <section class="hero" aria-label="Phòng thí nghiệm CoreLab">
-        <img
-          src="./assets/figma-8f4d7e03a825.png"
-          alt="Bàn thực hành Vật lý với thiết bị đo, máy hiện sóng và con lắc"
-          class="hero-background"
-          fetchpriority="high"
-        /><img
-          src="./assets/figma-15b86ae8a08b.png"
-          alt="CoreLab — Bring Physics Experiment to Everyone"
-          class="hero-neon"
-        />
+      <section class="auth-page">
+        <div class="auth-art">
+          <img src="./assets/figma-139fdefdb4c1.png" alt="Không gian phòng thực hành" class="" />
+          <div class="auth-art-content">
+            <img src="./assets/figma-15b86ae8a08b.png" alt="CoreLab" class="" />
+            <h1>Khám phá khoa học.<br />Chạm vào thực nghiệm.</h1>
+            <p>Cùng CoreLab đưa phòng thí nghiệm Vật lý đến mọi người. Bắt đầu hành trình học tập của bạn hôm nay.</p>
+          </div>
+        </div>
+        <div class="auth-container">
+          <section class="auth-form">
+            <p class="eyebrow">XÁC THỰC CORELAB</p>
+            <h2>Xác nhận tài khoản</h2>
+            <p id="callback-status" role="status" aria-live="polite">Đang kiểm tra liên kết xác nhận…</p>
+            <a class="button" href="./login.html">Đăng nhập</a>
+          </section>
+        </div>
       </section>
-      <div class="fund-main">
-        <section class="fund-panel" aria-labelledby="fund-title">
-          <h1 id="fund-title">BẢNG SAO KÊ GÂY QUỸ</h1>
-          <div class="fund-metrics">
-            <div><span>Đã huy động:</span><strong>15.000.000 đ</strong></div>
-            <p>Mục tiêu: <b>30.000.000 đ</b></p>
-          </div>
-          <div class="progress-caption">50%</div>
-          <div
-            class="progress"
-            role="progressbar"
-            aria-label="Tiến độ gây quỹ"
-            aria-valuenow="50"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <span></span>
-          </div>
-          <div class="donor-table">
-            <div class="donor-head">
-              <button data-sort-donors>THỐNG KÊ <span>▾</span></button><strong>LỜI NHẮN <span>▾</span></strong>
-            </div>
-            <div id="donor-rows">
-              <div class="donor-row">
-                <div><b>Mã Thế Kiệt</b><small>19/11/2026 19:00:00</small></div>
-                <strong>+ 2.000.000 đ</strong>
-                <p>Chúc các bạn thành công nha</p>
-              </div>
-              <div class="donor-row">
-                <div><b>Phạm Hoàng Kim Anh</b><small>19/11/2026 19:00:00</small></div>
-                <strong>+ 2.000.000 đ</strong>
-                <p>Mình góp quỹ một tí nè</p>
-              </div>
-              <div class="donor-row">
-                <div><b>Phạm Huỳnh Gia Huy</b><small>19/11/2026 19:00:00</small></div>
-                <strong>+ 2.000.000 đ</strong>
-                <p>Chung tay gây quỹ</p>
-              </div>
-            </div>
-          </div>
-          <div class="fund-actions">
-            <button class="button" data-more-donors>Xem thêm</button
-            ><a class="button button-soft" href="./donate.html">Tham gia</a>
-          </div>
-        </section>
-        <p class="fund-note">Số liệu minh họa theo thiết kế Figma.</p>
-      </div>
     </main>
     <footer class="site-footer">
       <div class="footer-grid">
@@ -124,6 +85,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="../src/main.js"></script>
   </body>
 </html>

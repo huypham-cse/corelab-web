@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Đăng nhập | CoreLab</title>
+    <title>Đăng ký | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
   <body>
@@ -22,6 +22,8 @@
           ><a href="./fund.html"
             ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
           ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
           ><a href="./account.html" aria-current="page"
             ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
           >
@@ -39,11 +41,32 @@
           </div>
         </div>
         <div class="auth-container">
-          <form id="login-form" class="auth-form">
-            <p class="eyebrow">CHÀO MỪNG TRỞ LẠI</p>
-            <h2>Đăng nhập</h2>
-            <p>Tiếp tục hành trình thực nghiệm của bạn.</p>
-            <label class="field" for="email"
+          <form id="register-form" class="auth-form">
+            <p class="eyebrow">CỘNG ĐỒNG CORELAB</p>
+            <h2>Tạo tài khoản</h2>
+            <p>Một tài khoản, vô vàn cơ hội khám phá.</p>
+            <label class="field" for="full-name"
+              ><span>Họ và tên</span
+              ><input
+                id="full-name"
+                name="full-name"
+                type="text"
+                required
+                autocomplete="name"
+                minlength="2"
+                maxlength="120" /></label
+            ><label class="field" for="username"
+              ><span>Tên tài khoản</span
+              ><input
+                id="username"
+                name="username"
+                type="text"
+                required
+                autocomplete="username"
+                pattern="[a-zA-Z0-9_]{3,30}"
+                title="Từ 3–30 chữ cái không dấu, số hoặc dấu gạch dưới"
+                maxlength="30" /></label
+            ><label class="field" for="email"
               ><span>Email</span
               ><input id="email" name="email" type="email" required autocomplete="email" maxlength="254"
             /></label>
@@ -57,7 +80,7 @@
                   required
                   minlength="8"
                   maxlength="128"
-                  autocomplete="current-password" /></label
+                  autocomplete="new-password" /></label
               ><button
                 type="button"
                 class="toggle-password"
@@ -68,12 +91,33 @@
                 Hiện
               </button>
             </div>
-            <div class="auth-links">
-              <span>Kết nối cùng CoreLab</span><a href="./forgot-password.html">Quên mật khẩu?</a>
+            <div class="password-wrap">
+              <label class="field" for="confirm-password"
+                ><span>Nhập lại mật khẩu</span
+                ><input
+                  id="confirm-password"
+                  name="confirm-password"
+                  type="password"
+                  required
+                  minlength="8"
+                  maxlength="128"
+                  autocomplete="new-password" /></label
+              ><button
+                type="button"
+                class="toggle-password"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+                data-toggle-password="confirm-password"
+              >
+                Hiện
+              </button>
             </div>
+            <p class="text-xs leading-relaxed">
+              Mật khẩu từ 8 ký tự. Sau khi đăng ký, kiểm tra email để xác nhận tài khoản.
+            </p>
             <p class="form-status" role="status" aria-live="polite"></p>
-            <button class="button" type="submit">Đăng nhập →</button>
-            <p class="auth-switch">Chưa có tài khoản? <a href="./register.html">Đăng ký ngay</a></p>
+            <button class="button" type="submit">Đăng ký →</button>
+            <p class="auth-switch">Đã có tài khoản? <a href="./login.html">Đăng nhập</a></p>
           </form>
         </div>
       </section>
@@ -113,6 +157,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="../src/main.js"></script>
   </body>
 </html>

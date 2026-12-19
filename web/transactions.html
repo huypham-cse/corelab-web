@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Liên hệ | CoreLab</title>
+    <title>Giao dịch | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
-  <body>
+  <body data-protected="transactions">
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
       <div class="nav-inner">
@@ -21,67 +21,36 @@
             ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
           ><a href="./fund.html"
             ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
-          ><a href="./contact.html" aria-current="page"
-            ><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./account.html"
+          ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+          ><a href="./account.html" aria-current="page"
             ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
           >
         </nav>
       </div>
     </header>
     <main id="main">
-      <section class="hero" aria-label="Phòng thí nghiệm CoreLab">
-        <img
-          src="./assets/figma-8f4d7e03a825.png"
-          alt="Bàn thực hành Vật lý với thiết bị đo, máy hiện sóng và con lắc"
-          class="hero-background"
-          fetchpriority="high"
-        /><img
-          src="./assets/figma-15b86ae8a08b.png"
-          alt="CoreLab — Bring Physics Experiment to Everyone"
-          class="hero-neon"
-        />
-      </section>
-      <section class="contact-section">
-        <div class="contact-details">
-          <h1>LIÊN HỆ</h1>
-          <dl>
-            <dt>Số điện thoại</dt>
-            <dd>012345678</dd>
-            <dt>Gmail</dt>
-            <dd>abc@gmail.com</dd>
-            <dt>Số điện thoại</dt>
-            <dd>012345678</dd>
-          </dl>
-        </div>
-        <form class="contact-form" id="contact-form">
-          <h2>GỬI THÔNG TIN</h2>
-          <label class="field" for="contact-name"
-            ><span>HỌ VÀ TÊN</span
-            ><input
-              id="contact-name"
-              name="contact-name"
-              type="text"
-              required
-              autocomplete="name"
-              maxlength="120" /></label
-          ><label class="field" for="contact-email"
-            ><span>GMAIL</span
-            ><input
-              id="contact-email"
-              name="contact-email"
-              type="email"
-              required
-              autocomplete="email"
-              maxlength="254" /></label
-          ><label class="field" for="contact-message"
-            ><span>LỜI NHẮN GỬI</span
-            ><textarea id="contact-message" name="message" required maxlength="5000"></textarea>
-          </label>
-          <p class="form-status" aria-live="polite"></p>
-          <button class="button" type="submit">GỬI</button>
-        </form>
-      </section>
+      <div class="preview-banner" hidden>
+        Chế độ xem giao diện. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a>
+      </div>
+      <div class="account-shell">
+        <aside class="account-sidebar">
+          <h2>QUẢN LÍ</h2>
+          <p>Tài khoản</p>
+          <a href="./account.html"><img src="./assets/figma-1242e54bf6c7.png" alt="" class="" />Thông tin tài khoản</a
+          ><a href="./transactions.html" aria-current="page"
+            ><img src="./assets/figma-3bb040647d91.png" alt="" class="" />Giao dịch</a
+          >
+          <p>Học tập</p>
+          <a href="./history.html"><img src="./assets/figma-2a95ce01f360.png" alt="" class="" />Lịch sử</a
+          ><button class="signout" data-signout>Đăng xuất ↗</button>
+        </aside>
+        <section class="account-content">
+          <h1>Giao dịch</h1>
+          <section id="transaction-content"><div class="empty-state">Đang tải giao dịch…</div></section>
+        </section>
+      </div>
     </main>
     <footer class="site-footer">
       <div class="footer-grid">
@@ -118,6 +87,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="../src/main.js"></script>
   </body>
 </html>

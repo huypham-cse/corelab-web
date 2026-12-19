@@ -1,94 +1,80 @@
 # CoreLab
 
-Website HTML + Tailwind CSS, dựng từ 14 frame của [Figma OPC](https://www.figma.com/design/mdr5IdBAP7zkgmrQjwchV5/OPC?node-id=0-1). JavaScript thuần xử lý tương tác; Vite đóng gói; Supabase Auth quản lý tài khoản. Không dùng React.
+Website HTML + Tailwind CSS cho dự án phòng thí nghiệm Vật lý. Giữ phong cách navy–trắng, ảnh và font gốc của [thiết kế OPC](https://www.figma.com/design/mdr5IdBAP7zkgmrQjwchV5/OPC?node-id=0-1), thêm responsive, chuyển động nhẹ và Supabase Auth.
 
-## Chạy dự án
+## Chạy ngay
+
+Yêu cầu Node.js 24 và npm. Mở terminal tại gốc repo:
 
 ```sh
 npm ci
-cp .env.example .env.local
 npm run dev
 ```
 
-Project `corelab-web` đã được tạo trong organization `huy`, vùng Singapore (`ap-southeast-1`). Cấu hình public đã được nối sẵn trong `src/project-config.js`, nên bước sao chép `.env.example` là tùy chọn. `.env.local` dùng khi cần đổi project hoặc đặt URL triển khai. Không dùng `service_role` hay secret key ở phía trình duyệt. Mở địa chỉ Vite hiển thị, thường là `http://127.0.0.1:5173`.
+Mở [Trang chủ](http://127.0.0.1:5173/) hoặc [Thư viện giao diện](http://127.0.0.1:5173/themes.html). File `.env` đã chứa cấu hình public để kết nối project Supabase `corelab-web`, organization `huy`, Singapore. Không cần tự tạo file cấu hình để chạy lần đầu.
 
-```sh
-npm test
-npm run build
-npm run preview
+**Hướng dẫn từ đầu đến cuối:** [docs/HUONG-DAN.md](docs/HUONG-DAN.md).
+
+## Cấu trúc repo
+
+```text
+corelab-web/
+├── web/                    18 trang HTML được sinh, có thể đọc trực tiếp
+├── src/
+│   ├── main.js             Điểm vào: form, menu, theme, dữ liệu tài khoản
+│   ├── templates/          Nội dung trang và thành phần HTML dùng chung
+│   ├── styles/
+│   │   ├── main.css        Tailwind, token và bố cục ban đầu
+│   │   └── refinements.css Full width, chữ, responsive, hiệu ứng
+│   ├── lib/                Supabase client, cấu hình public, xử lý Auth
+│   └── features/           Chuyển động, mô phỏng Vật lý, dữ liệu đóng góp
+├── public/assets/          Ảnh/icon gốc, được copy vào bản build
+├── scripts/                Sinh HTML, tách ảnh, kiểm tra Auth thật
+├── supabase/migrations/    SQL tạo bảng, trigger và RLS
+├── tests/                  Kiểm tra Auth, liên kết và công thức
+├── design/                 SVG Figma và bảng đối chiếu thiết kế
+├── docs/                   Hướng dẫn sử dụng, phát triển, triển khai
+├── .env                    URL + publishable key của frontend
+├── .env.development        Override cho môi trường dev
+└── .env.production         Override cho môi trường production
 ```
 
-`dist/` là website tĩnh hoàn chỉnh có thể triển khai trên Netlify, Vercel, Cloudflare Pages hoặc static hosting. Base path tương đối hỗ trợ thư mục con.
+Sửa nội dung ở `src/templates/`, **không sửa lâu dài trong `web/`** vì HTML sẽ được sinh lại. `dev` và `build` tự sinh HTML trước khi chạy. Nếu chỉnh template khi dev đang chạy, dùng `npm run generate` rồi tải lại trang. CSS và JavaScript cập nhật nóng qua Vite.
 
 ## Các trang
 
-| Trang                               | File                                                                                   |
-| ----------------------------------- | -------------------------------------------------------------------------------------- |
-| Trang chủ                           | `index.html`                                                                           |
-| Virtual Lab, nhập đề bài            | `virtual-lab.html`                                                                     |
-| Mô phỏng, bảng thông số, giải thích | `simulation.html`                                                                      |
-| Quỹ CoreLab                         | `fund.html`                                                                            |
-| Liên hệ                             | `contact.html`                                                                         |
-| Hồ sơ, giao dịch, lịch sử           | `account.html`, `transactions.html`, `history.html`                                    |
-| Bốn bước đóng góp                   | `donate.html`, `donate-information.html`, `donate-payment.html`, `donate-confirm.html` |
-| Thư viện theme                      | `themes.html`                                                                          |
-| Đăng ký / đăng nhập                 | `register.html`, `login.html`                                                          |
-| Khôi phục / đặt lại mật khẩu        | `forgot-password.html`, `reset-password.html`                                          |
-| Xác nhận email                      | `auth-callback.html`                                                                   |
+URL giữ nguyên; các file HTML nằm trong `web/`.
 
-Trang tài khoản thật yêu cầu phiên Supabase hợp lệ. Thêm `?preview=1` để xem **dữ liệu mẫu Figma**, không truy vấn tài khoản khác. Thư viện theme có liên kết tới mọi màn hình và ba theme, mặc định là CoreLab Original.
+| Nhóm                 | URL                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------- |
+| Website              | `/index.html`, `/fund.html`, `/contact.html`                                                            |
+| Thư viện UI và theme | **`/themes.html`** — truy cập từ menu **Thư viện UI**                                                   |
+| Thực nghiệm          | `/virtual-lab.html`, `/simulation.html`                                                                 |
+| Tài khoản            | `/account.html`, `/transactions.html`, `/history.html`                                                  |
+| Đóng góp             | `/donate.html`, `/donate-information.html`, `/donate-payment.html`, `/donate-confirm.html`              |
+| Xác thực             | `/register.html`, `/login.html`, `/forgot-password.html`, `/reset-password.html`, `/auth-callback.html` |
 
-## Cấu hình Supabase
+Trang tài khoản yêu cầu đăng nhập. Thư viện UI có liên kết `?preview=1` để xem bố cục với dữ liệu mẫu mà không truy vấn tài khoản khác.
 
-Project hiện tại: [corelab-web](https://supabase.com/dashboard/project/tmpxlcfgoxirvrjwakxh). Migration đã áp dụng; đăng ký email/password được bật và xác nhận email được giữ bật. Đã kiểm tra Auth endpoint thật, chặn đăng nhập sai, tạo hồ sơ qua trigger và cách ly dữ liệu bằng RLS. Chưa kiểm thử hoàn chỉnh xác nhận email và đăng nhập thành công bằng một hộp thư thật.
+## Lệnh thường dùng
 
-**Đã cấu hình Dashboard:** Site URL là `http://127.0.0.1:5173`; đã lưu đủ bốn callback bên dưới trong [URL Configuration](https://supabase.com/dashboard/project/tmpxlcfgoxirvrjwakxh/auth/url-configuration). Khi triển khai lên tên miền thật, cập nhật Site URL và thêm hai URL callback của tên miền đó. Các đường dẫn local hiện sẵn sàng cho luồng xác nhận email và khôi phục mật khẩu.
+| Lệnh                     | Mục đích                                |
+| ------------------------ | --------------------------------------- |
+| `npm run dev`            | Chạy local, tự cập nhật CSS/JS          |
+| `npm run generate`       | Sinh lại HTML trong `web/`              |
+| `npm test`               | Kiểm tra logic và liên kết              |
+| `npm run test:live`      | Kiểm tra Auth/RLS thật, không gửi email |
+| `npm run build`          | Xuất website tĩnh vào `dist/`           |
+| `npm run preview`        | Xem bản production vừa build            |
+| `npm run format`         | Định dạng mã nguồn                      |
+| `npm run design:extract` | Tách lại ảnh từ SVG Figma               |
 
-```text
-http://127.0.0.1:5173/auth-callback.html
-http://127.0.0.1:5173/reset-password.html
-http://localhost:5173/auth-callback.html
-http://localhost:5173/reset-password.html
-```
+## Trạng thái tính năng
 
-Chạy kiểm tra kết nối thật, không tạo tài khoản và không gửi email:
+- Đã nối Supabase Auth: đăng ký email/mật khẩu, xác nhận email, đăng nhập/đăng xuất, khôi phục và đổi mật khẩu. Callback local đã cấu hình.
+- Hồ sơ tự tạo qua trigger; RLS giới hạn dữ liệu theo tài khoản. Đã kiểm tra chặn truy cập chéo; luồng email với hộp thư thật chưa được kiểm thử trọn vẹn.
+- Thư viện UI: ba theme, bảng màu, typography, thành phần, tìm kiếm và lọc trang. Mặc định dùng theme nguyên bản.
+- Mô phỏng con lắc và ném xiên chạy bằng Canvas; lưu đề bài vào lịch sử. Chưa tích hợp AI giải bài.
+- Bảng quỹ là dữ liệu tĩnh. Luồng đóng góp chưa nối cổng thanh toán hoặc xác minh giao dịch. Thông tin liên hệ cần thay bằng thông tin vận hành thật.
 
-```sh
-npm run test:live
-```
-
-Khi dùng một project khác, thực hiện các bước sau:
-
-1. Tạo project, bật đăng ký email/password và xác nhận email trong Authentication.
-2. Chạy `supabase/migrations/202612190001_corelab.sql` bằng migration/SQL editor.
-3. Đặt Site URL là URL website thực tế. Trong **Authentication → URL Configuration → Redirect URLs**, thêm URL đầy đủ của `auth-callback.html` và `reset-password.html` cho môi trường local và production.
-4. Điền `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` và `VITE_SITE_URL` trong môi trường build. `VITE_SITE_URL` là thư mục gốc chứa các trang HTML, không phải một trang riêng lẻ.
-5. Dùng SMTP riêng khi đưa vào vận hành. Chỉ thêm các tên miền bạn kiểm soát vào danh sách redirect.
-
-Tài khoản tạo bằng Supabase Auth, hồ sơ tạo tự động bằng trigger. RLS giới hạn hồ sơ, lịch sử và tin nhắn liên hệ theo `auth.uid()`. Không lưu mật khẩu trong bảng ứng dụng. Không có tài khoản mẫu hoặc cơ chế đăng nhập giả.
-
-## Thiết kế và cách sửa
-
-`design/figma/` giữ 14 SVG nguồn xuất từ Figma. `design/manifest.json` ghi kích thước frame, tọa độ, font, màu và ảnh. 17 ảnh/icon gốc nằm tại `public/assets/`; font Montserrat và Be Vietnam Pro được đóng gói local. Giao diện desktop tham chiếu chiều rộng 1440px; màn hình nhỏ dùng bố cục responsive.
-
-Các file HTML chứa sẵn nội dung, không đợi JavaScript dựng giao diện. Thành phần dùng chung ở `src/components.js`, nội dung trang ở `scripts/generate-pages.mjs`, CSS Tailwind và các quy tắc khớp Figma ở `src/styles.css`.
-
-```sh
-node scripts/generate-pages.mjs
-npm run design:extract
-```
-
-Sau khi sửa template, chạy lệnh sinh HTML trước khi build. Muốn đối chiếu bản gốc, mở SVG tương ứng bằng Figma hoặc trình xem SVG.
-
-## Phạm vi tính năng
-
-- Auth: đăng ký, xác nhận email theo cấu hình project, đăng nhập, đăng xuất, khôi phục và đổi mật khẩu; trạng thái chờ và lỗi tiếng Việt.
-- Hồ sơ và lịch sử: dữ liệu của người đang đăng nhập. Tin nhắn liên hệ cần đăng nhập rồi được lưu trong Supabase.
-- Theme: áp dụng màu, lưu lựa chọn trên thiết bị, sao chép mã màu, lọc và tìm trang.
-- Virtual Lab: mô phỏng lý tưởng con lắc và ném xiên bằng Canvas; lưu đề bài và lịch sử. Chưa kết nối mô hình AI giải bài. Bốn thanh thông số dự phòng trong Figma được vô hiệu hóa khi chạy mô phỏng.
-- **Gây quỹ:** bảng sao kê là dữ liệu mẫu từ Figma. Bốn bước đóng góp là giao diện có kiểm tra thông tin, chưa có cổng thanh toán, QR thật hoặc xác minh giao dịch. Không báo giao dịch thành công.
-- Thông tin điện thoại/email liên hệ giữ nguyên placeholder của Figma, cần thay bằng thông tin thật trước khi công bố.
-
-## Kiểm tra
-
-`npm test` kiểm tra xác thực đầu vào, xử lý lỗi Supabase, callback và redirect, trạng thái chưa cấu hình, số tiền, công thức mô phỏng và liên kết/tài nguyên của toàn bộ HTML. Kiểm tra trên Supabase thật cần project hoạt động, cấu hình redirect và email kiểm thử. Không đưa `.env.local` hoặc thông tin đăng nhập vào Git.
+Các file `.env` được commit chỉ chứa **URL và publishable key được phép dùng trên trình duyệt**. Override cá nhân trong `.env.local` vẫn bị Git bỏ qua. Xem hướng dẫn trước khi đổi project hoặc triển khai tên miền mới.

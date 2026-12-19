@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Quên mật khẩu | CoreLab</title>
+    <title>Liên hệ | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
   <body>
@@ -21,37 +21,68 @@
             ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
           ><a href="./fund.html"
             ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
-          ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./account.html" aria-current="page"
+          ><a href="./contact.html" aria-current="page"
+            ><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+          ><a href="./account.html"
             ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
           >
         </nav>
       </div>
     </header>
     <main id="main">
-      <section class="auth-page">
-        <div class="auth-art">
-          <img src="./assets/figma-139fdefdb4c1.png" alt="Không gian phòng thực hành" class="" />
-          <div class="auth-art-content">
-            <img src="./assets/figma-15b86ae8a08b.png" alt="CoreLab" class="" />
-            <h1>Khám phá khoa học.<br />Chạm vào thực nghiệm.</h1>
-            <p>Cùng CoreLab đưa phòng thí nghiệm Vật lý đến mọi người. Bắt đầu hành trình học tập của bạn hôm nay.</p>
-          </div>
+      <section class="hero" aria-label="Phòng thí nghiệm CoreLab">
+        <img
+          src="./assets/figma-8f4d7e03a825.png"
+          alt="Bàn thực hành Vật lý với thiết bị đo, máy hiện sóng và con lắc"
+          class="hero-background"
+          fetchpriority="high"
+        /><img
+          src="./assets/figma-15b86ae8a08b.png"
+          alt="CoreLab — Bring Physics Experiment to Everyone"
+          class="hero-neon"
+        />
+      </section>
+      <section class="contact-section">
+        <div class="contact-details">
+          <h1>LIÊN HỆ</h1>
+          <dl>
+            <dt>Số điện thoại</dt>
+            <dd>012345678</dd>
+            <dt>Gmail</dt>
+            <dd>abc@gmail.com</dd>
+            <dt>Số điện thoại</dt>
+            <dd>012345678</dd>
+          </dl>
         </div>
-        <div class="auth-container">
-          <form id="forgot-form" class="auth-form">
-            <p class="eyebrow">KHÔI PHỤC TÀI KHOẢN</p>
-            <h2>Quên mật khẩu?</h2>
-            <p>Nhập email để nhận liên kết đặt lại mật khẩu.</p>
-            <label class="field" for="email"
-              ><span>Email</span
-              ><input id="email" name="email" type="email" required autocomplete="email" maxlength="254"
-            /></label>
-            <p class="form-status" role="status" aria-live="polite"></p>
-            <button class="button">Gửi liên kết khôi phục</button>
-            <p class="auth-switch"><a href="./login.html">← Trở về đăng nhập</a></p>
-          </form>
-        </div>
+        <form class="contact-form" id="contact-form">
+          <h2>GỬI THÔNG TIN</h2>
+          <label class="field" for="contact-name"
+            ><span>HỌ VÀ TÊN</span
+            ><input
+              id="contact-name"
+              name="contact-name"
+              type="text"
+              required
+              autocomplete="name"
+              maxlength="120" /></label
+          ><label class="field" for="contact-email"
+            ><span>GMAIL</span
+            ><input
+              id="contact-email"
+              name="contact-email"
+              type="email"
+              required
+              autocomplete="email"
+              maxlength="254" /></label
+          ><label class="field" for="contact-message"
+            ><span>LỜI NHẮN GỬI</span
+            ><textarea id="contact-message" name="message" required maxlength="5000"></textarea>
+          </label>
+          <p class="form-status" aria-live="polite"></p>
+          <button class="button" type="submit">GỬI</button>
+        </form>
       </section>
     </main>
     <footer class="site-footer">
@@ -89,6 +120,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="../src/main.js"></script>
   </body>
 </html>

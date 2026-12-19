@@ -12,7 +12,8 @@
     "generate": "node scripts/generate-pages.mjs",
     "prebuild": "npm run generate",
     "predev": "npm run generate",
-    "test:live": "node scripts/check-live-auth.mjs"
+    "test:live": "node scripts/check-live-auth.mjs",
+    "format": "prettier --write src scripts tests web docs README.md vite.config.js package.json"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.1",

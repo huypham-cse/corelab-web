@@ -27,6 +27,7 @@ export const nav = (active = '') =>
     ['virtual-lab.html', 'lab', 'Virtual Lab'],
     ['fund.html', 'bank', 'Quỹ CoreLab'],
     ['contact.html', 'phone', 'Liên hệ'],
+    ['themes.html', 'code', 'Thư viện UI'],
     ['account.html', 'settings', 'Tài khoản'],
   ]
     .map(
@@ -59,4 +60,4 @@ export const summary = () =>
       '',
     )}</dl><div class="donation-total"><b>TỔNG TIỀN</b><strong data-donation-total>500.000</strong></div></aside>`;
 export const doc = (title, active, content, body = '') =>
-  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1F5C"><meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập."><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/${assets.lab}"></head><body ${body}>${nav(active)}<main id="main">${content}</main>${footer()}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog"><button class="dialog-close" aria-label="Đóng">×</button><h2></h2><p></p></dialog><script type="module" src="./src/main.js"></script></body></html>`;
+  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1F5C"><meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập."><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/${assets.lab}"></head><body ${body}>${nav(active)}<main id="main">${content}</main>${footer()}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog"><button class="dialog-close" aria-label="Đóng">×</button><h2></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;

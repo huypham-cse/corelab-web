@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Thông tin tài khoản | CoreLab</title>
+    <title>Virtual Lab | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
-  <body data-protected="profile">
+  <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
       <div class="nav-inner">
@@ -17,55 +17,47 @@
         ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
         <nav id="main-nav" aria-label="Điều hướng chính">
           <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
-          ><a href="./virtual-lab.html"
+          ><a href="./virtual-lab.html" aria-current="page"
             ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
           ><a href="./fund.html"
             ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
           ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./account.html" aria-current="page"
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+          ><a href="./account.html"
             ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
           >
         </nav>
       </div>
     </header>
     <main id="main">
-      <div class="preview-banner" hidden>
-        Bản xem mẫu theo Figma. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a>
-      </div>
-      <div class="account-shell">
-        <aside class="account-sidebar">
-          <h2>QUẢN LÍ</h2>
-          <p>Tài khoản</p>
-          <a href="./account.html" aria-current="page"
-            ><img src="./assets/figma-1242e54bf6c7.png" alt="" class="" />Thông tin tài khoản</a
-          ><a href="./transactions.html"><img src="./assets/figma-3bb040647d91.png" alt="" class="" />Giao dịch</a>
-          <p>Học tập</p>
-          <a href="./history.html"><img src="./assets/figma-2a95ce01f360.png" alt="" class="" />Lịch sử</a
-          ><button class="signout" data-signout>Đăng xuất ↗</button>
-        </aside>
-        <section class="account-content">
-          <h1>Thông tin tài khoản</h1>
-          <div class="profile-grid">
-            <div class="avatar" aria-label="Ảnh đại diện">
-              <span>Ảnh đại<br />diện</span>
-            </div>
-            <dl>
-              <div>
-                <dt>Tên tài khoản:</dt>
-                <dd data-profile="username">—</dd>
-              </div>
-              <div>
-                <dt>Họ và tên:</dt>
-                <dd data-profile="full_name">—</dd>
-              </div>
-              <div>
-                <dt>Gmail:</dt>
-                <dd data-profile="email">—</dd>
-              </div>
-            </dl>
+      <section class="lab-start">
+        <div class="lab-input-shell">
+          <aside class="lab-history">
+            <h2>LỊCH SỬ</h2>
+            <ol id="lab-recent">
+              <li><a href="./simulation.html">Đề bài 1</a></li>
+              <li><a href="./simulation.html">Đề bài 1</a></li>
+              <li><a href="./simulation.html">Đề bài 1</a></li>
+              <li><a href="./simulation.html">Đề bài 1</a></li>
+              <li><a href="./simulation.html">Đề bài 1</a></li>
+            </ol>
+          </aside>
+          <div class="lab-prompt">
+            <form id="lab-prompt">
+              <label class="sr-only" for="problem">Đề bài Vật lý</label
+              ><input
+                class="input"
+                id="problem"
+                name="problem"
+                placeholder="Nhập đề bài"
+                required
+                maxlength="2000"
+              /><button class="send-button" aria-label="Mở phòng thí nghiệm" type="submit">↑</button>
+            </form>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="footer-grid">
@@ -102,6 +94,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="../src/main.js"></script>
   </body>
 </html>
