@@ -10,7 +10,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Điền Project URL và **publishable key** vào `.env.local`. Không dùng `service_role` hay secret key ở phía trình duyệt. Mở địa chỉ Vite hiển thị, thường là `http://localhost:5173`.
+Project `corelab-web` đã được tạo trong organization `huy`, vùng Singapore (`ap-southeast-1`). Cấu hình public đã được nối sẵn trong `src/project-config.js`, nên bước sao chép `.env.example` là tùy chọn. `.env.local` dùng khi cần đổi project hoặc đặt URL triển khai. Không dùng `service_role` hay secret key ở phía trình duyệt. Mở địa chỉ Vite hiển thị, thường là `http://127.0.0.1:5173`.
 
 ```sh
 npm test
@@ -39,6 +39,25 @@ npm run preview
 Trang tài khoản thật yêu cầu phiên Supabase hợp lệ. Thêm `?preview=1` để xem **dữ liệu mẫu Figma**, không truy vấn tài khoản khác. Thư viện theme có liên kết tới mọi màn hình và ba theme, mặc định là CoreLab Original.
 
 ## Cấu hình Supabase
+
+Project hiện tại: [corelab-web](https://supabase.com/dashboard/project/tmpxlcfgoxirvrjwakxh). Migration đã áp dụng; đăng ký email/password được bật và xác nhận email được giữ bật. Đã kiểm tra Auth endpoint thật, chặn đăng nhập sai, tạo hồ sơ qua trigger và cách ly dữ liệu bằng RLS. Chưa kiểm thử hoàn chỉnh xác nhận email và đăng nhập thành công bằng một hộp thư thật.
+
+**Bước Dashboard còn chờ đăng nhập:** trong [URL Configuration](https://supabase.com/dashboard/project/tmpxlcfgoxirvrjwakxh/auth/url-configuration), đặt Site URL theo địa chỉ chạy và thêm các callback bên dưới. Công cụ Supabase đang kết nối chưa hỗ trợ thay đổi cấu hình URL Auth.
+
+```text
+http://127.0.0.1:5173/auth-callback.html
+http://127.0.0.1:5173/reset-password.html
+http://localhost:5173/auth-callback.html
+http://localhost:5173/reset-password.html
+```
+
+Chạy kiểm tra kết nối thật, không tạo tài khoản và không gửi email:
+
+```sh
+npm run test:live
+```
+
+Khi dùng một project khác, thực hiện các bước sau:
 
 1. Tạo project, bật đăng ký email/password và xác nhận email trong Authentication.
 2. Chạy `supabase/migrations/202612190001_corelab.sql` bằng migration/SQL editor.

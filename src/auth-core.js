@@ -27,6 +27,7 @@ export function authError(error) {
     email_not_confirmed: 'Bạn cần xác nhận email trước khi đăng nhập.',
     user_already_exists: 'Email này đã được đăng ký. Hãy đăng nhập hoặc khôi phục mật khẩu.',
     email_exists: 'Email này đã được đăng ký.',
+    email_address_invalid: 'Địa chỉ email không được dịch vụ chấp nhận. Hãy dùng email thật của bạn.',
     weak_password: 'Mật khẩu chưa đủ mạnh. Hãy dùng mật khẩu dài và khó đoán hơn.',
     over_email_send_rate_limit: 'Bạn vừa yêu cầu nhiều email. Hãy chờ một lúc rồi thử lại.',
     over_request_rate_limit: 'Có quá nhiều yêu cầu. Hãy thử lại sau.',

@@ -1,7 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { createAuthService } from './auth-core.js';
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+import { projectConfig } from './project-config.js';
+const url = import.meta.env.VITE_SUPABASE_URL || projectConfig.url;
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || projectConfig.publishableKey;
 export const supabase =
   url && key
     ? createClient(url, key, {
