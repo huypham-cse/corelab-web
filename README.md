@@ -42,7 +42,7 @@ Trang tài khoản thật yêu cầu phiên Supabase hợp lệ. Thêm `?preview
 
 Project hiện tại: [corelab-web](https://supabase.com/dashboard/project/tmpxlcfgoxirvrjwakxh). Migration đã áp dụng; đăng ký email/password được bật và xác nhận email được giữ bật. Đã kiểm tra Auth endpoint thật, chặn đăng nhập sai, tạo hồ sơ qua trigger và cách ly dữ liệu bằng RLS. Chưa kiểm thử hoàn chỉnh xác nhận email và đăng nhập thành công bằng một hộp thư thật.
 
-**Bước Dashboard còn chờ đăng nhập:** trong [URL Configuration](https://supabase.com/dashboard/project/tmpxlcfgoxirvrjwakxh/auth/url-configuration), đặt Site URL theo địa chỉ chạy và thêm các callback bên dưới. Công cụ Supabase đang kết nối chưa hỗ trợ thay đổi cấu hình URL Auth.
+**Đã cấu hình Dashboard:** Site URL là `http://127.0.0.1:5173`; đã lưu đủ bốn callback bên dưới trong [URL Configuration](https://supabase.com/dashboard/project/tmpxlcfgoxirvrjwakxh/auth/url-configuration). Khi triển khai lên tên miền thật, cập nhật Site URL và thêm hai URL callback của tên miền đó. Các đường dẫn local hiện sẵn sàng cho luồng xác nhận email và khôi phục mật khẩu.
 
 ```text
 http://127.0.0.1:5173/auth-callback.html
