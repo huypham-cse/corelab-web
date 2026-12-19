@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createAuthService, validateRegistration, safeNext, authError } from '../src/auth-core.js';
+const input = {
+  fullName: '  Nguyen An  ',
+  username: 'nguyen_an',
+  email: 'an@example.com',
+  password: 'ExamplePassword123!',
+  confirmation: 'ExamplePassword123!',
+};
+test('registration validates names, username, email and matching passwords before the request', () => {
+  assert.equal(validateRegistration(input).fullName, 'Nguyen An');
+  for (const patch of [
+    { fullName: 'A' },
+    { username: '../wrong' },
+    { email: 'bad' },
+    { password: 'short' },
+    { confirmation: 'mismatch' },
+  ])
+    assert.throws(() => validateRegistration({ ...input, ...patch }));
+});
+test('return destinations stay inside the application', () => {
+  assert.equal(safeNext('history.html'), 'history.html');
+  for (const url of [
+    'https://example.org',
+    '//example.org',
+    'javascript:alert(1)',
+    '../foo',
+    'account.html?redirect=https://example.org',
+  ])
+    assert.equal(safeNext(url), 'account.html');
+});
+test('register sends only supported fields to Supabase and uses same-site verification callback', async () => {
+  let sent;
+  const client = {
+    auth: {
+      signUp: async (args) => {
+        sent = args;
+        return { data: { user: { id: 'id' }, session: null }, error: null };
+      },
+    },
+  };
+  const result = await createAuthService(client, 'https://corelab.example/').register(input);
+  assert.equal(result.session, null);
+  assert.deepEqual(sent.options, {
+    emailRedirectTo: 'https://corelab.example/auth-callback.html',
+    data: { full_name: 'Nguyen An', username: 'nguyen_an' },
+  });
+  assert.equal(sent.password, input.password);
+  assert.equal(sent.confirmation, undefined);
+});
+test('Supabase authentication failures propagate without reporting success', async () => {
+  const expected = { code: 'invalid_credentials', message: 'Invalid login credentials' };
+  const service = createAuthService(
+    { auth: { signInWithPassword: async () => ({ data: { user: null }, error: expected }) } },
+    'https://corelab.example/',
+  );
+  await assert.rejects(service.login(input.email, input.password), (e) => e === expected);
+  assert.equal(authError(expected), 'Email hoặc mật khẩu chưa đúng.');
+});
+test('unconfigured service never simulates a logged-in user', async () => {
+  const service = createAuthService(null, 'http://localhost/');
+  assert.equal(await service.user(), null);
+  await assert.rejects(service.login(input.email, input.password), /Chưa kết nối/);
+});
+test('password reset redirects to the recovery form and requires matching new passwords', async () => {
+  let request;
+  let changed = 0;
+  const service = createAuthService(
+    {
+      auth: {
+        resetPasswordForEmail: async (...args) => {
+          request = args;
+          return { data: {}, error: null };
+        },
+        updateUser: async () => {
+          changed++;
+          return { data: {}, error: null };
+        },
+      },
+    },
+    'https://corelab.example/sub/',
+  );
+  await service.reset('an@example.com');
+  assert.deepEqual(request, ['an@example.com', { redirectTo: 'https://corelab.example/sub/reset-password.html' }]);
+  await assert.rejects(service.updatePassword('longenough', 'different'));
+  assert.equal(changed, 0);
+  await service.updatePassword(input.password, input.password);
+  assert.equal(changed, 1);
+});

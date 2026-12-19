@@ -1,0 +1,6 @@
+design/figma/
+design/manifest.json
+public/assets/
+package-lock.json
+dist/
+node_modules/

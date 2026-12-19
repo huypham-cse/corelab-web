@@ -1,0 +1,28 @@
+{
+  "name": "corelab-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "design:extract": "node scripts/extract-design.mjs",
+    "generate": "node scripts/generate-pages.mjs",
+    "prebuild": "npm run generate",
+    "predev": "npm run generate"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "fast-xml-parser": "^5.12.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  }
+}
