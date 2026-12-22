@@ -30,16 +30,17 @@ Last verified on 22 December 2026, against source commit `c2df4a1` and this prep
 
 ## Known gaps
 
-| Gap                                                                                       | Effect                                                                              |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Four of the seven sliders in `simulation.html` do nothing                                 | They are disabled, but take up space                                                |
-| Simulation sliders show 0–100, not physical units                                         | Students must read the units in the explanation text                                |
-| A duplicate username at registration returns a server error                               | The visitor may see an untranslated message. Not tested live                        |
-| A saved non-default theme is applied after the script loads                               | Possible brief flash of the default colors                                          |
-| Every page loads the Supabase client, about 66 KB compressed including CoreLab's own code | Loading it only where needed must not break email links that return to the homepage |
-| Three step URLs show the same checkout from step 1                                        | The UI library labels them as separate steps                                        |
-| Account preview pages shift when their banner and sample rows appear                      | Layout shift reaches 0.12 on `history.html?preview=1`                               |
-| Webhook mismatches are not logged                                                         | Found only by [daily reconciliation](DONATIONS.md#daily-reconciliation)             |
+| Gap                                                                                         | Effect                                                                                   |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Four of the seven sliders in `simulation.html` do nothing                                   | They are disabled, but take up space                                                     |
+| Simulation sliders show 0–100, not physical units                                           | Students must read the units in the explanation text                                     |
+| A duplicate username at registration returns a server error                                 | The visitor may see an untranslated message. Not tested live                             |
+| A saved non-default theme is applied after the script loads                                 | Possible brief flash of the default colors                                               |
+| Every page loads the Supabase client, about 66 KB compressed including CoreLab's own code   | Loading it only where needed must not break email links that return to the homepage      |
+| Three step URLs show the same checkout from step 1                                          | The UI library labels them as separate steps                                             |
+| Account preview pages shift when their banner and sample rows appear                        | Layout shift reaches 0.12 on `history.html?preview=1`                                    |
+| Password reset signs the user out after saving, and reports any sign-out error as a failure | If the connection drops in between, the password has changed but the form shows an error |
+| Webhook mismatches are not logged                                                           | Found only by [daily reconciliation](DONATIONS.md#daily-reconciliation)                  |
 
 ## Verification record
 
