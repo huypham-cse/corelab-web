@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0B1F5C" />
+    <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
+    <title>Phòng thí nghiệm | CoreLab</title>
+    <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
+    <script type="module" crossorigin src="./assets/main-BXekbH2g.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-CWhUNM1x.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
+          ><img src="./assets/figma-521a5c2ad9a9.png" alt="CoreLab" class="" /></a
+        ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+        <nav id="main-nav" aria-label="Điều hướng chính">
+          <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
+          ><a href="./virtual-lab.html" aria-current="page"
+            ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
+          ><a href="./fund.html"
+            ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
+          ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+          ><a href="./account.html"
+            ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="lab-screen">
+        <aside class="lab-parameters">
+          <h1>BẢNG THÔNG SỐ</h1>
+          <label class="field" for="experiment-type"
+            ><span>CHỌN LOẠI</span
+            ><select id="experiment-type" class="input">
+              <option value="pendulum">Con lắc đơn</option>
+              <option value="projectile">Chuyển động ném xiên</option>
+            </select></label
+          >
+          <div class="parameter">
+            <label for="parameter-0">CỘT THÔNG SỐ 1</label
+            ><input
+              id="parameter-0"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              data-parameter="0"
+              aria-describedby="parameter-help-0"
+            />
+            <div class="range-markers"><span>0</span><output for="parameter-0">70</output><span>100</span></div>
+            <p id="parameter-help-0" class="sr-only">Chiều dài dây con lắc hoặc vận tốc ném</p>
+          </div>
+          <div class="parameter">
+            <label for="parameter-1">CỘT THÔNG SỐ 2</label
+            ><input
+              id="parameter-1"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              data-parameter="1"
+              aria-describedby="parameter-help-1"
+            />
+            <div class="range-markers"><span>0</span><output for="parameter-1">70</output><span>100</span></div>
+            <p id="parameter-help-1" class="sr-only">Góc lệch ban đầu hoặc góc ném</p>
+          </div>
+          <div class="parameter">
+            <label for="parameter-2">CỘT THÔNG SỐ 3</label
+            ><input
+              id="parameter-2"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              data-parameter="2"
+              aria-describedby="parameter-help-2"
+            />
+            <div class="range-markers"><span>0</span><output for="parameter-2">70</output><span>100</span></div>
+            <p id="parameter-help-2" class="sr-only">Gia tốc trọng trường</p>
+          </div>
+          <div class="parameter">
+            <label for="parameter-3">CỘT THÔNG SỐ 4</label
+            ><input
+              id="parameter-3"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              data-parameter="3"
+              aria-describedby="parameter-help-3"
+            />
+            <div class="range-markers"><span>0</span><output for="parameter-3">70</output><span>100</span></div>
+            <p id="parameter-help-3" class="sr-only">Thông số dự phòng theo bản thiết kế</p>
+          </div>
+          <div class="parameter">
+            <label for="parameter-4">CỘT THÔNG SỐ 5</label
+            ><input
+              id="parameter-4"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              data-parameter="4"
+              aria-describedby="parameter-help-4"
+            />
+            <div class="range-markers"><span>0</span><output for="parameter-4">70</output><span>100</span></div>
+            <p id="parameter-help-4" class="sr-only">Thông số dự phòng theo bản thiết kế</p>
+          </div>
+          <div class="parameter">
+            <label for="parameter-5">CỘT THÔNG SỐ 6</label
+            ><input
+              id="parameter-5"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              data-parameter="5"
+              aria-describedby="parameter-help-5"
+            />
+            <div class="range-markers"><span>0</span><output for="parameter-5">70</output><span>100</span></div>
+            <p id="parameter-help-5" class="sr-only">Thông số dự phòng theo bản thiết kế</p>
+          </div>
+          <div class="parameter">
+            <label for="parameter-6">CỘT THÔNG SỐ 7</label
+            ><input
+              id="parameter-6"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              data-parameter="6"
+              aria-describedby="parameter-help-6"
+            />
+            <div class="range-markers"><span>0</span><output for="parameter-6">70</output><span>100</span></div>
+            <p id="parameter-help-6" class="sr-only">Thông số dự phòng theo bản thiết kế</p>
+          </div>
+        </aside>
+        <section class="lab-stage" data-running="false">
+          <h2>MÀN HÌNH</h2>
+          <canvas id="physics-canvas" width="900" height="650" aria-label="Mô phỏng con lắc hoặc ném xiên"></canvas>
+          <div class="simulation-controls">
+            <button class="button" id="simulation-play">Chạy thí nghiệm</button
+            ><button class="button button-soft" id="simulation-reset">Đặt lại</button>
+          </div>
+        </section>
+        <aside class="lab-chat">
+          <p id="lab-question">
+            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
+            đồng đam mê khoa học thực nghiệm.
+          </p>
+          <form id="lab-edit">
+            <label class="sr-only" for="lab-edit-input">Nhập chỉnh sửa</label
+            ><input
+              id="lab-edit-input"
+              class="input"
+              name="edit"
+              placeholder="Nhập chỉnh sửa"
+              required
+              maxlength="2000"
+            /><button class="send-button" aria-label="Cập nhật đề bài">↑</button>
+          </form>
+        </aside>
+        <section class="lab-explanation">
+          <h2>GIẢI BÀI &amp; GIẢI THÍCH</h2>
+          <p id="physics-explanation">
+            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
+            đồng đam mê khoa học thực nghiệm.
+          </p>
+          <p id="physics-metrics" aria-live="polite" class="mt-4 text-sm"></p>
+          <p class="mt-4 text-xs text-slate">
+            Mô phỏng minh họa bằng mô hình Vật lý lý tưởng. Đề bài được lưu để bạn tự thực hành; tính năng giải bài bằng
+            AI chưa được kết nối.
+          </p>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <section class="footer-brand">
+          <a href="./index.html" class="footer-logo"
+            ><img src="./assets/figma-fc6c752b269b.png" alt="" class="" /><strong>CoreLab</strong></a
+          >
+          <p class="tagline">"Bring Physics Experiment to Everyone"</p>
+          <p class="footer-description">
+            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
+            đồng đam mê khoa học thực nghiệm.
+          </p>
+        </section>
+        <section>
+          <h2>KHÁM PHÁ TÀI LIỆU</h2>
+          <a href="./virtual-lab.html">Cơ học &amp; Động học 10</a
+          ><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a
+          ><a href="./themes.html" class="theme-link">Thư viện theme ↗</a>
+        </section>
+        <section>
+          <h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2>
+          <a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a
+          ><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button
+        ><span>⌄</span>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="policy-dialog">
+      <button class="dialog-close" aria-label="Đóng">×</button>
+      <h2></h2>
+      <p></p>
+    </dialog>
+  </body>
+</html>

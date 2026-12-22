@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0B1F5C" />
+    <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
+    <title>Ủng hộ CoreLab | CoreLab</title>
+    <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
+    <script type="module" crossorigin src="./assets/main-BXekbH2g.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-CWhUNM1x.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
+          ><img src="./assets/figma-521a5c2ad9a9.png" alt="CoreLab" class="" /></a
+        ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+        <nav id="main-nav" aria-label="Điều hướng chính">
+          <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
+          ><a href="./virtual-lab.html"
+            ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
+          ><a href="./fund.html" aria-current="page"
+            ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
+          ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
+          ><a href="./themes.html"
+            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+          ><a href="./account.html"
+            ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-page" id="live-donation">
+        <p class="story-kicker">Quỹ bộ dụng cụ CoreLab</p>
+        <h1>Góp một bộ thí nghiệm cho lớp học</h1>
+        <p>Khoản góp của bạn hỗ trợ mua dụng cụ để học sinh tự làm các bài thực hành Vật lý.</p>
+        <p id="live-donation-status" class="project-card" role="status">Đang kiểm tra kênh tiếp nhận…</p>
+        <ol class="donate-progress" aria-label="Các bước đóng góp">
+          <li aria-current="step">1. Số tiền</li>
+          <li>2. Thông tin</li>
+          <li>3. Chuyển khoản</li>
+          <li>4. Xác nhận</li>
+        </ol>
+        <form id="live-donation-form" class="project-card" hidden>
+          <fieldset data-donate-section="1">
+            <legend>Số tiền đóng góp</legend>
+            <div class="story-actions">
+              <button class="button button-soft" type="button" data-preset="50000">50.000 ₫</button
+              ><button class="button button-soft" type="button" data-preset="100000">100.000 ₫</button
+              ><button class="button button-soft" type="button" data-preset="200000">200.000 ₫</button
+              ><button class="button button-soft" type="button" data-preset="500000">500.000 ₫</button>
+            </div>
+            <label class="field mt-4"
+              >Số tiền (VND)<input
+                id="live-donation-amount"
+                type="number"
+                inputmode="numeric"
+                min="1000"
+                max="1000000000"
+                step="1"
+                required /></label
+            ><button type="button" id="live-donation-next" class="button">Tiếp tục</button>
+          </fieldset>
+          <fieldset data-donate-section="2" hidden disabled>
+            <legend>Thông tin người đóng góp</legend>
+            <label class="field mt-4"
+              >Họ và tên<input
+                id="live-donation-name"
+                autocomplete="name"
+                minlength="2"
+                maxlength="120"
+                required /></label
+            ><label class="field mt-4"
+              >Email liên hệ<input
+                id="live-donation-email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required /></label
+            ><label class="checkbox mt-4"><input type="checkbox" id="live-donation-anon" />Ghi nhận ẩn danh</label>
+            <div class="story-actions">
+              <button class="button button-quiet" type="button" id="live-donation-back">Quay lại</button
+              ><button class="button" type="submit">Tạo mã chuyển khoản</button>
+            </div>
+          </fieldset>
+        </form>
+        <section id="live-payment" class="project-card" hidden>
+          <h2 id="live-payment-heading">Chuyển khoản qua VietQR</h2>
+          <div class="live-transfer">
+            <img id="live-payment-qr" width="240" height="240" alt="VietQR cho khoản đóng góp" />
+            <dl>
+              <dt>Người nhận</dt>
+              <dd id="live-bank-name"></dd>
+              <dt>Số tài khoản</dt>
+              <dd id="live-bank-account"></dd>
+              <dt>Số tiền</dt>
+              <dd id="live-pay-amount"></dd>
+              <dt>Nội dung chuyển khoản</dt>
+              <dd id="live-pay-code"></dd>
+            </dl>
+          </div>
+          <p>Kiểm tra người nhận, giữ đúng số tiền và nội dung. Trạng thái tự cập nhật khi Casso nhận giao dịch.</p>
+          <div class="story-actions">
+            <button class="button" id="live-payment-check">Kiểm tra giao dịch</button
+            ><button class="button button-quiet" id="live-payment-copy">Sao chép nội dung</button
+            ><button class="button button-quiet" id="live-payment-new">Tạo khoản khác</button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <section class="footer-brand">
+          <a href="./index.html" class="footer-logo"
+            ><img src="./assets/figma-fc6c752b269b.png" alt="" class="" /><strong>CoreLab</strong></a
+          >
+          <p class="tagline">"Bring Physics Experiment to Everyone"</p>
+          <p class="footer-description">
+            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
+            đồng đam mê khoa học thực nghiệm.
+          </p>
+        </section>
+        <section>
+          <h2>KHÁM PHÁ TÀI LIỆU</h2>
+          <a href="./virtual-lab.html">Cơ học &amp; Động học 10</a
+          ><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a
+          ><a href="./themes.html" class="theme-link">Thư viện theme ↗</a>
+        </section>
+        <section>
+          <h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2>
+          <a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a
+          ><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button
+        ><span>⌄</span>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="policy-dialog">
+      <button class="dialog-close" aria-label="Đóng">×</button>
+      <h2></h2>
+      <p></p>
+    </dialog>
+  </body>
+</html>
