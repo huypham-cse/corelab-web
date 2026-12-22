@@ -15,7 +15,7 @@ test('ideal physics models match established analytical values', () => {
 });
 test('all static HTML page links and referenced original assets resolve', () => {
   const files = readdirSync('web').filter((f) => f.endsWith('.html'));
-  assert.equal(files.length, 18);
+  assert.equal(files.length, 20);
   for (const file of files) {
     const html = readFileSync('web/' + file, 'utf8');
     for (const match of html.matchAll(/(?:href|src)="\.\/([^"?#]+)[^" ]*"/g)) {

@@ -60,26 +60,26 @@ http://localhost:5173/auth-callback.html
 http://localhost:5173/reset-password.html
 ```
 
-Đổi cổng/tên miền thì thêm hai callback tương ứng trong **Authentication → URL Configuration**. Với project Supabase mới: bật Email/Password, chạy `supabase/migrations/202612190001_corelab.sql` một lần, cấu hình callback rồi cập nhật env. Project hiện tại đã chạy migration, không chạy lại cùng SQL.
+Đổi cổng/tên miền thì thêm hai callback tương ứng trong **Authentication → URL Configuration**. Với project Supabase mới: bật Email/Password, áp dụng các migration theo thứ tự trong `supabase/migrations/`, cấu hình callback rồi cập nhật env. Project hiện tại đã chạy migration, không chạy lại cùng SQL.
 
 Các bảng `profiles`, `lab_sessions`, `contact_messages` đều có RLS theo `auth.uid()`. Trigger tự tạo hồ sơ. Họ tên trong metadata chỉ dùng hiển thị, không dùng cấp quyền. Chạy `npm run test:live` để kiểm tra kết nối và chặn anonymous; lệnh này không tạo tài khoản hoặc gửi email.
 
 ## 5. Sửa code đúng chỗ
 
-| Muốn sửa                                     | File                          |
-| -------------------------------------------- | ----------------------------- |
-| Nội dung, section, thư viện trang            | `src/templates/pages.mjs`     |
-| Menu, footer, field, bảng dùng chung         | `src/templates/components.js` |
-| Tailwind, màu, bố cục gốc                    | `src/styles/main.css`         |
-| Cỡ chữ, full width, hover                    | `src/styles/refinements.css`  |
-| Điện thoại/tablet, breakpoint, thao tác chạm | `src/styles/responsive.css`   |
-| Form, menu, theme, tải dữ liệu               | `src/main.js`                 |
-| Hiệu ứng cuộn                                | `src/features/motion.js`      |
-| Mô phỏng Vật lý                              | `src/features/physics.js`     |
-| Dữ liệu đóng góp                             | `src/features/donations.js`   |
-| Validate và API Auth                         | `src/lib/auth-core.js`        |
-| Kết nối Supabase                             | `src/lib/supabase.js`         |
-| Ảnh/icon                                     | `public/assets/`              |
+| Muốn sửa                                     | File                             |
+| -------------------------------------------- | -------------------------------- |
+| Nội dung, section, thư viện trang            | `src/templates/pages.mjs`        |
+| Menu, footer, field, bảng dùng chung         | `src/templates/components.js`    |
+| Tailwind, màu, bố cục gốc                    | `src/styles/main.css`            |
+| Cỡ chữ, full width, hover                    | `src/styles/refinements.css`     |
+| Điện thoại/tablet, breakpoint, thao tác chạm | `src/styles/responsive.css`      |
+| Form, menu, theme, tải dữ liệu               | `src/main.js`                    |
+| Hiệu ứng cuộn                                | `src/features/motion.js`         |
+| Mô phỏng Vật lý                              | `src/features/physics.js`        |
+| Dữ liệu đóng góp                             | `src/features/live-donations.js` |
+| Validate và API Auth                         | `src/lib/auth-core.js`           |
+| Kết nối Supabase                             | `src/lib/supabase.js`            |
+| Ảnh/icon                                     | `public/assets/`                 |
 
 `web/*.html` chứa sẵn nội dung để dễ đọc và được commit, nhưng là bản sinh. Sau khi sửa template chạy `npm run generate`. Không chỉ sửa `web/` vì build sẽ ghi đè. CSS/JS cập nhật nóng qua Vite. Thêm trang vào đối tượng `pages` trong template; Vite tự nhận toàn bộ HTML khi build. Thêm liên kết vào thư viện nếu cần.
 
@@ -133,4 +133,4 @@ Sau khi có tên miền:
 
 ## 9. Phạm vi hiện tại
 
-Auth đã nối project thật và callback đã cấu hình; email với hộp thư thật chưa kiểm thử trọn vẹn. Bảng quỹ/giao dịch còn tĩnh; chưa có thanh toán thật. Virtual Lab có mô phỏng lý tưởng, chưa có AI. Ảnh giữ độ phân giải gốc từ thiết kế nên có giới hạn khi phóng lớn.
+Auth đã nối project thật và callback đã cấu hình; email với hộp thư thật chưa kiểm thử trọn vẹn. Quỹ cần được cấu hình bằng [hướng dẫn Casso và Google Sheets](DONATIONS.md) trước khi nhận chuyển khoản. Bài Newton dùng mô hình lý tưởng, có gợi ý theo số liệu và hỗ trợ bật trợ lý AI qua Edge Function. Thêm bài mới theo [quy chuẩn thí nghiệm](EXPERIMENT-TEMPLATE.md).

@@ -1,3 +1,7 @@
+import { initLiveDonations } from './features/live-donations.js';
+import { initNewton } from './features/newton.js';
+import './styles/story.css';
+import { initStory } from './features/story.js';
 import '@fontsource-variable/montserrat';
 import '@fontsource/be-vietnam-pro/200.css';
 import '@fontsource/be-vietnam-pro/300.css';
@@ -10,7 +14,6 @@ import './styles/responsive.css';
 import { initMotion } from './features/motion.js';
 import { auth, supabase } from './lib/supabase.js';
 import { safeNext, authError } from './lib/auth-core.js';
-import { defaultDonation, validAmount, sanitizeDonation } from './features/donations.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -193,10 +196,23 @@ function historyRows(rows) {
   });
   $('#history-empty').hidden = rows.length > 0;
 }
-function previewTransactions() {
+function transactionRows(rows) {
   const section = $('#transaction-content');
   if (!section) return;
-  section.innerHTML = `<h2 class="table-label">QUỸ</h2><div class="table-scroll"><table class="data-table"><thead><tr><th>Thời gian</th><th>Số tài khoản</th><th>Số tiền</th></tr></thead><tbody>${Array.from({ length: 2 }, () => '<tr><td>19:00:00 19/11/2026</td><td>08532486223</td><td>+ 1.000.000</td></tr>').join('')}</tbody></table></div><h2 class="table-label">THIẾT BỊ</h2><div class="table-scroll"><table class="data-table"><thead><tr><th>Thời gian</th><th>Dụng cụ</th><th>Số lượng</th></tr></thead><tbody><tr><td>19:00:00 19/11/2026</td><td>Thanh sắt</td><td>3</td></tr><tr><td>19:00:00 19/11/2026</td><td>Mạch điện</td><td>1</td></tr></tbody></table></div>`;
+  if (!rows.length) {
+    section.innerHTML = '<p class="empty-state">Bạn chưa có khoản đóng góp nào trong tài khoản này.</p>';
+    return;
+  }
+  section.innerHTML =
+    '<div class="table-scroll"><table class="data-table"><thead><tr><th>Thời gian</th><th>Mã phiếu</th><th>Số tiền</th><th>Trạng thái</th></tr></thead><tbody></tbody></table></div>';
+  const body = section.querySelector('tbody');
+  for (const item of rows) {
+    const row = body.insertRow();
+    cell(row, new Date(item.created_at).toLocaleString('vi-VN'));
+    cell(row, item.code);
+    cell(row, money(item.amount) + ' ₫');
+    cell(row, item.paid_at ? 'Đã xác nhận' : 'Chờ đối soát');
+  }
 }
 async function protectedPage() {
   const page = document.body.dataset.protected;
@@ -204,9 +220,9 @@ async function protectedPage() {
   if (params.get('preview') === '1') {
     $('.preview-banner').hidden = false;
     $$('.account-sidebar a').forEach((a) => (a.href += '?preview=1'));
-    const profile = { username: 'Ka', full_name: 'Phạm Hoàng Kim Anh', email: 'phamhoangkimanh3@gmail.com' };
+    const profile = { username: 'corelab-demo', full_name: 'Học sinh CoreLab', email: 'demo@example.com' };
     $$('[data-profile]').forEach((el) => (el.textContent = profile[el.dataset.profile]));
-    previewTransactions();
+    transactionRows([]);
     if (page === 'history')
       historyRows([
         { created_at: '2026-11-19T19:00:00+07:00', title: 'Động lực học' },
@@ -242,7 +258,13 @@ async function protectedPage() {
         .toUpperCase();
     }
     if (page === 'transactions') {
-      $('#transaction-content').innerHTML = '<div class="empty-state">Bạn chưa có giao dịch được xác minh.</div>';
+      const { data, error } = await supabase
+        .from('donation_intents')
+        .select('code,amount,created_at,paid_at')
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      transactionRows(data);
     }
     if (page === 'history') {
       const { data, error } = await supabase
@@ -284,94 +306,6 @@ onForm('#contact-form', async (data, form) => {
   if (error) throw error;
   status(form, 'Đã gửi thông tin. Cảm ơn bạn đã liên hệ CoreLab.');
   form.reset();
-});
-
-let donation = sanitizeDonation(readStorage('corelab-donation', defaultDonation));
-function updateDonation() {
-  saveStorage('corelab-donation', donation);
-  $$('[data-donation-total]').forEach((el) => (el.textContent = money(donation.amount)));
-  const values = {
-    name: donation.name,
-    type: donation.name ? (donation.company ? 'Tổ chức' : 'Cá nhân') : '',
-    recognition: donation.name ? (donation.anonymous ? 'Ẩn danh' : 'Công khai') : '',
-    message: donation.message,
-  };
-  $$('[data-summary]').forEach((el) => (el.textContent = values[el.dataset.summary]));
-}
-if ($('.donation-page')) {
-  updateDonation();
-  $$('[data-amount]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(Number(button.dataset.amount) === donation.amount));
-    button.addEventListener('click', () => {
-      donation.amount = Number(button.dataset.amount);
-      $('#custom-amount').value = '';
-      $('#amount-status').textContent = '';
-      $$('[data-amount]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      updateDonation();
-    });
-  });
-  const custom = $('#custom-amount');
-  if (custom && !$$('[data-amount]').some((b) => Number(b.dataset.amount) === donation.amount))
-    custom.value = donation.amount;
-  custom?.addEventListener('input', () => {
-    try {
-      donation.amount = validAmount(custom.value);
-      $('#amount-status').textContent = '';
-      $$('[data-amount]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      updateDonation();
-    } catch (e) {
-      $('#amount-status').textContent = e.message;
-    }
-  });
-  $('[data-next-amount]')?.addEventListener('click', (event) => {
-    try {
-      if (custom?.value) validAmount(custom.value);
-    } catch (e) {
-      event.preventDefault();
-      $('#amount-status').textContent = e.message;
-      custom.focus();
-    }
-  });
-  const info = $('#donation-information');
-  if (info) {
-    for (const [name, key] of [
-      ['donor-name', 'name'],
-      ['donor-email', 'email'],
-      ['donor-phone', 'phone'],
-      ['message', 'message'],
-    ])
-      info.elements[name].value = donation[key];
-    for (const name of ['company', 'anonymous', 'updates']) info.elements[name].checked = donation[name];
-    info.addEventListener('input', () => {
-      donation = {
-        ...donation,
-        name: info.elements['donor-name'].value,
-        email: info.elements['donor-email'].value,
-        phone: info.elements['donor-phone'].value,
-        message: info.elements.message.value,
-        company: info.elements.company.checked,
-        anonymous: info.elements.anonymous.checked,
-        updates: info.elements.updates.checked,
-      };
-      updateDonation();
-    });
-  }
-  onForm('#donation-information', async () => {
-    location.assign('./donate-payment.html');
-  });
-  $('#donation-confirm')?.addEventListener('click', () => {
-    const el = $('#donation-confirm-status');
-    el.textContent = donation.name
-      ? 'Đã xác nhận thông tin mẫu. Chưa có thanh toán nào được thực hiện.'
-      : 'Hãy nhập thông tin đóng góp ở bước 2 trước khi xác nhận.';
-  });
-}
-$$('[data-more-donors]').forEach((b) =>
-  b.addEventListener('click', () => toast('Đã hiển thị toàn bộ các dòng sao kê có trong bản thiết kế.')),
-);
-$('[data-sort-donors]')?.addEventListener('click', () => {
-  const rows = $$('#donor-rows>.donor-row');
-  $('#donor-rows').replaceChildren(...rows.reverse());
 });
 
 const themeIds = ['original', 'midnight', 'warm'];
@@ -434,8 +368,8 @@ $$('[data-policy]').forEach((button) =>
     $('h2', dialog).textContent = button.dataset.policy === 'privacy' ? 'Bảo mật' : 'Điều khoản';
     $('p', dialog).textContent =
       button.dataset.policy === 'privacy'
-        ? 'Thông tin đăng ký được lưu bằng Supabase Auth. Mỗi tài khoản chỉ được truy cập hồ sơ và lịch sử của chính mình. Bạn có thể đăng xuất để kết thúc phiên trên thiết bị.'
-        : 'CoreLab là website thực nghiệm học tập. Các bảng quỹ trong bản giao diện là dữ liệu minh họa. Luồng đóng góp hiện chưa thực hiện hay xác minh giao dịch tài chính.';
+        ? 'Thông tin đăng ký được lưu bằng Supabase Auth. Mỗi tài khoản chỉ được truy cập hồ sơ và lịch sử của chính mình. Thông tin liên hệ kê khai khi tạo phiếu đóng góp chỉ dùng cho việc đối soát của nhóm vận hành. Bạn có thể đăng xuất để kết thúc phiên trên thiết bị.'
+        : 'CoreLab cung cấp mô phỏng Vật lý cho học sinh. Quỹ chỉ ghi nhận khoản chuyển khoản đã được đối soát qua Casso.';
     dialog.showModal();
   }),
 );
@@ -480,3 +414,9 @@ if ($('#physics-canvas'))
   import('./features/physics.js').then(({ initPhysics }) => initPhysics({ readStorage, saveStorage, toast }));
 
 initMotion();
+
+initStory();
+
+initNewton(supabase);
+
+initLiveDonations(supabase).catch(console.error);

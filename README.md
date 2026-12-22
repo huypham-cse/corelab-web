@@ -21,7 +21,7 @@ Mở [Trang chủ](http://127.0.0.1:5173/) hoặc [Thư viện giao diện](http
 
 ```text
 corelab-web/
-├── web/                    18 trang HTML được sinh, có thể đọc trực tiếp
+├── web/                    20 trang HTML được sinh, có thể đọc trực tiếp
 ├── src/
 │   ├── main.js             Điểm vào: form, menu, theme, dữ liệu tài khoản
 │   ├── templates/          Nội dung trang và thành phần HTML dùng chung
@@ -31,7 +31,7 @@ corelab-web/
 │   │   └── responsive.css  Điện thoại, tablet, hướng ngang và thao tác chạm
 │   ├── lib/                Supabase client, cấu hình public, xử lý Auth
 │   └── features/           Chuyển động, mô phỏng Vật lý, dữ liệu đóng góp
-├── public/assets/          Ảnh/icon gốc, được copy vào bản build
+├── public/assets/          Ảnh/icon từ Figma và minh họa 3D của CoreLab
 ├── scripts/                Sinh HTML, tách ảnh, kiểm tra Auth thật
 ├── supabase/migrations/    SQL tạo bảng, trigger và RLS
 ├── tests/                  Kiểm tra Auth, liên kết và công thức
@@ -52,7 +52,7 @@ URL giữ nguyên; các file HTML nằm trong `web/`.
 | -------------------- | ------------------------------------------------------------------------------------------------------- |
 | Website              | `/index.html`, `/fund.html`, `/contact.html`                                                            |
 | Thư viện UI và theme | **`/themes.html`** — truy cập từ menu **Thư viện UI**                                                   |
-| Thực nghiệm          | `/virtual-lab.html`, `/simulation.html`                                                                 |
+| Thực nghiệm          | `/virtual-lab.html`, `/simulation.html`, `/newton.html`, `/experiment-standard.html`                    |
 | Tài khoản            | `/account.html`, `/transactions.html`, `/history.html`                                                  |
 | Đóng góp             | `/donate.html`, `/donate-information.html`, `/donate-payment.html`, `/donate-confirm.html`              |
 | Xác thực             | `/register.html`, `/login.html`, `/forgot-password.html`, `/reset-password.html`, `/auth-callback.html` |
@@ -77,7 +77,14 @@ Trang tài khoản yêu cầu đăng nhập. Thư viện UI có liên kết `?pr
 - Đã nối Supabase Auth: đăng ký email/mật khẩu, xác nhận email, đăng nhập/đăng xuất, khôi phục và đổi mật khẩu. Callback local đã cấu hình.
 - Hồ sơ tự tạo qua trigger; RLS giới hạn dữ liệu theo tài khoản. Đã kiểm tra chặn truy cập chéo; luồng email với hộp thư thật chưa được kiểm thử trọn vẹn.
 - Thư viện UI: ba theme, bảng màu, typography, thành phần, tìm kiếm và lọc trang. Mặc định dùng theme nguyên bản.
-- Mô phỏng con lắc và ném xiên chạy bằng Canvas; lưu đề bài vào lịch sử. Chưa tích hợp AI giải bài.
-- Bảng quỹ là dữ liệu tĩnh. Luồng đóng góp chưa nối cổng thanh toán hoặc xác minh giao dịch. Thông tin liên hệ cần thay bằng thông tin vận hành thật.
+- Virtual Lab có con lắc, ném xiên và bài Newton tương tác. Bài Newton có phản hồi theo số liệu, xuất CSV và tùy chọn trợ lý AI qua Supabase.
+- Quỹ đọc tổng các khoản đã xác nhận trên Supabase. Làm theo hướng dẫn vận hành để cấu hình tài khoản nhận, webhook Casso và Google Sheets.
 
 Các file `.env` được commit chỉ chứa **URL và publishable key được phép dùng trên trình duyệt**. Override cá nhân trong `.env.local` vẫn bị Git bỏ qua. Xem hướng dẫn trước khi đổi project hoặc triển khai tên miền mới.
+
+## Gây quỹ và phát triển thí nghiệm
+
+- [Vận hành quỹ, VietQR, Casso và Google Sheets](docs/DONATIONS.md)
+- [Quy chuẩn, mẫu và checklist duyệt thí nghiệm](docs/EXPERIMENT-TEMPLATE.md)
+
+Để bật trợ lý Newton, cấu hình `OPENAI_API_KEY`, `OPENAI_MODEL` và `CORELAB_SITE_ORIGINS` trong Edge Function Secrets, triển khai hàm `newton-coach`, rồi build frontend với `VITE_NEWTON_AI=true`. Thiết lập hiện giới hạn mỗi tài khoản 15 lượt mỗi ngày và toàn dự án 250 lượt mỗi ngày. Trợ lý nhận tối đa hai lượt đo và trả gợi ý bằng tiếng Việt. Khóa OpenAI chỉ có ở server.

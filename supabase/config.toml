@@ -1,0 +1,10 @@
+project_id = "corelab-web"
+
+[functions.corelab-donate]
+verify_jwt = false
+
+[functions.casso-webhook]
+verify_jwt = false
+
+[functions.newton-coach]
+verify_jwt = false

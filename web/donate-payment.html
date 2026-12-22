@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Tham gia quỹ — Thanh toán | CoreLab</title>
+    <title>Ủng hộ CoreLab | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
   </head>
   <body>
@@ -31,57 +31,82 @@
       </div>
     </header>
     <main id="main">
-      <section class="donation-page" data-step="3">
-        <div class="donation-left">
-          <h1>CHUNG TAY GÓP QUỸ CÙNG CORELAB</h1>
-          <div class="donation-panel">
-            <ol class="donation-steps" aria-label="Các bước đóng góp">
-              <li class="">
-                <a href="./donate.html"><b>1</b><span>Số tiền</span></a>
-              </li>
-              <li class="">
-                <a href="./donate-information.html"><b>2</b><span>Thông tin</span></a>
-              </li>
-              <li class="active">
-                <a href="./donate-payment.html" aria-current="step"><b>3</b><span>Thanh toán</span></a>
-              </li>
-              <li class="">
-                <a href="./donate-confirm.html"><b>4</b><span>Xác nhận</span></a>
-              </li>
-            </ol>
-            <div class="payment-content">
-              <div class="qr-placeholder">Mã QR</div>
-              <p>Thông tin chuyển khoản sẽ được hiển thị khi quỹ kết nối đơn vị thanh toán.</p>
+      <section class="project-page" id="live-donation">
+        <p class="story-kicker">Quỹ bộ dụng cụ CoreLab</p>
+        <h1>Góp một bộ thí nghiệm cho lớp học</h1>
+        <p>Khoản góp của bạn hỗ trợ mua dụng cụ để học sinh tự làm các bài thực hành Vật lý.</p>
+        <p id="live-donation-status" class="project-card" role="status">Đang kiểm tra kênh tiếp nhận…</p>
+        <ol class="donate-progress" aria-label="Các bước đóng góp">
+          <li aria-current="step">1. Số tiền</li>
+          <li>2. Thông tin</li>
+          <li>3. Chuyển khoản</li>
+          <li>4. Xác nhận</li>
+        </ol>
+        <form id="live-donation-form" class="project-card" hidden>
+          <fieldset data-donate-section="1">
+            <legend>Số tiền đóng góp</legend>
+            <div class="story-actions">
+              <button class="button button-soft" type="button" data-preset="50000">50.000 ₫</button
+              ><button class="button button-soft" type="button" data-preset="100000">100.000 ₫</button
+              ><button class="button button-soft" type="button" data-preset="200000">200.000 ₫</button
+              ><button class="button button-soft" type="button" data-preset="500000">500.000 ₫</button>
             </div>
+            <label class="field mt-4"
+              >Số tiền (VND)<input
+                id="live-donation-amount"
+                type="number"
+                inputmode="numeric"
+                min="1000"
+                max="1000000000"
+                step="1"
+                required /></label
+            ><button type="button" id="live-donation-next" class="button">Tiếp tục</button>
+          </fieldset>
+          <fieldset data-donate-section="2" hidden disabled>
+            <legend>Thông tin người đóng góp</legend>
+            <label class="field mt-4"
+              >Họ và tên<input
+                id="live-donation-name"
+                autocomplete="name"
+                minlength="2"
+                maxlength="120"
+                required /></label
+            ><label class="field mt-4"
+              >Email liên hệ<input
+                id="live-donation-email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required /></label
+            ><label class="checkbox mt-4"><input type="checkbox" id="live-donation-anon" />Ghi nhận ẩn danh</label>
+            <div class="story-actions">
+              <button class="button button-quiet" type="button" id="live-donation-back">Quay lại</button
+              ><button class="button" type="submit">Tạo mã chuyển khoản</button>
+            </div>
+          </fieldset>
+        </form>
+        <section id="live-payment" class="project-card" hidden>
+          <h2 id="live-payment-heading">Chuyển khoản qua VietQR</h2>
+          <div class="live-transfer">
+            <img id="live-payment-qr" width="240" height="240" alt="VietQR cho khoản đóng góp" />
+            <dl>
+              <dt>Người nhận</dt>
+              <dd id="live-bank-name"></dd>
+              <dt>Số tài khoản</dt>
+              <dd id="live-bank-account"></dd>
+              <dt>Số tiền</dt>
+              <dd id="live-pay-amount"></dd>
+              <dt>Nội dung chuyển khoản</dt>
+              <dd id="live-pay-code"></dd>
+            </dl>
           </div>
-          <p class="donation-disclaimer">Thanh toán trực tuyến chưa được kích hoạt.</p>
-          <div class="step-actions">
-            <a class="button button-soft" href="./donate-information.html">← Quay lại</a
-            ><a class="button" href="./donate-confirm.html">Xem xác nhận mẫu →</a>
+          <p>Kiểm tra người nhận, giữ đúng số tiền và nội dung. Trạng thái tự cập nhật khi Casso nhận giao dịch.</p>
+          <div class="story-actions">
+            <button class="button" id="live-payment-check">Kiểm tra giao dịch</button
+            ><button class="button button-quiet" id="live-payment-copy">Sao chép nội dung</button
+            ><button class="button button-quiet" id="live-payment-new">Tạo khoản khác</button>
           </div>
-        </div>
-        <aside class="donation-summary">
-          <h2>TÓM TẮT THÔNG TIN</h2>
-          <dl>
-            <div>
-              <dt>Người đóng góp</dt>
-              <dd data-summary="name"></dd>
-            </div>
-            <div>
-              <dt>Tư cách</dt>
-              <dd data-summary="type"></dd>
-            </div>
-            <div>
-              <dt>Ghi nhận</dt>
-              <dd data-summary="recognition"></dd>
-            </div>
-            <div>
-              <dt>Lời nhắn</dt>
-              <dd data-summary="message"></dd>
-            </div>
-          </dl>
-          <div class="donation-total"><b>TỔNG TIỀN</b><strong data-donation-total>500.000</strong></div>
-        </aside>
+        </section>
       </section>
     </main>
     <footer class="site-footer">
