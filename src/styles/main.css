@@ -228,10 +228,6 @@ textarea {
 .input::placeholder {
   color: #5b6b94;
 }
-.field-error {
-  color: #b42318;
-  font-size: 0.85rem;
-}
 .form-status {
   font-size: 1rem;
   line-height: 1.6;
@@ -247,11 +243,6 @@ textarea {
   font-size: 1rem;
   line-height: 1.4;
   font-weight: 600;
-}
-.surface {
-  background: var(--color-surface);
-  border: 1px solid #0b1f5c70;
-  border-radius: 0.75rem;
 }
 .site-footer {
   max-width: 90rem;
@@ -324,39 +315,6 @@ textarea {
 .theme-link {
   opacity: 0.85;
 }
-.fund-panel {
-  background: var(--color-navy);
-  color: #fff;
-  border-radius: 0.75rem;
-  padding: 2rem 5.7rem 1.1rem;
-}
-.fund-panel h1,
-.fund-panel h2 {
-  font-size: 2.5rem;
-  text-align: center;
-  font-weight: 700;
-  margin-bottom: 2.5rem;
-}
-.fund-metrics {
-  font-size: 1.5rem;
-  margin: 0 5.9rem;
-}
-.fund-metrics > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.fund-metrics strong {
-  font-size: 2rem;
-}
-.fund-metrics p {
-  margin-top: 0.9rem;
-}
-.progress-caption {
-  text-align: right;
-  font-size: 1.25rem;
-  margin: 0.7rem 0 0.2rem;
-}
 .progress {
   height: 2.11rem;
   border-radius: 2rem;
@@ -370,217 +328,10 @@ textarea {
   background: var(--color-primary);
   border-radius: inherit;
 }
-.donor-table {
-  background: var(--color-soft);
-  color: var(--color-navy);
-  border-radius: 0.5rem;
-  overflow: hidden;
-  margin-top: 3rem;
-}
-.donor-head {
-  display: grid;
-  grid-template-columns: 56% 44%;
-  border-bottom: 1px solid #0b1f5c55;
-  font-size: 2rem;
-  font-weight: 800;
-}
-.donor-head > * {
-  padding: 1rem 1.7rem;
-  border-right: 1px solid #0b1f5c55;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: transparent;
-}
-.donor-head button {
-  font-weight: 800;
-}
-.donor-head span {
-  font-size: 0.8rem;
-  align-self: flex-end;
-}
-.donor-row {
-  display: grid;
-  grid-template-columns: 35% 21% 44%;
-  align-items: center;
-  border-bottom: 1px solid #0b1f5c33;
-  min-height: 4rem;
-  font-size: 1rem;
-}
-.donor-row > div {
-  padding: 0.6rem 2rem;
-}
-.donor-row b {
-  font-size: 1rem;
-}
-.donor-row small {
-  display: block;
-  font-size: 0.9375rem;
-  font-weight: 300;
-}
-.donor-row > strong {
-  font-size: 1.25rem;
-}
-.donor-row > p {
-  font-size: 0.9375rem;
-  font-weight: 300;
-  text-align: center;
-  padding: 0.4rem;
-}
-.fund-actions {
-  display: flex;
-  gap: 2.5rem;
-  justify-content: center;
-  margin-top: 1.1rem;
-}
-.fund-actions .button {
-  width: 18rem;
-  font-size: 1.5rem;
-  min-height: 3.375rem;
-}
-.fund-main {
-  padding: 3.625rem 4.875rem 3.6875rem;
-  min-height: 52.1875rem;
-}
-.fund-note {
-  font-size: 0.75rem;
-  margin: 0.7rem 0 0;
-  text-align: center;
-  color: #5b6b94;
-}
-.fund-mini {
-  position: absolute;
-  right: 2.125rem;
-  top: 1.75rem;
-  width: 28.875rem;
-  height: 19.3125rem;
-  padding: 1.2rem 1.3rem 0.7rem;
-}
-.fund-mini h2 {
-  font-size: 1.5rem;
-  text-align: left;
-  margin-bottom: 1rem;
-}
-.fund-mini .fund-metrics {
-  margin: 0 0.8rem;
-  font-size: 1rem;
-}
-.fund-mini .fund-metrics strong {
-  font-size: 1.375rem;
-}
-.fund-mini .fund-metrics p {
-  margin-top: 0.5rem;
-}
-.fund-mini .progress-caption {
-  font-size: 0.75rem;
-  margin: 0;
-}
-.fund-mini .progress {
-  height: 0.9375rem;
-}
-.fund-mini .donor-table {
-  margin-top: 0.7rem;
-  border-radius: 0.5rem;
-}
-.fund-mini .donor-row {
-  grid-template-columns: 60% 40%;
-  min-height: 2.2rem;
-}
-.fund-mini .donor-row > div {
-  padding: 0.3rem 2.5rem;
-}
-.fund-mini .donor-row b {
-  font-size: 0.75rem;
-}
-.fund-mini .donor-row small {
-  font-size: 0.5rem;
-}
-.fund-mini .donor-row > strong {
-  font-size: 0.9375rem;
-}
-.fund-mini .fund-actions {
-  justify-content: flex-start;
-  margin-top: 0.65rem;
-}
-.fund-mini .button {
-  font-size: 0.625rem;
-  width: 8.125rem;
-  min-height: 1.5625rem;
-  padding: 0.25rem;
-  border-radius: 0.625rem;
-}
-.about {
-  height: 35.4375rem;
-  display: grid;
-  grid-template-columns: 44.5% 55.5%;
-  align-items: start;
-}
-.about-illustration {
-  height: 35.25rem;
-  width: 100%;
-  object-fit: cover;
-}
-.about-content {
-  padding: 3.6rem 6.5rem 0 4.2rem;
-}
 .eyebrow {
   color: var(--color-primary);
   font-size: 1.125rem;
   font-weight: 700;
-}
-.about h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin: 1rem 0 1.5rem;
-  white-space: nowrap;
-}
-.about-content > p:not(.eyebrow) {
-  font: 300 1.25rem/1.25 var(--font-body);
-  color: #111;
-}
-.about-actions {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2.3rem;
-}
-.about-actions a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-radius: 0.75rem;
-  background: var(--color-soft);
-  font: 300 1.1875rem var(--font-body);
-  padding: 0.6rem;
-  white-space: nowrap;
-}
-.community {
-  height: 58.3125rem;
-  background: url('/assets/figma-139fdefdb4c1.png') center/100% 100%;
-  padding: 1.875rem 4.875rem;
-}
-.community-panel {
-  background: #dce6f8bb;
-  border-radius: 0.75rem;
-  padding: 2rem 1.75rem;
-  height: 28.4rem;
-}
-.community h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin: 0.65rem 0 1.1rem;
-  white-space: nowrap;
-}
-.community-intro {
-  font: 300 1.25rem/1.25 var(--font-body);
-  color: #111;
-  max-width: 74rem;
-}
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.1rem;
-  margin: 2.5rem 0.75rem 0;
 }
 .stat-card {
   border-radius: 1.25rem;
@@ -608,35 +359,6 @@ textarea {
 }
 .stat-card p {
   font: 300 1rem/1.25 var(--font-body);
-}
-.home-cta {
-  height: 12.625rem;
-  display: grid;
-  grid-template-columns: 27rem 1fr;
-  align-items: center;
-  gap: 4rem;
-  padding: 2rem 7.8rem;
-}
-.home-cta > div:first-child {
-  display: grid;
-  gap: 1rem;
-}
-.home-cta .button {
-  background: var(--color-slate);
-  font-size: 1.5rem;
-  font-weight: 500;
-  min-height: 3.0625rem;
-}
-.home-cta h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 0.5rem;
-}
-.home-cta p {
-  font-size: 1.25rem;
-  font-weight: 300;
-  line-height: 1.25;
 }
 .contact-section {
   min-height: 44.375rem;
@@ -823,10 +545,6 @@ textarea {
 }
 .data-table a {
   text-decoration: underline;
-}
-.table-label {
-  font-size: 1.25rem;
-  margin-top: 1.8rem;
 }
 .empty-state {
   padding: 4rem 1rem;
@@ -1026,208 +744,6 @@ textarea {
 .lab-explanation p {
   font: 400 1.25rem/1.6 var(--font-body);
 }
-.donation-page {
-  min-height: 40rem;
-  padding: 6.8125rem 3.5rem 3.5rem;
-  display: grid;
-  grid-template-columns: minmax(0, 54.8125rem) 26.0625rem;
-  column-gap: 2.0625rem;
-  align-items: start;
-}
-.donation-left h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  white-space: nowrap;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-  padding-left: 0.3rem;
-}
-.donation-panel {
-  padding: 0.9rem 1rem 2rem;
-  border: 1px solid #0b1f5c80;
-  border-radius: 0.75rem;
-  background: var(--color-surface);
-  min-height: 21.125rem;
-}
-.donation-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-}
-.donation-steps li {
-  border-top: 0.375rem solid var(--color-navy);
-  padding-top: 0.7rem;
-}
-.donation-steps li.active {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-.donation-steps a {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  font-size: 1.25rem;
-  white-space: nowrap;
-}
-.donation-steps b {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  width: 2.1875rem;
-  height: 2.1875rem;
-  background: var(--color-navy);
-  color: white;
-  font-size: 1.25rem;
-}
-.donation-steps .active b {
-  background: var(--color-primary);
-}
-.donation-amount {
-  padding: 2.4rem 1rem 0.4rem;
-}
-.donation-amount h2,
-.donation-amount label {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 0 0 0.7rem;
-}
-.amount-buttons {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  margin-bottom: 2rem;
-}
-.amount-buttons button {
-  min-width: 6.9rem;
-  background: var(--color-soft);
-  border: 1px solid #0b1f5c90;
-  color: var(--color-navy);
-  padding: 0.4rem 0.7rem;
-  border-radius: 0.75rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.amount-buttons button[aria-pressed='true'] {
-  background: var(--color-primary);
-  color: white;
-  border-color: var(--color-primary);
-}
-.donation-amount input {
-  display: block;
-  max-width: 40rem;
-  min-height: 2.3125rem;
-  text-align: center;
-  padding: 0.3rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.donation-summary {
-  border: 1px solid #0b1f5c80;
-  border-radius: 0.75rem;
-  padding: 1.8rem 1.3rem 2.6rem;
-  background: var(--color-surface);
-  min-height: 25.375rem;
-}
-.donation-summary h2 {
-  font-size: 1.625rem;
-  font-weight: 800;
-  text-align: center;
-  margin-bottom: 2rem;
-}
-.donation-summary dl > div {
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #0b1f5c90;
-  min-height: 3.125rem;
-  font-size: 1.25rem;
-}
-.donation-summary dd {
-  margin: 0;
-  font-size: 1rem;
-  max-width: 55%;
-  overflow-wrap: anywhere;
-  text-align: right;
-}
-.donation-total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 2.5rem;
-}
-.donation-total b {
-  font-size: 1.375rem;
-  font-weight: 800;
-}
-.donation-total strong {
-  font-size: 2.375rem;
-  color: var(--color-primary);
-  font-weight: 800;
-}
-.step-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-.step-actions .button {
-  font-size: 0.85rem;
-  min-height: 2.25rem;
-  padding: 0.3rem 1rem;
-}
-.donation-information {
-  min-height: 57.25rem;
-}
-.donation-info-form {
-  padding: 1.5rem 1rem 0;
-  display: grid;
-  grid-template-columns: 1fr 0.85fr;
-  gap: 1.5rem 3.2rem;
-}
-.donation-info-form .company-field,
-.donation-info-form .message-field,
-.donation-info-form .checkbox,
-.donation-info-form .form-status {
-  grid-column: 1/-1;
-}
-.donation-info-form .company-field {
-  width: 51%;
-}
-.donation-info-form .field {
-  font-size: 1.25rem;
-}
-.donation-info-form .message-field textarea {
-  min-height: 8rem;
-}
-.qr-placeholder {
-  width: 13.125rem;
-  height: 13.125rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-soft);
-  border: 1px solid #0b1f5c80;
-  border-radius: 0.75rem;
-  font-size: 1rem;
-  font-weight: 600;
-}
-.payment-content {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding: 1.5rem 4.5rem 0;
-}
-.payment-content p {
-  font-size: 1rem;
-  max-width: 25rem;
-  line-height: 1.6;
-}
 .confirmation {
   display: flex;
   justify-content: center;
@@ -1237,14 +753,6 @@ textarea {
   width: 18rem;
   font-size: 1.5rem;
   min-height: 3.375rem;
-}
-.donation-panel.confirm-panel {
-  min-height: 13.4375rem;
-}
-.donation-disclaimer {
-  font-size: 0.75rem;
-  color: #5b6b94;
-  margin-top: 0.6rem;
 }
 .auth-page {
   min-height: calc(100vh - 4rem);
@@ -1345,12 +853,6 @@ textarea {
 }
 .auth-switch {
   text-align: center;
-}
-.auth-notice {
-  font-size: 0.85rem !important;
-  background: var(--color-soft);
-  padding: 1rem;
-  border-radius: 0.75rem;
 }
 .toast {
   position: fixed;
@@ -1601,34 +1103,6 @@ html[data-theme='warm'] {
   --color-surface: #fcf8f1;
   --color-slate: #705848;
 }
-.about-illustration {
-  object-position: 8.1% center;
-}
-.community {
-  background-size: 100% 115.48%;
-  background-position: center 16.45%;
-}
-.fund-mini h2 {
-  margin-bottom: 0.6rem;
-  line-height: 1.2;
-}
-.fund-mini .fund-metrics {
-  line-height: 1.2;
-}
-.fund-mini .fund-metrics p {
-  margin-top: 0.4rem;
-}
-.fund-mini .donor-row {
-  height: 2.4rem;
-  min-height: 0;
-  line-height: 1.15;
-}
-.fund-mini .donor-row > div {
-  padding: 0.25rem 2.5rem;
-}
-.fund-mini .progress-caption {
-  margin: 0.25rem 0;
-}
 .profile-grid {
   gap: 1.25rem;
 }
@@ -1742,94 +1216,8 @@ html[data-theme='warm'] {
     width: 21%;
     height: auto;
   }
-  .hero:has(.fund-mini) {
-    padding-bottom: 19rem;
-    aspect-ratio: auto;
-    height: calc(56vw + 19rem);
-  }
-  .hero:has(.fund-mini) .hero-background {
-    height: 56vw;
-  }
-  .hero:has(.fund-mini) .hero-neon {
-    top: 25vw;
-  }
-  .fund-mini {
-    left: 1rem;
-    right: 1rem;
-    top: auto;
-    bottom: 0.75rem;
-    width: auto;
-    max-width: 30rem;
-    margin: auto;
-    height: 18rem;
-  }
-  .fund-mini .donor-row > div {
-    padding: 0.3rem 1rem;
-  }
-  .fund-mini h2 {
-    font-size: 1.2rem;
-  }
-  .fund-mini .fund-metrics {
-    font-size: 0.9rem;
-  }
-  .fund-mini .fund-metrics strong {
-    font-size: 1.05rem;
-  }
-  .about {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-  }
-  .about-illustration {
-    height: auto;
-    max-height: 24rem;
-    object-fit: cover;
-  }
-  .about-content {
-    padding: 2rem 1.25rem;
-  }
   .eyebrow {
     font-size: 0.75rem;
-  }
-  .about h1 {
-    font-size: 1.7rem;
-    white-space: normal;
-    margin: 0.7rem 0 1rem;
-  }
-  .about-content > p:not(.eyebrow) {
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-  .about-actions {
-    flex-direction: column;
-    margin-top: 1.2rem;
-  }
-  .about-actions a {
-    font-size: 0.9rem;
-  }
-  .community {
-    height: auto;
-    min-height: 50rem;
-    padding: 1.5rem 1rem 15rem;
-    background-size: cover;
-    background-position: center bottom;
-  }
-  .community-panel {
-    height: auto;
-    padding: 1.5rem 1rem;
-  }
-  .community h2 {
-    font-size: 1.65rem;
-    white-space: normal;
-  }
-  .community-intro {
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-  .stat-grid {
-    grid-template-columns: 1fr;
-    margin: 1.5rem 0 0;
-    gap: 1rem;
   }
   .stat-card {
     min-height: 0;
@@ -1850,25 +1238,6 @@ html[data-theme='warm'] {
   .stat-card p {
     font-size: 0.85rem;
     grid-column: 2;
-  }
-  .home-cta {
-    height: auto;
-    padding: 2rem 1.25rem;
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 1.5rem;
-    align-items: stretch;
-  }
-  .home-cta h2 {
-    font-size: 1.5rem;
-    line-height: 1.3;
-  }
-  .home-cta p {
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-  .home-cta .button {
-    font-size: 1rem;
   }
   .site-footer {
     padding: 2rem 1.25rem 1rem;
@@ -1906,68 +1275,8 @@ html[data-theme='warm'] {
   .footer-bottom {
     font-size: 0.7rem;
   }
-  .fund-main {
-    padding: 2rem 1rem;
-    min-height: 0;
-  }
-  .fund-panel {
-    padding: 1.5rem 1rem;
-  }
-  .fund-panel h1 {
-    font-size: 1.4rem;
-    margin-bottom: 1.5rem;
-  }
-  .fund-metrics {
-    margin: 0;
-    font-size: 0.9rem;
-  }
-  .fund-metrics strong {
-    font-size: 1.1rem;
-  }
-  .progress-caption {
-    font-size: 0.75rem;
-  }
   .progress {
     height: 1rem;
-  }
-  .donor-table {
-    margin-top: 1.25rem;
-  }
-  .donor-head {
-    font-size: 1rem;
-    grid-template-columns: 60% 40%;
-  }
-  .donor-head > * {
-    padding: 0.75rem 0.5rem;
-  }
-  .donor-row {
-    grid-template-columns: 60% 40%;
-  }
-  .donor-row > div {
-    padding: 0.65rem 0.5rem;
-  }
-  .donor-row b {
-    font-size: 0.7rem;
-  }
-  .donor-row small {
-    font-size: 0.6rem;
-  }
-  .donor-row > strong {
-    font-size: 0.8rem;
-  }
-  .donor-row > p {
-    grid-column: 1/-1;
-    text-align: left;
-    padding: 0 0.5rem 0.5rem;
-    font-size: 0.7rem;
-  }
-  .fund-actions {
-    gap: 1rem;
-  }
-  .fund-actions .button {
-    font-size: 0.9rem;
-    min-height: 2.5rem;
-    width: 50%;
   }
   .contact-section {
     grid-template-columns: 1fr;
@@ -2065,9 +1374,6 @@ html[data-theme='warm'] {
   .data-table th {
     padding: 0.6rem;
   }
-  .table-label {
-    font-size: 1rem;
-  }
   .lab-start {
     height: auto;
     padding: 2rem 1rem;
@@ -2157,102 +1463,6 @@ html[data-theme='warm'] {
   }
   .lab-explanation p {
     font-size: 1rem;
-  }
-  .donation-page {
-    grid-template-columns: 1fr;
-    padding: 2.5rem 1rem;
-    gap: 1.5rem;
-    min-height: 0;
-  }
-  .donation-left h1 {
-    font-size: 1.5rem;
-    white-space: normal;
-    margin-bottom: 1rem;
-  }
-  .donation-panel {
-    padding: 0.75rem;
-    min-height: 0;
-  }
-  .donation-steps {
-    gap: 0.35rem;
-  }
-  .donation-steps li {
-    border-top-width: 0.25rem;
-  }
-  .donation-steps a {
-    font-size: 0.65rem;
-    gap: 0.3rem;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .donation-steps b {
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 0.85rem;
-  }
-  .donation-amount {
-    padding: 1.5rem 0 0.5rem;
-  }
-  .donation-amount h2,
-  .donation-amount label {
-    font-size: 1rem;
-  }
-  .amount-buttons {
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .amount-buttons button {
-    font-size: 0.85rem;
-    min-width: 4.6rem;
-    padding: 0.5rem;
-  }
-  .donation-amount input {
-    font-size: 1rem;
-  }
-  .donation-summary {
-    padding: 1.5rem;
-    min-height: 0;
-  }
-  .donation-summary h2 {
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-  }
-  .donation-summary dl > div {
-    font-size: 0.9rem;
-  }
-  .donation-summary dd {
-    font-size: 0.85rem;
-  }
-  .donation-total {
-    margin-top: 1.5rem;
-  }
-  .donation-total b {
-    font-size: 1rem;
-  }
-  .donation-total strong {
-    font-size: 1.8rem;
-  }
-  .donation-info-form {
-    padding: 1.5rem 0 0;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-  .donation-info-form .company-field {
-    width: 100%;
-  }
-  .donation-info-form .field {
-    font-size: 0.9rem;
-  }
-  .donation-info-form .checkbox {
-    font-size: 0.8rem;
-  }
-  .payment-content {
-    flex-direction: column;
-    padding: 1.5rem 0.5rem;
-    gap: 1rem;
-  }
-  .payment-content p {
-    font-size: 0.85rem;
   }
   .confirmation {
     padding: 2rem 0 1rem;
