@@ -34,6 +34,8 @@ export function initPhysics({ readStorage, saveStorage, toast }) {
       input.disabled = i >= 3;
     });
   };
+  // Name the active sliders and disable the spare ones before the first run, not only after it.
+  labels();
   function draw() {
     const { length, angle, gravity, speed } = values();
     const w = canvas.width,

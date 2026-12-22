@@ -52,7 +52,7 @@ themePages['themes.html'] = doc(
   ]
     .map(
       ([id, name, text, picture, colors, badge]) =>
-        `<article class="theme-card" data-theme-card="${id}"><div class="theme-card-image">${img(picture, name, '', 'loading="lazy"')}<span>${badge}</span></div><div class="theme-card-content"><h3>${name}</h3><p>${text}</p><div class="theme-swatches">${colors.map((c) => `<i style="--swatch:${c}" aria-label="${c}"></i>`).join('')}</div><button class="button" data-apply-theme="${id}">Áp dụng theme</button></div></article>`,
+        `<article class="theme-card" data-theme-card="${id}"><div class="theme-card-image">${img(picture, name, '', 'loading="lazy"')}<span>${badge}</span></div><div class="theme-card-content"><h3>${name}</h3><p>${text}</p><div class="theme-swatches">${colors.map((c) => `<i style="--swatch:${c}" role="img" aria-label="${c}"></i>`).join('')}</div><button class="button" data-apply-theme="${id}">Áp dụng theme</button></div></article>`,
     )
     .join(
       '',

@@ -17,6 +17,6 @@ accountPages['transactions.html'] = doc(
 accountPages['history.html'] = doc(
   'Lịch sử',
   'account.html',
-  `<div class="preview-banner" hidden>Chế độ xem giao diện. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a></div><div class="account-shell">${account('history', '<h1>Lịch sử</h1><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Thời gian</th><th scope="col">TÊN</th><th scope="col">CHI TIẾT</th></tr></thead><tbody id="history-rows"></tbody></table></div><p class="empty-state" id="history-empty" hidden>Bạn chưa thực hiện thí nghiệm nào. <a class="underline" href="./virtual-lab.html">Khám phá Virtual Lab</a></p>')}</div>`,
+  `<div class="preview-banner" hidden>Chế độ xem giao diện. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a></div><div class="account-shell">${account('history', '<h1>Lịch sử</h1><div class="table-scroll" tabindex="0" role="region" aria-label="Bảng lịch sử, cuộn ngang được"><table class="data-table"><thead><tr><th scope="col">Thời gian</th><th scope="col">TÊN</th><th scope="col">CHI TIẾT</th></tr></thead><tbody id="history-rows"></tbody></table></div><p class="empty-state" id="history-empty" hidden>Bạn chưa thực hiện thí nghiệm nào. <a class="underline" href="./virtual-lab.html">Khám phá Virtual Lab</a></p>')}</div>`,
   `data-protected="history"`,
 );

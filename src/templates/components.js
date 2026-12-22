@@ -1,24 +1,9 @@
-export const assets = {
-  logo: 'figma-521a5c2ad9a9.png',
-  home: 'figma-b4e6b75a3e00.png',
-  lab: 'figma-b9be72523926.png',
-  bank: 'figma-1385faca7fac.png',
-  phone: 'figma-a4f2e5085e7a.png',
-  settings: 'figma-5051a6e5c652.png',
-  white: 'figma-fc6c752b269b.png',
-  hero: 'figma-8f4d7e03a825.png',
-  neon: 'figma-15b86ae8a08b.png',
-  kit: 'figma-236ae64bd3bf.png',
-  room: 'figma-139fdefdb4c1.png',
-  education: 'figma-7303731044cb.png',
-  hand: 'figma-5a24452fbed5.png',
-  code: 'figma-2c894ec7168e.png',
-  account: 'figma-1242e54bf6c7.png',
-  money: 'figma-3bb040647d91.png',
-  history: 'figma-2a95ce01f360.png',
+import { images } from './images.mjs';
+
+export const img = (name, alt = '', cls = '', extra = '') => {
+  const [width, height] = images[name].size;
+  return `<img src="./assets/web/${name}.webp" width="${width}" height="${height}" alt="${alt}" class="${cls}" ${extra}>`;
 };
-export const img = (name, alt = '', cls = '', extra = '') =>
-  `<img src="./assets/${assets[name]}" alt="${alt}" class="${cls}" ${extra}>`;
 export const description =
   'Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng đồng đam mê khoa học thực nghiệm.';
 export const nav = (active = '') =>
@@ -36,7 +21,7 @@ export const nav = (active = '') =>
     )
     .join('')}</nav></div></header>`;
 export const footer = () =>
-  `<footer class="site-footer"><div class="footer-grid"><section class="footer-brand"><a href="./index.html" class="footer-logo">${img('white')}<strong>CoreLab</strong></a><p class="tagline">"Bring Physics Experiment to Everyone"</p><p class="footer-description">${description}</p></section><section><h2>KHÁM PHÁ TÀI LIỆU</h2><a href="./virtual-lab.html">Cơ học &amp; Động học 10</a><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a><a href="./themes.html" class="theme-link">Thư viện theme ↗</a></section><section><h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2><a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a></section></div><div class="footer-bottom"><button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button><span>⌄</span></div></footer>`;
+  `<footer class="site-footer"><div class="footer-grid"><section class="footer-brand"><a href="./index.html" class="footer-logo">${img('white', '', '', 'loading="lazy"')}<strong>CoreLab</strong></a><p class="tagline">"Bring Physics Experiment to Everyone"</p><p class="footer-description">${description}</p></section><section><h2>KHÁM PHÁ TÀI LIỆU</h2><a href="./virtual-lab.html">Cơ học &amp; Động học 10</a><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a><a href="./themes.html" class="theme-link">Thư viện theme ↗</a></section><section><h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2><a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a></section></div><div class="footer-bottom"><button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button><span>⌄</span></div></footer>`;
 export const hero = () =>
   `<section class="hero" aria-label="Phòng thí nghiệm CoreLab">${img('hero', 'Bàn thực hành Vật lý với thiết bị đo, máy hiện sóng và con lắc', 'hero-background', 'fetchpriority="high"')}${img('neon', 'CoreLab — Bring Physics Experiment to Everyone', 'hero-neon')}</section>`;
 export const accountSidebar = (active) =>
@@ -44,4 +29,4 @@ export const accountSidebar = (active) =>
 export const field = (name, label, type = 'text', extra = '') =>
   `<label class="field" for="${name}"><span>${label}</span><input id="${name}" name="${name}" type="${type}" ${extra}></label>`;
 export const doc = (title, active, content, body = '') =>
-  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1F5C"><meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập."><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/${assets.lab}"></head><body ${body}>${nav(active)}<main id="main">${content}</main>${footer()}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog"><button class="dialog-close" aria-label="Đóng">×</button><h2></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;
+  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1F5C"><meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập."><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/web/favicon.png"></head><body ${body}>${nav(active)}<main id="main">${content}</main>${footer()}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog" aria-labelledby="policy-title"><button class="dialog-close" aria-label="Đóng">×</button><h2 id="policy-title"></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;

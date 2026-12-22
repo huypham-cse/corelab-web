@@ -5,8 +5,36 @@
   --color-soft: #dce6f8;
   --color-surface: #f1f6ff;
   --color-slate: #334066;
-  --font-sans: 'Montserrat Variable', Montserrat, sans-serif;
-  --font-body: 'Be Vietnam Pro', sans-serif;
+  --font-sans: 'Montserrat Variable', Montserrat, 'Montserrat Fallback', sans-serif;
+  --font-body: 'Be Vietnam Pro', 'Be Vietnam Fallback', sans-serif;
+}
+/* Arial-compatible fallbacks scaled to the web fonts' width and line height, so text does not move
+   when the web fonts arrive. */
+@font-face {
+  font-family: 'Montserrat Fallback';
+  font-weight: 100 500;
+  src: local('Arial'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 114%;
+  ascent-override: 84.9%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Montserrat Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Arimo Bold');
+  size-adjust: 111%;
+  ascent-override: 87.2%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Be Vietnam Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 110.4%;
+  ascent-override: 90.6%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }
 :root {
   font-family: var(--font-sans);
@@ -68,8 +96,15 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 3px solid var(--focus-ring, #2563eb);
   outline-offset: 4px;
+}
+/* The blue ring has less than 3:1 contrast on these navy surfaces. */
+.site-footer,
+.account-sidebar,
+.contact-form,
+.lab-history {
+  --focus-ring: #fff;
 }
 input,
 textarea,
@@ -427,6 +462,9 @@ textarea {
 .contact-form .form-status {
   font-size: 0.8rem;
 }
+.contact-form .form-status[data-error='true'] {
+  color: #ffc9c2;
+}
 .account-shell {
   display: grid;
   grid-template-columns: 20.125rem 1fr;
@@ -725,10 +763,10 @@ textarea {
 }
 .lab-chat .send-button {
   font-size: 0.75rem;
-  width: 1.4rem;
-  height: 1.4rem;
-  top: 0.35rem;
-  right: 0.4rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  top: 0.3rem;
+  right: 0.35rem;
 }
 .lab-explanation {
   grid-column: 2/4;
@@ -840,7 +878,9 @@ textarea {
 .toggle-password {
   position: absolute;
   right: 0.75rem;
-  bottom: 0.95rem;
+  bottom: 0.78rem;
+  min-height: 1.5rem;
+  min-width: 1.5rem;
   font-size: 0.75rem;
   color: var(--color-navy);
   background: transparent;
