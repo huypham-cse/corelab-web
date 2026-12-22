@@ -1,5 +1,7 @@
 # CoreLab
 
+[Mở website CoreLab](https://huypham-cse.github.io/corelab-web/)
+
 Website HTML + Tailwind CSS cho dự án phòng thí nghiệm Vật lý. Giữ phong cách navy–trắng, ảnh và font gốc của [thiết kế OPC](https://www.figma.com/design/mdr5IdBAP7zkgmrQjwchV5/OPC?node-id=0-1), thêm responsive, chuyển động nhẹ và Supabase Auth.
 
 ## Chạy ngay
