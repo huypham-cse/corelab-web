@@ -1,30 +1,19 @@
-# Đối chiếu Figma → HTML
+# Figma mapping
 
-File gốc: OPC / Page 1, xuất ngày 2026-12-19. Bản SVG giữ text và tên layer; manifest chứa tọa độ, màu, font và ảnh gốc đã tách.
+The [OPC Figma file](https://www.figma.com/design/mdr5IdBAP7zkgmrQjwchV5/OPC?node-id=0-1), page 1, was exported on 19 December 2026 to `design/figma/`. `npm run design:extract` produces `design/manifest.json` and the original images from those SVGs.
 
-| Frame Figma      | Kích thước  | Trang / thành phần                             |
-| ---------------- | ----------- | ---------------------------------------------- |
-| TRANG CHỦ        | 1440 × 2885 | `index.html`                                   |
-| LIÊN HỆ          | 1440 × 1900 | `contact.html`                                 |
-| QUỸ CORELAB      | 1440 × 2025 | `fund.html`                                    |
-| CORELAB - 1      | 1440 × 1024 | `virtual-lab.html`                             |
-| CORELAB - 2      | 1440 × 1500 | `simulation.html`                              |
-| TÀI KHOẢN - 1    | 1440 × 1024 | `account.html?preview=1`                       |
-| TÀI KHOẢN - 2    | 1440 × 1024 | `transactions.html?preview=1`                  |
-| TÀI KHOẢN - 3    | 1440 × 1024 | `history.html?preview=1`                       |
-| THAM GIA QUỸ - 1 | 1440 × 1024 | `donate.html`                                  |
-| THAM GIA QUỸ - 2 | 1440 × 1300 | `donate-information.html`                      |
-| THAM GIA QUỸ - 3 | 1440 × 1024 | `donate-payment.html`                          |
-| THAM GIA QUỸ - 4 | 1440 × 1024 | `donate-confirm.html`                          |
-| THANH ĐIỀU HƯỚNG | 1448 × 72   | `nav()` trong `src/templates/components.js`    |
-| CHÂN TRANG       | 1440 × 320  | `footer()` trong `src/templates/components.js` |
+This is a historical reference. The current rules are in [UI and UX](../docs/UI-UX.md).
 
-Trang bổ sung: thư viện theme, đăng ký, đăng nhập, quên mật khẩu, đặt lại mật khẩu, callback email.
+| Figma frame | Size | Page or component | Today |
+| --- | --- | --- | --- |
+| TRANG CHỦ | 1440 × 2885 | `index.html` | Replaced by the story homepage |
+| QUỸ CORELAB | 1440 × 2025 | `fund.html` | Replaced; shows only the verified total |
+| THAM GIA QUỸ 1–4 | 1440 × 1024–1300 | `donate.html` and the three step URLs | Replaced by one checkout |
+| LIÊN HỆ | 1440 × 1900 | `contact.html` | Follows the frame |
+| CORELAB 1 | 1440 × 1024 | `virtual-lab.html` | Newton lesson added above it |
+| CORELAB 2 | 1440 × 1500 | `simulation.html` | Follows the frame, including four unused sliders |
+| TÀI KHOẢN 1–3 | 1440 × 1024 | `account.html`, `transactions.html`, `history.html` | Follows the frames |
+| THANH ĐIỀU HƯỚNG | 1448 × 72 | `nav()` in `src/templates/components.js` | Follows the frame, with a mobile menu |
+| CHÂN TRANG | 1440 × 320 | `footer()` in `src/templates/components.js` | Follows the frame |
 
-Các bổ sung cần thiết để tương tác: nút tiếp tục/quay lại trong luồng đóng góp, trạng thái form và lỗi, đăng xuất, liên kết thư viện theme. Dữ liệu cá nhân mẫu chỉ hiển thị trong chế độ preview có nhãn; trang tài khoản thật dùng Supabase. Các màn hình mobile được thiết kế responsive vì file Figma chỉ có khung desktop.
-
-Ảnh bộ kit dùng cùng phép cắt như pattern SVG gốc (object-position 8.1%). Bảng màu gốc #0B1F5C, #2563EB, #DCE6F8, #F1F6FF, #334066. Font được đóng gói với ứng dụng để không phụ thuộc CDN.
-
-Đã kiểm tra trực quan trên trình duyệt: trang chủ, tài khoản mẫu, thư viện theme, luồng đóng góp và mô phỏng. Đã kiểm tra tràn ngang/ảnh hỏng ở độ rộng 390px; khung desktop đối chiếu ở 1440px. Chưa có phép đo sai khác ảnh từng pixel tự động; không xem kiểm tra bố cục là chứng nhận khớp từng pixel.
-
-Refinement: website hiện phủ full width, giảm typography và bổ sung chuyển động nhẹ; HTML sinh nằm trong `web/`, CSS tinh chỉnh tại `src/styles/refinements.css`. Giữ màu, ảnh và cấu trúc section ban đầu.
+The Figma file has desktop frames only. The mobile layouts, Auth pages, UI library, Newton lesson and experiment standard were designed in code. The frames' donor rows and amounts were placeholders; do not copy them to the site.
