@@ -71,13 +71,13 @@ export function initNewton(supabase) {
     aiButton.hidden = !supabase || import.meta.env.VITE_NEWTON_AI !== 'true';
     const end = (run.distance / 24) * (cart.parentElement.clientWidth - cart.offsetWidth);
     animation?.cancel();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      animation = cart.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + end + 'px)' }], {
-        duration: 2000,
-        easing: 'ease-in',
-        fill: 'forwards',
-      });
-    }
+    // With reduced motion the cart still moves to its end position, without the two-second travel.
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    animation = cart.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + end + 'px)' }], {
+      duration: reduced ? 0 : 2000,
+      easing: 'ease-in',
+      fill: 'forwards',
+    });
   });
   get('newton-reset').addEventListener('click', () => {
     animation?.cancel();

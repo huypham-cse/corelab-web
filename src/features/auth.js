@@ -1,0 +1,89 @@
+import { authError, safeNext } from '../lib/auth-core.js';
+import { $, $$ } from '../lib/dom.js';
+import { auth } from '../lib/supabase.js';
+import { onForm, status } from '../ui/forms.js';
+import { toast } from '../ui/toast.js';
+
+const params = new URLSearchParams(location.search);
+const next = safeNext(params.get('next'));
+
+function initAuthForms() {
+  onForm('#register-form', async (data, form) => {
+    const result = await auth.register({
+      fullName: data.get('full-name'),
+      username: data.get('username'),
+      email: data.get('email'),
+      password: data.get('password'),
+      confirmation: data.get('confirm-password'),
+    });
+    if (result.session) {
+      location.assign('./account.html');
+      return;
+    }
+    status(form, 'Đăng ký thành công. Hãy kiểm tra hộp thư và mở liên kết xác nhận email.');
+    form.reset();
+  });
+  onForm('#login-form', async (data, form) => {
+    await auth.login(data.get('email'), data.get('password'));
+    status(form, 'Đăng nhập thành công.');
+    location.assign('./' + next);
+  });
+  onForm('#forgot-form', async (data, form) => {
+    await auth.reset(data.get('email'));
+    status(form, 'Nếu email đã được đăng ký, bạn sẽ nhận được liên kết khôi phục. Kiểm tra cả mục thư rác.');
+  });
+  onForm('#reset-form', async (data, form) => {
+    if (!(await auth.user())) throw new Error('Liên kết khôi phục không hợp lệ hoặc đã hết hạn. Hãy gửi lại liên kết.');
+    await auth.updatePassword(data.get('password'), data.get('confirm-password'));
+    await auth.logout();
+    form.reset();
+    status(form, 'Đã cập nhật mật khẩu. Bạn có thể đăng nhập bằng mật khẩu mới.');
+  });
+}
+
+async function callback() {
+  const element = $('#callback-status');
+  if (!element) return;
+  if (params.get('error') || new URLSearchParams(location.hash.slice(1)).get('error')) {
+    element.textContent = 'Liên kết xác nhận không hợp lệ hoặc đã hết hạn. Hãy đăng ký hoặc yêu cầu liên kết mới.';
+    return;
+  }
+  try {
+    const user = await auth.user();
+    element.textContent = user
+      ? 'Email đã được xác nhận. Tài khoản của bạn đã sẵn sàng.'
+      : 'Chưa tìm thấy phiên xác thực. Hãy mở lại liên kết trong email trên trình duyệt đã dùng để đăng ký.';
+    if (user) {
+      const a = $('.auth-form .button');
+      a.href = './account.html';
+      a.textContent = 'Vào tài khoản →';
+    }
+  } catch (e) {
+    element.textContent = authError(e);
+  }
+}
+
+function initSignOut() {
+  $$('[data-signout]').forEach((button) =>
+    button.addEventListener('click', async () => {
+      if (params.get('preview') === '1') {
+        location.assign('./login.html');
+        return;
+      }
+      button.disabled = true;
+      try {
+        await auth.logout();
+        location.assign('./login.html');
+      } catch (e) {
+        toast(authError(e));
+        button.disabled = false;
+      }
+    }),
+  );
+}
+
+export function initAuth() {
+  initAuthForms();
+  callback();
+  initSignOut();
+}

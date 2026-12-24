@@ -2,9 +2,7 @@
 export function initMotion() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || !('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll(
-    '.about-content, .community-panel, .home-cta, .theme-section, .contact-section',
-  );
+  const targets = document.querySelectorAll('.theme-section, .contact-section');
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {

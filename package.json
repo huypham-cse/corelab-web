@@ -9,9 +9,11 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
     "design:extract": "node scripts/extract-design.mjs",
+    "assets:optimize": "node scripts/optimize-images.mjs",
     "generate": "node scripts/generate-pages.mjs",
     "prebuild": "npm run generate",
     "predev": "npm run generate",
+    "test:dist": "node scripts/check-dist.mjs",
     "test:live": "node scripts/check-live-auth.mjs",
     "format": "prettier --write src scripts tests web docs README.md vite.config.js package.json"
   },
@@ -24,6 +26,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "fast-xml-parser": "^5.12.1",
     "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.4"
   }

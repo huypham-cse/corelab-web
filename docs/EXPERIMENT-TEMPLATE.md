@@ -1,57 +1,126 @@
-# Phiếu duyệt thí nghiệm CoreLab
+# Experiment specification
 
-Sao chép phiếu cho mỗi bài. Mục không áp dụng cần có lý do và người duyệt. Trang trên website là `/experiment-standard.html`.
+Every CoreLab lesson follows this standard. The Newton lesson is the reference implementation. The Vietnamese summary for teachers is the `experiment-standard.html` page; update both when the standard changes.
 
-| Mục       | Nội dung cần ghi                                                                               |
-| --------- | ---------------------------------------------------------------------------------------------- |
-| Hồ sơ     | ID, slug, phiên bản, lớp, chủ đề, thời lượng, kiến thức nền, tác giả, người duyệt, ngày        |
-| Mục tiêu  | Động từ quan sát được, tiêu chí đạt, câu hỏi dẫn nhập, hiểu lầm phổ biến                       |
-| Thiết bị  | Danh sách, đơn vị, chuẩn bị, cách thực hiện tại lớp và điểm dừng an toàn                       |
-| Mô hình   | Công thức, quy ước dấu, điều kiện đầu, giả thiết, phạm vi đúng, tài liệu                       |
-| Thông số  | Tên, ký hiệu, SI, bước, min/max, mặc định, thông báo lỗi, biến kiểm soát                       |
-| Trình tự  | Dự đoán → thử → ghi → so sánh → giải thích → áp dụng                                           |
-| Giao diện | Label, hướng dẫn nút, focus, thông báo, đặt lại, trạng thái rỗng, mạng lỗi, giảm chuyển động   |
-| Dữ liệu   | Cột và đơn vị, số chữ số, CSV, cỡ mẫu, lưu/không lưu, mô phỏng/đo thật, trục đồ thị            |
-| Gợi ý     | Khi nào xuất hiện, sai lầm nào được phản hồi, nguồn dữ liệu, gợi ý khi AI lỗi                  |
-| Đánh giá  | Rubric dự đoán, kiểm soát biến, đọc số liệu, sai số, áp dụng                                   |
-| Kiểm thử  | Ca chuẩn tính tay, ca biên, số 0, đổi hai biến, giới hạn lượt, đặt lại, bàn phím, màn hình nhỏ |
-| Duyệt     | Người duyệt chuyên môn, UX, phiên bản đã kiểm tra, thay đổi cần duyệt lại                      |
+## How a lesson is built
 
-**Bài Newton mẫu:** 4 N / 2 kg = 2 m/s², quãng đường 4 m sau 2 s. Giữ 4 N và tăng lên 4 kg → 1 m/s² và 2 m. Giữ 2 kg và tăng lên 8 N → 4 m/s² và 8 m. Lực 0 N → 0 m/s². Thời gian hoạt ảnh là 2 giây. Vị trí trên hình là tỉ lệ minh họa của thước ảo 24 m.
+| Part              | Newton example                          | Rule                                                                                               |
+| ----------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Model             | `measure()` in `src/features/newton.js` | A pure function: validates input, returns unrounded SI values, never touches the page              |
+| Feedback          | `compareRuns()`                         | A pure function of recorded runs. Draws a causal conclusion only when exactly one variable changed |
+| Page              | `src/templates/newton.mjs`              | Predict → test → record → compare → explain → apply                                                |
+| Controller        | `initNewton()`                          | Connects controls, table, animation, CSV and reset                                                 |
+| Styles            | `src/styles/newton.css`                 | One file per lesson; shared cards come from `story.css`                                            |
+| Tests             | `tests/newton.test.js`                  | Hand-calculated values, boundaries and every feedback branch                                       |
+| AI hint, optional | `supabase/functions/newton-coach/`      | Added after the lesson works without it                                                            |
 
-**Rubric mẫu:** Mỗi mục 0–2 điểm: dự đoán có lý do, chỉ đổi một biến, viện dẫn hai kết quả, giải thích mô hình và nêu ít nhất một nguồn sai số khi đo thật.
+**The AI is never the physics.** It receives only checked inputs, the server recomputes the results, and its text cannot change a measurement. The rule-based feedback must be complete without it.
 
-**Dữ liệu gửi trợ lý:** tối đa hai lượt gần nhất, chỉ lực và khối lượng. Backend tự tính gia tốc. Phản hồi văn bản tối đa khoảng 90 từ, không trả HTML. Luôn có gợi ý dựa trên quy tắc khi không kết nối AI.
+The pendulum and projectile simulations predate this standard. They have no prediction, recorded runs, export or unit labels on their sliders.
 
-## Mẫu để sao chép cho bài mới
+## Reference values: Newton's second law
+
+Ideal cart starting from rest, constant net force, no friction. `a = F/m`, and `s = ½at²` after 2 s, so `s = 2a`. Force is 0–12 N and mass 1–6 kg, both in whole steps. Defaults are 4 N and 2 kg.
+
+| Force | Mass | Acceleration | Distance after 2 s |
+| ----- | ---- | ------------ | ------------------ |
+| 4 N   | 2 kg | 2 m/s²       | 4 m                |
+| 4 N   | 4 kg | 1 m/s²       | 2 m                |
+| 8 N   | 2 kg | 4 m/s²       | 8 m                |
+| 0 N   | Any  | 0 m/s²       | 0 m                |
+
+The animation lasts 2 s and the track represents 24 m. A lesson holds up to 30 runs. CSV columns are `run,force_N,mass_kg,acceleration_m_s2,distance_m`.
+
+## Specification form
+
+Copy this for each new lesson. If a field does not apply, say why.
 
 ```text
-ID / slug / phiên bản:
-Tên bài / lớp / chủ đề / thời lượng / kiến thức nền:
-Tác giả / người duyệt Vật lý / người duyệt UX:
-Mục tiêu quan sát được và tiêu chí đạt:
-Câu hỏi vào bài / các dự đoán và hiểu lầm thường gặp:
-Dụng cụ thật / chuẩn bị / điều kiện dừng:
-Giả thiết / điều kiện đầu / quy ước dấu / phương trình / nguồn:
-Biến điều chỉnh [tên, SI, mặc định, min, max, bước]:
-Biến kiểm soát / đầu ra [tên, SI, độ chính xác]:
-Trình tự thao tác và cách học sinh biết từng bước đã hoàn thành:
-Bảng số liệu / đồ thị / đơn vị / tên cột CSV / giới hạn lượt:
-Trạng thái ban đầu / đã chọn / có kết quả / lỗi / tải CSV / đặt lại:
-Các điều kiện xuất hiện gợi ý và nội dung phản hồi tương ứng:
-Khi dùng AI [dữ liệu tối thiểu, giới hạn, cách xác định gợi ý đúng]:
-Đối chiếu với số đo thật / nguồn sai số / kết luận học sinh phải nộp:
-Rubric [minh chứng ở từng mức, điểm tối đa]:
-Ca kiểm thử [đầu vào, đầu ra chuẩn, điều kiện đạt]:
-Bằng chứng xác nhận [thiết bị, trình duyệt, phiên bản, ngày, người duyệt]:
+IDENTITY
+  ID / slug / version:
+  Vietnamese title / grade / topic / duration:
+  Prior knowledge:
+  Author / physics reviewer / teacher / UX reviewer:
+
+LEARNING
+  Goals (observable verbs) and how each is demonstrated:
+  Opening question and prediction choices:
+  Common misconceptions:
+
+MODEL
+  Equations and sources:
+  Assumptions and where the model stops being valid:
+  Initial conditions / sign convention:
+
+VARIABLES  (name, symbol, SI unit, default, min, max, step, error message)
+  Independent:
+  Controlled:
+  Dependent (displayed precision):
+
+EXPECTED OUTPUTS  (at least 3 calculated by hand: default, boundary, zero if meaningful)
+  Inputs -> outputs, rounding tolerance:
+
+FLOW
+  Steps, and how the student knows each is complete:
+  States: initial, running, result, error, table full, after reset:
+
+DATA
+  Table columns and units / run limit / chart axes:
+  CSV column names / what is saved, where, and for how long:
+  Label that values are simulated:
+
+TEACHING FEEDBACK
+  Condition -> Vietnamese message:
+  Case where more than one variable changed:
+  AI (if any): data sent, limits, fallback, how accuracy is judged:
+
+REAL-WORLD COMPARISON
+  Equipment / classroom steps / safety stop conditions:
+  Sources of error / conclusion students submit:
+
+ASSESSMENT
+  Rubric, 0-2 each: reasoned prediction, control of variables, use of data,
+  explanation with the model, sources of error
+
+EVIDENCE
+  Tests and results / browsers and devices / date / approvals:
 ```
 
-## Các ca duyệt bắt buộc
+## Review criteria
 
-- Tính tay ít nhất ba bộ thông số, gồm mặc định và một giá trị biên. So sánh cả số hiển thị lẫn dữ liệu CSV. Nếu có làm tròn, ghi sai số làm tròn chấp nhận được.
-- Chạy cả hai cách đổi biến và thử trường hợp đổi cả hai. Trợ lý chỉ kết luận quan hệ nhân quả khi bài thử giữ các biến kiểm soát phù hợp.
-- Thử thao tác khi chưa chọn dự đoán, khi bảng rỗng, khi đầy bảng, khi chạy liên tiếp và khi đặt lại giữa hoạt ảnh. Khi có AI, thử cả phản hồi chậm, mất mạng, chưa đăng nhập và quá giới hạn.
-- Dùng Tab, Shift+Tab, Enter, Space và các phím mũi tên cho thanh trượt. Kiểm tra focus hiển thị rõ, trạng thái được thông báo và đọc được bằng trình đọc màn hình. Thử cả khi bật giảm chuyển động.
-- Kiểm tra dọc và ngang trên điện thoại, tablet và desktop. Chữ, nút và bảng phải sử dụng được ở 320 px, dùng vùng cuộn riêng cho bảng dài.
-- Mở CSV trong bảng tính và đối chiếu thứ tự lượt, dấu thập phân, tên cột và đơn vị. Kiểm tra nút đặt lại không làm mất dữ liệu đã tải.
-- Để trạng thái **Chờ duyệt** nếu thiếu kết quả ca kiểm thử hoặc thiếu người duyệt chuyên môn. Ghi lại các mục cần duyệt lại khi đổi công thức, quy trình và dữ liệu AI.
+A lesson stays **in review** until every item has evidence.
+
+**Physics**
+
+- [ ] The reviewer confirmed the equations, assumptions, units and at least three hand calculations
+- [ ] Screen and CSV values agree with the model within the stated rounding
+- [ ] Animation speed and simulated time are clearly distinguished
+
+**Teaching**
+
+- [ ] A teacher confirmed that it suits the grade and that the rubric is usable
+- [ ] Feedback is correct when each variable changes alone, when both change, and when neither does
+- [ ] Classroom steps have been safety-checked
+
+**Behavior**
+
+- [ ] No prediction, empty table, full table, repeated runs and reset during animation all work
+- [ ] Sliders work with arrow keys, and results are announced to screen readers
+- [ ] Passes the [interface checklist](UI-UX.md#checklist-for-interface-changes)
+
+**AI, when used**
+
+- [ ] Sends no name, email or profile data
+- [ ] Slow, offline, signed-out and over-limit cases fall back to the built-in hint
+- [ ] Accuracy was evaluated on a fixed set of runs, separately from the physics tests
+
+Repeat the relevant reviews when the model, steps or AI input change.
+
+## Turning on the Newton AI hint
+
+**Status: built and disabled.** It uses the OpenAI Responses API and has not been verified with a real response.
+
+1. Set `OPENAI_API_KEY`, `OPENAI_MODEL` and `CORELAB_SITE_ORIGINS` in Edge Function Secrets.
+2. Complete the AI review items above.
+3. Build with `VITE_NEWTON_AI=true` and [publish](DEVELOPMENT.md#publish-to-github-pages).
+4. Test signed in and signed out on the live site.

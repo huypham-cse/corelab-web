@@ -6,27 +6,28 @@
     <meta name="theme-color" content="#0B1F5C" />
     <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
     <title>Liên hệ | CoreLab</title>
-    <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
+    <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
   </head>
   <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
       <div class="nav-inner">
         <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
-          ><img src="./assets/figma-521a5c2ad9a9.png" alt="CoreLab" class="" /></a
+          ><img src="./assets/web/logo.webp" width="707" height="353" alt="CoreLab" class="" /></a
         ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
         <nav id="main-nav" aria-label="Điều hướng chính">
-          <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
+          <a href="./index.html"
+            ><img src="./assets/web/home.webp" width="509" height="491" alt="" class="" /><span>Trang chủ</span></a
           ><a href="./virtual-lab.html"
-            ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
+            ><img src="./assets/web/lab.webp" width="500" height="500" alt="" class="" /><span>Virtual Lab</span></a
           ><a href="./fund.html"
-            ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
+            ><img src="./assets/web/bank.webp" width="500" height="500" alt="" class="" /><span>Quỹ CoreLab</span></a
           ><a href="./contact.html" aria-current="page"
-            ><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
+            ><img src="./assets/web/phone.webp" width="500" height="500" alt="" class="" /><span>Liên hệ</span></a
           ><a href="./themes.html"
-            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
+            ><img src="./assets/web/code.webp" width="481" height="519" alt="" class="" /><span>Thư viện UI</span></a
           ><a href="./account.html"
-            ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
+            ><img src="./assets/web/settings.webp" width="324" height="324" alt="" class="" /><span>Tài khoản</span></a
           >
         </nav>
       </div>
@@ -34,12 +35,16 @@
     <main id="main">
       <section class="hero" aria-label="Phòng thí nghiệm CoreLab">
         <img
-          src="./assets/figma-8f4d7e03a825.png"
+          src="./assets/web/hero.webp"
+          width="960"
+          height="537"
           alt="Bàn thực hành Vật lý với thiết bị đo, máy hiện sóng và con lắc"
           class="hero-background"
           fetchpriority="high"
         /><img
-          src="./assets/figma-15b86ae8a08b.png"
+          src="./assets/web/neon.webp"
+          width="1945"
+          height="808"
           alt="CoreLab — Bring Physics Experiment to Everyone"
           class="hero-neon"
         />
@@ -85,7 +90,9 @@
       <div class="footer-grid">
         <section class="footer-brand">
           <a href="./index.html" class="footer-logo"
-            ><img src="./assets/figma-fc6c752b269b.png" alt="" class="" /><strong>CoreLab</strong></a
+            ><img src="./assets/web/white.webp" width="1254" height="1254" alt="" class="" loading="lazy" /><strong
+              >CoreLab</strong
+            ></a
           >
           <p class="tagline">"Bring Physics Experiment to Everyone"</p>
           <p class="footer-description">
@@ -111,9 +118,9 @@
       </div>
     </footer>
     <div class="toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="policy-dialog">
+    <dialog id="policy-dialog" aria-labelledby="policy-title">
       <button class="dialog-close" aria-label="Đóng">×</button>
-      <h2></h2>
+      <h2 id="policy-title"></h2>
       <p></p>
     </dialog>
     <script type="module" src="../src/main.js"></script>

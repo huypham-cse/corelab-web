@@ -6,7 +6,7 @@ export const story = `
     <p>Nếu đẩy một chiếc xe mạnh gấp đôi, nó sẽ tăng tốc thế nào? Hãy tự dự đoán, chạy thí nghiệm và tìm câu trả lời từ số liệu của bạn.</p>
     <div class="story-actions"><a class="button story-primary" href="./newton.html">Thử bài Newton <span aria-hidden="true">↗</span></a><a class="story-jump" href="#about">Khám phá câu chuyện ↓</a></div>
   </div>
-  <figure class="story-photo"><img fetchpriority="high" src="./assets/corelab-lab.jpg" alt="Minh họa 3D xe động lực trên ray, ròng rọc, quả nặng và sổ thí nghiệm"><figcaption>Từ bàn học đến bàn thí nghiệm.</figcaption></figure>
+  <figure class="story-photo"><img fetchpriority="high" src="./assets/web/story.webp" srcset="./assets/web/story-small.webp 768w, ./assets/web/story.webp 1536w" sizes="(max-width: 760px) 100vw, 50vw" width="1536" height="1024" alt="Minh họa 3D xe động lực trên ray, ròng rọc, quả nặng và sổ thí nghiệm"><figcaption>Từ bàn học đến bàn thí nghiệm.</figcaption></figure>
 </section>
 <section class="story-chapters" id="about">
   <aside class="story-rail" aria-label="Các phần trong câu chuyện"><a href="#question">Câu hỏi</a><a href="#test">Thử nghiệm</a><a href="#kit">Bộ dụng cụ thật</a></aside>

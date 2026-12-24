@@ -1,0 +1,49 @@
+/* Donation checkout page. */
+.donate-progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  list-style: none;
+  padding: 0;
+}
+.donate-progress li {
+  padding: 0.6rem;
+  border-top: 3px solid #d6dfeb;
+  font-size: 0.85rem;
+}
+.donate-progress li[aria-current] {
+  border-color: #2655a5;
+  font-weight: 700;
+}
+.project-card legend {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.project-card fieldset > .button {
+  margin-top: 1rem;
+}
+.live-transfer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.live-transfer dt {
+  font-size: 0.82rem;
+  color: #4b5c74;
+}
+.live-transfer dd {
+  margin: 0 0 0.7rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .live-transfer {
+    grid-template-columns: 1fr;
+  }
+  .donate-progress {
+    grid-template-columns: 1fr 1fr;
+  }
+}
