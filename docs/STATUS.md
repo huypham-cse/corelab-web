@@ -1,6 +1,6 @@
 # Project status
 
-Site checked on 24 December 2026 on the redesign branch. Live services were last checked on 22 December 2026. Update this page whenever a status changes.
+The redesign was published on 24 December 2026 from commit `7288ad9`. Auth, anonymous access and the fund total were checked again that day; other live services were last checked on 22 December 2026. Update this page whenever a status changes.
 
 - **Implemented:** works in the current code
 - **Disabled:** built, but switched off
@@ -11,11 +11,11 @@ Site checked on 24 December 2026 on the redesign branch. Live services were last
 
 | Feature                                                    | Status               | Notes                                                                                    |
 | ---------------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------- |
-| Homepage story, fund board, design system                  | Implemented          | Not published yet                                                                        |
+| Homepage story, fund board, design system                  | Implemented          | Live since 24 December 2026                                                              |
 | Six handbook experiments                                   | Implemented          | Need a [physics review](EXPERIMENTS.md); some kit values are assumed                     |
 | Newton lesson with rule-based feedback, CSV and reset      | Implemented          | Runs are not saved after reload                                                          |
-| Registration, sign-in, recovery, profile, history, contact | Implemented          | See the redirect problem below                                                           |
-| Registration and recovery emails on the live site          | **Not working**      | The email links lead to a local address                                                  |
+| Registration, sign-in, recovery, profile, history, contact | Implemented          | Emails still need a real inbox test                                                      |
+| Registration and recovery emails on the live site          | Unverified           | Supabase now accepts both published addresses                                            |
 | Newton AI hint                                             | Disabled, unverified | Function is deployed; it rejects the live site's origin because its settings are missing |
 | Donation checkout, VietQR, Casso webhook                   | Disabled, unverified | Functions are deployed; the live checkout says that the channel is not ready             |
 | Fund total                                                 | Implemented          | Reads 0 ₫ from 0 donations                                                               |
@@ -23,8 +23,8 @@ Site checked on 24 December 2026 on the redesign branch. Live services were last
 
 ## Needs the owner
 
-1. **Fix live email links.** Supabase does not accept the two published Auth addresses. It replaced both with `http://127.0.0.1:5173/`, so registration and recovery links from the live site do not open CoreLab. Add the two `huypham-cse.github.io` addresses from the [Supabase section](DEVELOPMENT.md#supabase), set the Site URL to `https://huypham-cse.github.io/corelab-web/`, and test with a real inbox.
-2. **Restore GitHub Actions.** No CI job has started, because GitHub reports a billing lock on the account.
+1. **Test live email links.** Supabase accepted both published Auth addresses on 24 December 2026. Register and reset a password on the live site with a real inbox to confirm the whole flow.
+2. **GitHub Actions stays off for now.** GitHub reports a billing lock on the account, and on 24 December 2026 the owner chose to leave it. Every pull request shows a failed `verify` check, so run the checks locally.
 3. **Confirm the kit values** marked as assumed in [the six experiments](EXPERIMENTS.md#values-shared-by-all-models).
 
 ## Known gaps
@@ -41,7 +41,8 @@ Site checked on 24 December 2026 on the redesign branch. Live services were last
 
 **Source and deployment**
 
-- Before this work, a clean build was byte-identical to `codex/pages`. All 20 live pages matched that build, and all 56 assets returned HTTP 200. The changes on this branch are not published.
+- Before this work, a clean build was byte-identical to `codex/pages`. All 20 live pages matched that build, and all 56 assets returned HTTP 200. The redesign replaced that build on 24 December 2026.
+- After publishing, all 20 live pages loaded at 390 and 1440 px without missing site files, script errors or sideways scroll. The donation function refused the connection, as expected while it is not configured. The 3D homepage and one experiment ran on the live site.
 - The handoff mentions a root `CLAUDE.md`. It had never been committed; this branch adds one.
 
 **Live Supabase, without creating data or sending email**

@@ -1,6 +1,6 @@
 # Roadmap
 
-Three workstreams, in recommended order. Each should be its own set of pull requests. Resolve the [owner actions](STATUS.md#needs-the-owner) first: students cannot finish registering on the live site until the Auth addresses are fixed.
+Three workstreams, in recommended order. Each should be its own set of pull requests. Resolve the [owner actions](STATUS.md#needs-the-owner) first: registration emails from the live site have not been tested with a real inbox.
 
 ## 1. After the redesign
 

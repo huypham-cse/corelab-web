@@ -69,7 +69,7 @@ https://huypham-cse.github.io/corelab-web/auth-callback.html
 https://huypham-cse.github.io/corelab-web/reset-password.html
 ```
 
-**The two published addresses are missing.** A check on 22 December 2026 showed that Supabase accepts the local callback but replaces the published addresses with `http://127.0.0.1:5173/`. Until the owner adds them, registration and recovery links from the live site do not work. After adding them, test both with a real inbox.
+Supabase accepted both published addresses on 24 December 2026, and the Site URL points to the live site. Registration and recovery from the live site still need a test with a real inbox.
 
 `CORELAB_SITE_ORIGINS` is a different setting. It takes origins only, such as `https://huypham-cse.github.io`, with no path or trailing slash.
 
@@ -112,7 +112,7 @@ To roll back, revert the publishing commit on `codex/pages` and push.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs the tests, build and `test:dist`. As of 22 December 2026 no run has started: GitHub reports that the account is locked because of a billing issue. Branch-based Pages publishing still works. Run the checks locally until the owner resolves it.
+`.github/workflows/ci.yml` runs the tests, build and `test:dist`. As of 22 December 2026 no run has started: GitHub reports that the account is locked because of a billing issue. Branch-based Pages publishing still works. The owner chose on 24 December 2026 to leave the lock in place, so run the checks locally.
 
 Behind an HTTP proxy, run live checks with `NODE_USE_ENV_PROXY=1`.
 
