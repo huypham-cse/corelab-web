@@ -641,7 +641,8 @@ dialog .actions {
 }
 
 @media (max-width: 1020px) {
-  .footer-top nav a {
+  .footer-top nav a,
+  .page-foot button {
     min-height: 2.75rem;
   }
   .menu-button {
@@ -718,9 +719,6 @@ dialog .actions {
   }
   .footer-top nav:last-child {
     grid-column: 1 / -1;
-  }
-  .page-foot button {
-    min-height: 2.75rem;
   }
 }
 @media (max-height: 460px) {
