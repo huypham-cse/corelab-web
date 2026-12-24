@@ -34,7 +34,7 @@ export const articles = {
     date: '2024-02-14',
     title: 'Tỷ lệ thiết bị dạy học tối thiểu đáp ứng nhu cầu dạy học đạt hơn 54%',
     summary:
-      'Sau bốn năm triển khai chương trình mới, hầu hết các địa phương vẫn thiếu thiết bị dạy học tối thiểu so với yêu cầu.',
+      'Sau bốn năm triển khai chương trình mới, hầu hết các địa phương vẫn thiếu thiết bị dạy học tối thiểu so với yêu cầu. Các tỷ lệ trong bài, gồm 54,3% trung bình cả nước và 58,9% ở THPT, thuộc kỳ số liệu trước nên không so trực tiếp được với báo cáo ở trên.',
     url: 'https://vov.gov.vn/ty-le-thiet-bi-day-hoc-toi-thieu-dap-ung-nhu-cau-day-hoc-dat-hon-54-dtnew-673741',
   },
   nld: {

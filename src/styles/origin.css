@@ -142,10 +142,6 @@ html[data-tone='night'] .plumb-line {
   border-color: var(--kraft);
 }
 
-html[data-tone='board'] .plumb {
-  background: linear-gradient(90deg, transparent, #fff 45%);
-}
-
 /* The stage sits still behind the page; sections without a background let it show. */
 .o-stage {
   position: fixed;
@@ -544,12 +540,23 @@ html[data-tone='board'] .plumb {
 }
 .clip {
   position: relative;
-  padding: clamp(1.3rem, 1.9vw, 2.1rem);
   background: #fff;
   box-shadow:
     0 0 0 1px #dbe4f0,
     0 14px 22px -14px rgb(11 44 125 / 0.32);
   transform-origin: 50% 0;
+}
+.clip-shot {
+  display: block;
+  border-bottom: 1px solid #dbe4f0;
+}
+.clip-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.clip-text {
+  padding: 1.1rem clamp(1.1rem, 1.7vw, 1.8rem) 0.6rem;
 }
 .pin {
   position: absolute;
@@ -570,52 +577,35 @@ html[data-tone='board'] .plumb {
   align-items: baseline;
   justify-content: space-between;
   gap: 0 1rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 3px double var(--ink);
-  font-size: 0.95rem;
 }
 .clip-mast b {
-  color: var(--ink);
-  font-size: 1.1rem;
+  color: var(--navy);
   font-weight: 800;
-  letter-spacing: -0.02em;
 }
 .clip-mast time {
   color: var(--ink-2);
+  font-size: 0.95rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .clip h3 {
-  margin: 1rem 0 0.7rem;
+  margin: 0.3rem 0 0.5rem;
   color: var(--ink);
-  font-size: clamp(1.25rem, 1.65vw, 1.75rem);
-  font-weight: 800;
-  line-height: 1.22;
-  letter-spacing: -0.022em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
 }
 .clip-link {
-  margin-top: 0.7rem;
+  margin-top: 0.3rem;
 }
 .clip-link a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
 }
-.clip-art {
-  display: block;
-  width: 100%;
-  margin-top: 1rem;
-}
 .clip-nld {
   grid-column: 1 / span 7;
-}
-.clip-nld h3 {
-  font-size: clamp(1.7rem, 3.6vw, 4.1rem);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-}
-.clip-nld > p:not(.clip-mast) {
-  max-width: 34em;
 }
 .clip-giaoduc {
   grid-column: 8 / span 5;
@@ -623,23 +613,7 @@ html[data-tone='board'] .plumb {
 }
 .clip-vov {
   grid-column: 2 / span 6;
-  margin-top: -3.2rem;
-}
-.clip-figure {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 1.2rem;
-  margin-top: 1rem;
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-.clip-figure b {
-  color: var(--navy);
-  font-size: clamp(2.6rem, 4.6vw, 5rem);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.05em;
+  margin-top: -1.2rem;
 }
 .o-turn {
   margin-top: var(--band);
@@ -648,9 +622,9 @@ html[data-tone='board'] .plumb {
 .clip-dantri {
   grid-column: 1 / span 7;
 }
-.clip-dantri h3 {
-  font-size: clamp(1.5rem, 2.7vw, 3rem);
-  line-height: 1.15;
+/* The logo sits in the middle of this page. */
+.clip-dantri .pin {
+  left: 12%;
 }
 .clip-thoidai {
   grid-column: 8 / span 5;
@@ -686,300 +660,7 @@ html[data-tone='board'] .plumb {
   line-height: 1.24;
   letter-spacing: -0.03em;
 }
-.o-six {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  align-items: end;
-  gap: 1.5rem var(--gap);
-  min-height: 100svh;
-  align-content: center;
-  padding: clamp(4rem, 7vw, 7rem) calc(var(--gutter) + 2.4rem) clamp(4rem, 7vw, 7rem) var(--gutter);
-  background: #fff;
-}
-.o-six h2 {
-  font-size: clamp(2.4rem, 6vw, 6.6rem);
-}
-.o-six ol {
-  grid-column: 1 / -1;
-  margin-top: clamp(1rem, 2.5vw, 2.5rem);
-  border-top: 2px solid var(--navy);
-}
-.o-six li {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 5fr) minmax(0, 6fr) 6rem 4rem;
-  align-items: center;
-  gap: 0.2rem 1.2rem;
-  min-height: 4.1rem;
-  border-bottom: 1px solid var(--grid);
-}
-.o-six li > b {
-  display: grid;
-  place-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--orange);
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 800;
-}
-.o-six li a {
-  color: var(--navy);
-  font-size: clamp(1.2rem, 1.9vw, 1.85rem);
-  font-weight: 750;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  padding-block: 0.6rem;
-}
-.o-six li a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--orange);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.2em;
-}
-.o-six small {
-  color: var(--ink-2);
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-.o-six .lid-icon {
-  width: 3.6rem;
-  color: var(--navy);
-}
-.o-six .warm {
-  color: #c8621a;
-}
-
-/* 4. Guess, hang, read */
-.o-try .o-frame {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: center;
-  gap: var(--gap);
-  min-height: 100svh;
-  padding: calc(var(--header) + 1.5rem) calc(var(--gutter) + 2.4rem) 2rem var(--gutter);
-}
-.o-try .o-slot {
-  position: relative;
-  align-self: stretch;
-  min-height: 24rem;
-}
-.o-try [data-hanging] text {
-  display: none;
-}
-.origin[data-live] .o-try .o-figure {
-  opacity: 0;
-}
-.o-guess,
-.o-was {
-  position: absolute;
-  left: 0;
-  right: 6%;
-  top: 0;
-  border-top: 3px solid var(--red);
-  pointer-events: none;
-}
-.o-guess {
-  border-top-style: dashed;
-}
-.o-was {
-  border-top: 2px solid var(--ink-2);
-}
-.o-guess span,
-.o-was span {
-  position: absolute;
-  left: 0;
-  bottom: 0.35rem;
-  padding: 0.15rem 0.6rem;
-  border-radius: 6px;
-  background: var(--red);
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.o-guess span {
-  top: 0.35rem;
-  bottom: auto;
-}
-.o-was span {
-  left: auto;
-  right: 0;
-  background: var(--ink-2);
-}
-.o-panel {
-  padding: clamp(1.4rem, 2.4vw, 2.6rem);
-  background: #fff;
-  box-shadow: 0 0 0 1px var(--grid);
-}
-.o-panel h2 {
-  font-size: clamp(1.8rem, 3vw, 3.2rem);
-}
-.o-ask {
-  margin: 0.8rem 0 1.4rem;
-  font-size: 1.1rem;
-}
-.o-step {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0 1.2rem;
-}
-.o-step label,
-.o-hang p {
-  color: var(--navy);
-  font-weight: 700;
-}
-.o-step label {
-  grid-column: 1 / -1;
-}
-.o-step output {
-  color: var(--red);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.o-hang {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: center;
-  gap: 0.6rem 1rem;
-  margin-top: 1.2rem;
-}
-.o-hang p {
-  grid-column: 1 / -1;
-}
-.o-hang div {
-  display: flex;
-  gap: 0.6rem;
-}
-.o-hang div button {
-  position: relative;
-  width: 4rem;
-  aspect-ratio: 1.12;
-  background: #77869d;
-  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-}
-.o-hang div button::after {
-  content: '';
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 44%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: #fff;
-}
-.o-hang div button:hover {
-  background: var(--navy);
-}
-.o-hang div button:focus-visible {
-  outline: none;
-  background: var(--orange);
-}
-.o-hang div button:disabled {
-  background: #dbe2ec;
-}
-.o-reset {
-  justify-self: start;
-  min-height: 2.75rem;
-  padding: 0 0.8rem;
-  color: var(--blue);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-.o-result {
-  min-height: 1rem;
-  margin: 1rem 0;
-}
-.o-result p + p {
-  margin-top: 0.6rem;
-}
-.o-reading {
-  color: var(--navy);
-  font-size: 1.3rem;
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-/* 5. Page, screen, table: the same experiment three times, each one closer to the hand */
-.o-bridge {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(1.5rem, 3vw, 3.5rem) clamp(1rem, 2vw, 2rem);
-  padding: var(--band) 0 0 var(--gutter);
-  background: #fff;
-  overflow: clip;
-}
-.o-bridge h2 {
-  grid-column: 1 / span 8;
-}
-.o-bridge figcaption {
-  margin-top: 0.6rem;
-  color: var(--ink-2);
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-.o-bridge img,
-.o-bridge svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.b-paper {
-  grid-column: 1 / span 3;
-}
-.b-paper div {
-  padding: 0.5rem;
-  border: 1px solid var(--grid);
-  background: #fff;
-}
-.b-one {
-  grid-column: 5 / span 5;
-  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
-}
-.b-screen {
-  grid-column: 3 / span 6;
-}
-.b-screen img {
-  border: 10px solid var(--ink);
-  border-radius: 14px;
-}
-.b-two {
-  grid-column: 9 / span 4;
-  padding-right: calc(var(--gutter) + 2.4rem);
-  color: var(--navy);
-  font-size: clamp(1.6rem, 2.7vw, 3rem);
-  font-weight: 800;
-  line-height: 1.16;
-  letter-spacing: -0.03em;
-}
-.b-two em {
-  font-style: normal;
-  font-weight: 300;
-}
-.b-kit {
-  grid-column: 5 / -1;
-  grid-row: 4;
-  margin: clamp(-4rem, -3vw, 0rem) -4vw 0 0;
-}
-.b-kit figcaption {
-  margin: -2.5rem 0 0 14%;
-}
-.b-three {
-  grid-column: 1 / span 4;
-  grid-row: 4;
-  font-size: clamp(1.02rem, 1.2vw, 1.2rem);
-}
-.b-three p + p {
-  margin-top: 1rem;
-}
-
+/* 4. What exists, what is hoped for, what is missing */
 .o-mission {
   padding: var(--band) calc(var(--gutter) + 2.4rem) var(--band) var(--gutter);
   background: #fff;
@@ -1023,7 +704,7 @@ html[data-tone='board'] .plumb {
   font-size: 1.1rem;
 }
 
-/* 6. The box closes where the homepage opens it */
+/* 5. The box closes where the homepage opens it */
 .o-end h2 span {
   display: block;
   white-space: nowrap;
@@ -1045,20 +726,20 @@ html[data-tone='board'] .plumb {
   html.js .origin:not([data-still]) .o-still {
     display: none;
   }
-  html.js .origin:not([data-still]) .o-scene:where(:not(.o-try)) {
+  html.js .origin:not([data-still]) .o-scene {
     height: calc(100svh + (var(--beats) - 1) * var(--pace, 84svh));
   }
   html.js .origin:not([data-still]) .o-open {
     margin-top: calc(var(--header) * -1);
   }
-  html.js .origin:not([data-still]) .o-scene:where(:not(.o-try)) .o-frame {
+  html.js .origin:not([data-still]) .o-scene .o-frame {
     position: sticky;
     top: 0;
     height: 100svh;
     padding: 0;
     overflow: clip;
   }
-  html.js .origin:not([data-still]) .o-scene:where(:not(.o-try)) .o-beat {
+  html.js .origin:not([data-still]) .o-scene .o-beat {
     position: absolute;
     inset: var(--header) auto 0 var(--gutter);
     display: flex;
@@ -1157,7 +838,6 @@ html[data-tone='board'] .plumb {
   display: none;
 }
 .origin[data-still] .o-open,
-.origin[data-still] .o-try,
 .origin[data-still] .o-end {
   background: var(--sky);
 }
@@ -1250,19 +930,15 @@ html[data-tone='board'] .plumb {
   }
   .o-data,
   .o-press-head,
-  .o-six,
-  .o-source,
-  .o-bridge {
+  .o-source {
     grid-template-columns: minmax(0, 1fr);
   }
   .o-data,
   .o-press,
-  .o-six,
   .o-mission {
     padding-inline: var(--gutter);
   }
-  .origin .o-data > *,
-  .origin .o-bridge > * {
+  .origin .o-data > * {
     grid-column: 1;
     grid-row: auto;
   }
@@ -1291,68 +967,13 @@ html[data-tone='board'] .plumb {
   .o-turn {
     text-align: left;
   }
-  .o-six li {
-    grid-template-columns: 2.4rem minmax(0, 1fr) 3.4rem;
-    padding: 0.5rem 0;
-  }
-  .o-six li span {
-    grid-column: 2;
-    grid-row: 2;
-    font-size: 0.98rem;
-  }
-  .o-six small {
-    display: none;
-  }
-  .o-six .lid-icon {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-  }
-  .o-try .o-frame {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 1rem;
-    padding: calc(var(--header) + 1rem) var(--gutter) 2rem;
-  }
-  .o-try .o-slot {
-    min-height: 0;
-    height: 35svh;
-  }
-  .o-panel {
-    padding: 1.1rem 1.2rem;
-  }
-  .o-panel h2 {
-    font-size: min(7vw, 2.4rem);
-  }
-  .o-ask {
-    margin: 0.5rem 0 0.9rem;
-    font-size: 1rem;
-  }
-  .o-hang {
-    margin-top: 0.7rem;
-  }
-  .o-bridge {
-    padding: var(--band) var(--gutter) 0;
-  }
-  .b-paper {
-    width: 62%;
-  }
-  .b-two {
-    padding-right: 0;
-    font-size: 2rem;
-  }
-  .b-kit {
-    margin: 0 calc(var(--gutter) * -1);
-  }
-  .b-kit figcaption {
-    margin: 0 var(--gutter);
-  }
   .o-mission dl div {
     grid-template-columns: minmax(0, 1fr);
   }
   html.js .origin:not([data-still]) .o-scene {
     --pace: 66svh;
   }
-  html.js .origin:not([data-still]) .o-scene:where(:not(.o-try)) .o-beat {
+  html.js .origin:not([data-still]) .o-scene .o-beat {
     inset: auto var(--gutter) max(1.8rem, env(safe-area-inset-bottom));
     width: auto;
     justify-content: flex-end;

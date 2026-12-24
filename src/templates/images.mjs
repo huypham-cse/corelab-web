@@ -7,6 +7,12 @@ export const images = {
   wordmark: { source: 'corelab-wordmark.jpg', width: 900, size: [900, 450] },
   // A capture of the running moment-luc lesson, see docs/ORIGIN-STORY.md.
   'lab-screen': { source: 'corelab-lab-screen.png', width: 1400, size: [1600, 1000] },
+  // Article pages as they looked on 25 December 2026, see docs/ORIGIN-STORY.md.
+  'press-nld': { source: 'press-nld.png', width: 1300, size: [1980, 1120] },
+  'press-giaoduc': { source: 'press-giaoduc.png', width: 1300, size: [1384, 1550] },
+  'press-vov': { source: 'press-vov.png', width: 1300, size: [1560, 1380] },
+  'press-dantri': { source: 'press-dantri.png', width: 1300, size: [1448, 796] },
+  'press-thoidai': { source: 'press-thoidai.png', width: 1300, size: [1692, 952] },
   'room-lines': render(1200, 1000),
   'room-kit': render(1200, 1000),
   'kit-hero': render(1400, 1000),

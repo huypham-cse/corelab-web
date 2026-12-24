@@ -39,10 +39,6 @@ function createBand(start, paint) {
   return {
     band,
     paint: () => paint(band),
-    hang(n) {
-      band.n = n;
-      wake();
-    },
     pull(cm) {
       band.pull = cm;
       wake();
@@ -90,89 +86,6 @@ function initOpening(section, view) {
   return spring;
 }
 
-function initTrial(section, view) {
-  const figure = $('[data-figure]', section);
-  const slot = $('[data-slot]', section);
-  const guess = $('#guess', section);
-  const adds = $$('[data-add]', section);
-  const reset = $('[data-reset]', section);
-  const result = $('[data-result]', section);
-  const lines = { guess: $('[data-guess-line]', section), was: $('[data-was-line]', section) };
-  const move = drawingOf(figure, 4);
-  function heightOf(cm) {
-    const box = slot.getBoundingClientRect();
-    if (view.world && view.scene === 'try') return view.world.readingAt(cm) - box.top;
-    const matrix = $('svg', figure).getScreenCTM();
-    return matrix ? matrix.d * (44 + cm * 20) + matrix.f - box.top : 0;
-  }
-  function placeLines() {
-    lines.guess.style.transform = `translateY(${heightOf(Number(guess.value))}px)`;
-    lines.was.style.transform = `translateY(${heightOf(hookeLength(2))}px)`;
-  }
-  const spring = createBand(2, (band) => {
-    move(band);
-    if (view.scene === 'try') view.world?.setBand({ n: band.n, length: band.length });
-  });
-  function say(text = '') {
-    result.replaceChildren(
-      ...text
-        .split('\n')
-        .filter(Boolean)
-        .map((part, i) => {
-          const p = document.createElement('p');
-          p.textContent = part;
-          if (!i) p.className = 'o-reading';
-          return p;
-        }),
-    );
-  }
-  function update() {
-    const value = number(Number(guess.value), 2) + ' cm';
-    $('[data-guess]', section).textContent = value;
-    guess.setAttribute('aria-valuetext', value);
-    $('span', lines.guess).textContent = 'Bạn đoán ' + number(Number(guess.value), 2);
-    placeLines();
-  }
-  function hang(extra) {
-    adds.forEach((button, i) => {
-      button.setAttribute('aria-pressed', String(i < extra));
-      button.disabled = i !== extra;
-    });
-    guess.disabled = extra > 0;
-    reset.hidden = lines.was.hidden = !extra;
-    section.dataset.extra = extra;
-    spring.hang(2 + extra);
-    if (extra === 1) say('Thêm một chiếc: kim xuống khoảng 1 mm.\nCòn một chiếc nữa.');
-    else if (extra === 2) {
-      // The scale is marked every half millimetre, so that is the finest honest reading.
-      const read = Math.round(hookeLength(4) * 20) / 20;
-      const off = Math.round((Number(guess.value) - read) * 100) / 10;
-      const verdict =
-        Math.abs(off) < 0.75
-          ? 'Bạn đoán trúng rồi.'
-          : `Bạn đoán ${off > 0 ? 'dài hơn' : 'ngắn hơn'} ${number(Math.abs(off), off % 1 ? 1 : 0)} mm. Đoán rồi đo lại mới biết, thí nghiệm là vậy.`;
-      say(
-        `${number(read, 2)} cm. Dài thêm 2 mm.\n${verdict}\nMỗi đai ốc kéo sợi thun dài thêm khoảng 1 mm. Trong giới hạn đàn hồi, độ giãn tỉ lệ thuận với lực kéo: đó là định luật Hooke.\nBạn vừa tự mình khám phá một hiện tượng Vật lí. Chúng mình muốn nhiều học sinh hơn cũng có khoảnh khắc này.`,
-      );
-    } else say();
-    placeLines();
-  }
-  guess.addEventListener('input', update);
-  adds.forEach((button, i) =>
-    button.addEventListener('click', () => {
-      hang(i + 1);
-      (adds[i + 1] ?? reset).focus({ preventScroll: true });
-    }),
-  );
-  reset.addEventListener('click', () => {
-    hang(0);
-    guess.focus({ preventScroll: true });
-  });
-  hang(0);
-  update();
-  return { spring, placeLines };
-}
-
 function initNumbers(root) {
   const seen = new IntersectionObserver(
     (entries) =>
@@ -213,7 +126,6 @@ export function initOrigin() {
     things: $$('[data-thing]', section),
   }));
   const opening = initOpening(scenes.find((s) => s.name === 'open').section, view);
-  const trial = initTrial(scenes.find((s) => s.name === 'try').section, view);
   initNumbers(root);
 
   const links = $$('.plumb a');
@@ -263,13 +175,10 @@ export function initOrigin() {
         if (view.scene !== name) {
           view.scene = name;
           if (name === 'open') opening.paint();
-          if (name === 'try') trial.spring.paint();
         }
         view.world?.show(name, slot, q);
-        if (name === 'try') requestAnimationFrame(trial.placeLines);
       } else if (view.scene === name) view.world?.show(name, slot, q);
     }
-    if (view.scene === 'try' && scenes.some(({ name, section }) => name === 'try' && covers(section))) tone = 'board';
     root.style.setProperty('--night', String(night));
     page.dataset.tone = tone;
   }
