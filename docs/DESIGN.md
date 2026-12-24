@@ -69,7 +69,7 @@ Six passes over the rendered site in Chromium, at 320 to 1920 px.
 
 ### Scores
 
-Self-assessment by the implementer, out of 10. Three areas stay below the target of 9 because the missing evidence cannot be produced in a desktop browser.
+Self-assessment by the implementer, out of 10. Four areas stay below the target of 9. Raising them needs evidence from real phones, a physics teacher and live giving.
 
 | Dimension                               | Score | Reason                                                                                                                     |
 | --------------------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------- |
