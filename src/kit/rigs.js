@@ -432,7 +432,13 @@ export function rampRig() {
         offset: [-20, 50],
         stage: 1,
       },
-      { text: 'Chồng sách', at: () => [stack.position.x + 6, state.height / 2, 6], offset: [20, 74], stage: 0 },
+      {
+        text: 'Chồng sách',
+        at: () => [stack.position.x + 6, state.height / 2, 6],
+        offset: [20, 74],
+        stage: 0,
+        when: () => innerWidth >= 900,
+      },
       {
         text: 'Vạch giữa xe',
         at: () => {

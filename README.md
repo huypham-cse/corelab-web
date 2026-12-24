@@ -1,10 +1,10 @@
 # CoreLab
 
-CoreLab is a virtual physics lab for Vietnamese high-school students. A student predicts an outcome, changes one variable, watches the simulation and explains the result with their own measurements. The longer-term goal is to fund physical kits so that classes can repeat the experiments with real equipment.
+CoreLab is a cardboard physics kit and a virtual lab for Vietnamese high-school students. The kit holds six Grade 10 mechanics experiments. The virtual lab has the same six: a student predicts, builds, measures and explains the result with their own readings. Donations are meant to fund kits for classes.
 
 **Live site:** https://huypham-cse.github.io/corelab-web/ (interface in Vietnamese)
 
-The site is static HTML, Tailwind CSS 4 and vanilla JavaScript, built with Vite and published on GitHub Pages. Supabase provides accounts, private user data and server functions.
+The site is static HTML, Tailwind CSS 4 and vanilla JavaScript, with three.js for the kit, built with Vite and published on GitHub Pages. Supabase provides accounts, private user data and server functions.
 
 ## Quick start
 
@@ -19,13 +19,13 @@ Open http://127.0.0.1:5173/. The committed `.env` contains only public browser s
 
 ## What works today
 
-| Area                                                                     | Status                                                              |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| Homepage, UI library, Newton lesson, pendulum and projectile simulations | Implemented                                                         |
-| Accounts, profile, lab history, contact form                             | Implemented. Email links from the live site need a Supabase setting |
-| AI hints in the Newton lesson                                            | Built, disabled                                                     |
-| Donations through VietQR and Casso                                       | Built, disabled                                                     |
-| Private Google Sheets ledger                                             | Planned                                                             |
+| Area                                                             | Status                                                              |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Homepage, six handbook experiments, Newton lesson, design system | Implemented                                                         |
+| Accounts, profile, lab history, contact form                     | Implemented. Email links from the live site need a Supabase setting |
+| AI hints in the Newton lesson                                    | Built, disabled                                                     |
+| Donations through VietQR and Casso                               | Built, disabled                                                     |
+| Private Google Sheets ledger                                     | Planned                                                             |
 
 [Project status](docs/STATUS.md) has the evidence and known gaps.
 
@@ -35,10 +35,12 @@ Open http://127.0.0.1:5173/. The committed `.env` contains only public browser s
 src/
   main.js        Entry point for every page
   templates/     Page content and shared HTML. Edit here
-  ui/            Shared interface behavior: menu, forms, toast, themes, motion
-  features/      One module per product area: account, auth, donations, labs
+  ui/            Shared interface behavior: menu, forms, toast, dialogs
+  features/      One module per product area: account, auth, donations, fund, homepage
+  kit/           The kit in 3D: parts, experiments, scroll story
+  lab/           Virtual Lab: physics, lessons, workspace
   lib/           Supabase client, Auth rules, DOM and storage helpers
-  styles/        CSS, loaded in the order set by main.js
+  styles/        CSS: shared, homepage, lab, other pages
 web/             Generated HTML, committed. Do not edit
 public/assets/   Original images; web/ inside it holds the optimized copies pages load
 scripts/         Page generation, image tools, build and live checks
@@ -55,6 +57,8 @@ design/          Figma exports and the original page mapping
 | [Architecture](docs/ARCHITECTURE.md)                    | How pages, features and the backend fit together                      |
 | [Development and publishing](docs/DEVELOPMENT.md)       | Commands, environment variables, testing, GitHub Pages                |
 | [UI and UX](docs/UI-UX.md)                              | Design baseline, responsive and accessibility rules, change checklist |
+| [Design direction](docs/DESIGN.md)                      | Source of the identity, storyboard, decisions, review scores          |
+| [The six experiments](docs/EXPERIMENTS.md)              | Physics models, assumptions, how a lesson works                       |
 | [Experiment specification](docs/EXPERIMENT-TEMPLATE.md) | Designing, building and reviewing a physics lesson                    |
 | [Donation runbook](docs/DONATIONS.md)                   | Bank account, VietQR, Casso, reconciliation, Sheets                   |
 | [Status](docs/STATUS.md)                                | What is implemented, disabled, planned or unverified                  |

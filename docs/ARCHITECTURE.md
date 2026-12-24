@@ -14,25 +14,41 @@ Each page is a complete HTML document. There is no client-side router or framewo
 
 ## Where each feature lives
 
-| Feature                           | Pages                                                                     | Template            | Browser code                                     | Backend                                        |
-| --------------------------------- | ------------------------------------------------------------------------- | ------------------- | ------------------------------------------------ | ---------------------------------------------- |
-| Homepage story                    | `index`                                                                   | `story.mjs`         | `features/story.js`                              | None                                           |
-| Navigation, footer, policy dialog | All                                                                       | `components.js`     | `ui/menu.js`, `ui/policy-dialog.js`              | None                                           |
-| UI library and themes             | `themes`                                                                  | `theme-library.mjs` | `ui/theme-library.js`                            | None                                           |
-| Lab entry and free simulations    | `virtual-lab`, `simulation`                                               | `virtual-lab.mjs`   | `features/virtual-lab.js`, `features/physics.js` | `lab_sessions`                                 |
-| Newton lesson                     | `newton`                                                                  | `newton.mjs`        | `features/newton.js`                             | `newton-coach` (disabled)                      |
-| Experiment standard               | `experiment-standard`                                                     | `newton.mjs`        | None                                             | None                                           |
-| Sign-in and recovery              | `register`, `login`, `forgot-password`, `reset-password`, `auth-callback` | `auth.mjs`          | `features/auth.js`, `lib/auth-core.js`           | Supabase Auth                                  |
-| Profile, history, donations       | `account`, `history`, `transactions`                                      | `account.mjs`       | `features/account.js`                            | `profiles`, `lab_sessions`, `donation_intents` |
-| Contact                           | `contact`                                                                 | `contact.mjs`       | `features/contact.js`                            | `contact_messages`                             |
-| Fund total                        | `fund`                                                                    | `story.mjs`         | `features/live-donations.js`                     | `corelab_fund_total()`                         |
-| Checkout                          | `donate` and three older step URLs                                        | `donate.mjs`        | `features/live-donations.js`                     | `corelab-donate`, `casso-webhook`              |
+| Feature                           | Pages                                                                     | Template                | Browser code                                | Backend                                        |
+| --------------------------------- | ------------------------------------------------------------------------- | ----------------------- | ------------------------------------------- | ---------------------------------------------- |
+| Homepage story                    | `index`                                                                   | `story.mjs`             | `features/home.js`, `kit/story.js`          | None                                           |
+| Navigation, footer, policy dialog | All                                                                       | `components.js`         | `ui/menu.js`, `ui/policy-dialog.js`         | None                                           |
+| Design system                     | `themes`                                                                  | `design-system.mjs`     | `ui/design-system.js`                       | None                                           |
+| Virtual Lab index                 | `virtual-lab`                                                             | `virtual-lab.mjs`       | `features/lab-index.js`                     | None                                           |
+| Six experiments                   | `simulation?bai=<id>`                                                     | `virtual-lab.mjs`       | `lab/lab.js` and the rest of `lab/`, `kit/` | `lab_sessions`                                 |
+| Newton lesson                     | `newton`                                                                  | `newton.mjs`            | `features/newton.js`                        | `newton-coach` (disabled)                      |
+| Experiment standard               | `experiment-standard`                                                     | `newton.mjs`            | None                                        | None                                           |
+| Sign-in and recovery              | `register`, `login`, `forgot-password`, `reset-password`, `auth-callback` | `auth.mjs`              | `features/auth.js`, `lib/auth-core.js`      | Supabase Auth                                  |
+| Profile, history, donations       | `account`, `history`, `transactions`                                      | `account.mjs`           | `features/account.js`                       | `profiles`, `lab_sessions`, `donation_intents` |
+| Contact                           | `contact`                                                                 | `contact.mjs`           | `features/contact.js`                       | `contact_messages`                             |
+| Fund board                        | `fund`, homepage                                                          | `fund.mjs`, `story.mjs` | `features/fund.js`                          | `corelab_fund_total()`                         |
+| Checkout                          | `donate` and three older step URLs                                        | `donate.mjs`            | `features/live-donations.js`                | `corelab-donate`, `casso-webhook`              |
 
 `src/templates/pages.mjs` is the registry of public file names. Shared code follows two rules: `lib/` holds helpers and services, and `ui/` holds interface behavior that belongs to no single feature.
 
+## The 3D kit
+
+| File                         | Holds                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| `kit/parts.js`               | Every part of the kit, in centimetres, and the box with its opening, layers and standing pose    |
+| `kit/rigs.js`                | The six experiments built from those parts. Each takes a state object and has named camera views |
+| `kit/stage.js`               | Renderer, light, labels and camera framing. Draws only when asked                                |
+| `kit/story.js`               | Homepage scroll sequence                                                                         |
+| `kit/stills.js`              | Poses for the still images, rendered by `npm run assets:render`                                  |
+| `lab/models.js`              | Physics, with no drawing code                                                                    |
+| `lab/lessons.js`             | Content, controls, tables and checks of each lesson                                              |
+| `lab/lab.js`, `lab/scene.js` | Workspace, and its 3D view                                                                       |
+
+The homepage, lab and stills use the same parts, so a change to the kit is made once.
+
 ## Main journeys
 
-**Free simulation.** The prompt on `virtual-lab.html` is saved in session storage and, for a signed-in student, in `lab_sessions`. `simulation.html` shows the prompt beside a pendulum or projectile model. Nothing interprets the prompt or solves the problem.
+**Experiments.** `simulation.html` reads `?bai=` and opens one of six lessons; `#buoc-4` opens a step. The page works as soon as `lab.js` runs, with a handbook drawing. The 3D scene replaces it when ready, and never does if WebGL is missing. See [the six experiments](EXPERIMENTS.md).
 
 **Newton lesson.** Predict, run, record, compare, export. All calculations happen in the browser. Runs are lost on reload. See the [experiment specification](EXPERIMENT-TEMPLATE.md).
 
@@ -63,9 +79,8 @@ All three Edge Functions set `verify_jwt = false` in `supabase/config.toml` beca
 
 ## Browser storage
 
-| Key                                        | Storage | Content                        |
-| ------------------------------------------ | ------- | ------------------------------ |
-| `corelab-theme`                            | Local   | Selected theme                 |
-| `corelab-problem`, `corelab-local-history` | Session | Lab prompts                    |
-| `corelab-receipt`                          | Session | Current donation receipt id    |
-| Supabase session                           | Local   | Managed by the Supabase client |
+| Key                         | Storage | Content                        |
+| --------------------------- | ------- | ------------------------------ |
+| `corelab-phieu-<lesson id>` | Local   | Prediction, runs, notes        |
+| `corelab-receipt`           | Session | Current donation receipt id    |
+| Supabase session            | Local   | Managed by the Supabase client |

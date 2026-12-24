@@ -21,6 +21,7 @@ const el = (tag, props = {}, ...children) => {
 const button = (label, onclick, props = {}) =>
   el('button', { type: 'button', class: 'button', onclick, html: label, ...props });
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const stacked = matchMedia('(max-width: 899px)');
 const read = (key) => {
   try {
     return JSON.parse(localStorage.getItem(key)) || {};
@@ -158,6 +159,11 @@ export async function initLab() {
   }
   const pick = (object, keys) => Object.fromEntries(keys.filter((k) => k in object).map((k) => [k, object[k]]));
 
+  /** Moves focus to a new step. On phones the panel is part of the page, so the page scrolls to it as well. */
+  function reveal(heading) {
+    heading.focus({ preventScroll: true });
+    if (stacked.matches) heading.scrollIntoView({ block: 'start' });
+  }
   function render(focus = true) {
     updateRail();
     const heading = el('h2', { tabindex: '-1' }, el('small', { text: `Bước ${step + 1}` }), STEPS[step]);
@@ -165,7 +171,7 @@ export async function initLab() {
     panel.replaceChildren(heading, ...views[step]().filter(Boolean));
     refreshStatus();
     if (focus) {
-      heading.focus({ preventScroll: true });
+      reveal(heading);
       panel.scrollTop = 0;
     } else if (active) panel.querySelector(`[data-key="${active}"]`)?.focus({ preventScroll: true });
   }
@@ -675,7 +681,7 @@ export async function initLab() {
         remaining ? button('Phân tích ngay', () => go(5), { class: 'button button-quiet' }) : null,
       ),
     );
-    panel.querySelector('h2').focus({ preventScroll: true });
+    reveal(panel.querySelector('h2'));
   }
 
   /** A magnified stretch of ruler. The student moves the red reading line onto the pointer. */

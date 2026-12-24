@@ -870,6 +870,19 @@ li[data-done='true'] > .plan-button {
     top: 0;
     height: 62svh;
   }
+  .lab-panel h2 {
+    scroll-margin-top: calc(max(62svh, 15rem) + 1.2rem);
+  }
+}
+@media (max-width: 899px) {
+  .lab-panel h2 {
+    scroll-margin-top: calc(var(--header) + max(42svh, 15rem) + 1.2rem);
+  }
+}
+@media (max-width: 350px) {
+  .lab-views [data-view='front'] {
+    display: none;
+  }
 }
 @media (max-width: 420px) {
   .lab-views [data-view='near'] {

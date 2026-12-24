@@ -1,6 +1,6 @@
 # Project status
 
-Last verified on 22 December 2026, against source commit `c2df4a1` and this preparation branch. Update this page whenever a status changes.
+Site checked on 24 December 2026 on the redesign branch. Live services were last checked on 22 December 2026. Update this page whenever a status changes.
 
 - **Implemented:** works in the current code
 - **Disabled:** built, but switched off
@@ -11,10 +11,9 @@ Last verified on 22 December 2026, against source commit `c2df4a1` and this prep
 
 | Feature                                                    | Status               | Notes                                                                                    |
 | ---------------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------- |
-| Homepage, navigation, three themes, UI library             | Implemented          |                                                                                          |
+| Homepage story, fund board, design system                  | Implemented          | Not published yet                                                                        |
+| Six handbook experiments                                   | Implemented          | Need a [physics review](EXPERIMENTS.md); some kit values are assumed                     |
 | Newton lesson with rule-based feedback, CSV and reset      | Implemented          | Runs are not saved after reload                                                          |
-| Pendulum and projectile simulations                        | Implemented          | Illustrative; do not meet the lesson standard yet                                        |
-| Problem solving from a typed prompt                        | Planned              | The prompt is only stored and displayed                                                  |
 | Registration, sign-in, recovery, profile, history, contact | Implemented          | See the redirect problem below                                                           |
 | Registration and recovery emails on the live site          | **Not working**      | The email links lead to a local address                                                  |
 | Newton AI hint                                             | Disabled, unverified | Function is deployed; it rejects the live site's origin because its settings are missing |
@@ -26,19 +25,15 @@ Last verified on 22 December 2026, against source commit `c2df4a1` and this prep
 
 1. **Fix live email links.** Supabase does not accept the two published Auth addresses. It replaced both with `http://127.0.0.1:5173/`, so registration and recovery links from the live site do not open CoreLab. Add the two `huypham-cse.github.io` addresses from the [Supabase section](DEVELOPMENT.md#supabase), set the Site URL to `https://huypham-cse.github.io/corelab-web/`, and test with a real inbox.
 2. **Restore GitHub Actions.** No CI job has started, because GitHub reports a billing lock on the account.
-3. **Review two pieces of sample content.** The UI library's card example says that 100 kits have been handed out, and the Virtual Lab shows new visitors five identical "Đề bài 1" history entries. Both read as real.
+3. **Confirm the kit values** marked as assumed in [the six experiments](EXPERIMENTS.md#values-shared-by-all-models).
 
 ## Known gaps
 
 | Gap                                                                                         | Effect                                                                                   |
 | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Four of the seven sliders in `simulation.html` do nothing                                   | They are disabled, but take up space                                                     |
-| Simulation sliders show 0–100, not physical units                                           | Students must read the units in the explanation text                                     |
-| A duplicate username at registration returns a server error                                 | The visitor may see an untranslated message. Not tested live                             |
-| A saved non-default theme is applied after the script loads                                 | Possible brief flash of the default colors                                               |
-| Every page loads the Supabase client, about 66 KB compressed including CoreLab's own code   | Loading it only where needed must not break email links that return to the homepage      |
-| Three step URLs show the same checkout from step 1                                          | The UI library labels them as separate steps                                             |
-| Account preview pages shift when their banner and sample rows appear                        | Layout shift reaches 0.12 on `history.html?preview=1`                                    |
+| Every page loads the Supabase client, about 80 KB compressed including CoreLab's own code   | Loading it only where needed must not break email links that return to the homepage      |
+| Three older step URLs show the same checkout from step 1                                    | Kept for old links                                                                       |
+| The browser cannot tell an unconfigured donation service from a network failure             | The page says that the channel is not ready, and claims no cause                         |
 | Password reset signs the user out after saving, and reports any sign-out error as a failure | If the connection drops in between, the password has changed but the form shows an error |
 | Webhook mismatches are not logged                                                           | Found only by [daily reconciliation](DONATIONS.md#daily-reconciliation)                  |
 
@@ -55,20 +50,19 @@ Last verified on 22 December 2026, against source commit `c2df4a1` and this prep
 - Anonymous access to donation records, limits and the confirmation function is denied.
 - The webhook rejects an unsigned request with 401.
 
-**Browser: Chromium, production build served below `/corelab-web/`**
+**Browser: Chromium, 24 December 2026, redesign branch**
 
-- All 20 pages at 320, 390, 768, 1024, 1440 and 1920 px: no sideways scroll, missing files or script errors.
-- Phone and desktop journeys against simulated Supabase responses: failed and successful sign-in, return to the requested page, profile, history, contact, lab prompt, sign-out, registration, recovery, and checkout in both open and closed states.
-- axe reported no violations on any page at 390 and 1440 px. Before this work it reported three types: small targets, a table keyboard users could not scroll, and unnamed color swatches.
-- Newton prediction, two runs, feedback, CSV and reset, with and without reduced motion.
+- 20 pages at 320, 390, 768, 1024, 1440 and 1920 px: no sideways scroll and no script errors.
+- All six experiments from prediction to conclusion on a desktop screen, and three of them again at 390 px, including reload.
+- Donation checkout against simulated responses: closed, unreachable, invalid input, transfer and confirmed.
+- axe reported no violations at 390 and 1440 px.
+- Homepage and lab without WebGL, with reduced motion and on a landscape phone. Homepage and menu by keyboard.
 
-| Measurement                             | Before | After        |
-| --------------------------------------- | ------ | ------------ |
-| Homepage download                       | 2.0 MB | 0.5 MB       |
-| Sign-in page download                   | 4.3 MB | 0.6 MB       |
-| UI library download                     | 5.0 MB | 0.6 MB       |
-| Homepage layout shift at 1024 px        | 0.147  | 0.000        |
-| Focus-ring contrast on the contact form | 1.97:1 | At least 3:1 |
+| Production build, 390 px, 1.6 Mbit/s | Download | Largest paint | Layout shift |
+| ------------------------------------ | -------- | ------------- | ------------ |
+| Homepage, including 3D               | 1.2 MB   | 2.5 s         | 0.000        |
+| Hooke lesson, including 3D           | 0.7 MB   | 1.7 s         | 0.045        |
+| Fund                                 | 0.25 MB  | 0.6 s         | 0.060        |
 
 **Not verified**
 
@@ -77,3 +71,4 @@ Last verified on 22 December 2026, against source commit `c2df4a1` and this prep
 - Real AI responses
 - The database migration history and Edge Function versions in the Supabase dashboard
 - Safari, Firefox, physical phones and tablets, and screen readers
+- 3D frame rate on real graphics hardware; the test browser draws in software
