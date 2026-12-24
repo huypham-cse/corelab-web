@@ -11,23 +11,24 @@
 
 ## CSS files
 
-| File        | Holds                                                  |
-| ----------- | ------------------------------------------------------ |
-| `main.css`  | Tokens, base elements, buttons, fields, header, footer |
-| `home.css`  | Homepage, stage labels                                 |
-| `lab.css`   | Virtual Lab index and workspace, print styles          |
-| `pages.css` | Fund, donation, contact, account, sign-in, other pages |
+| File         | Holds                                                  |
+| ------------ | ------------------------------------------------------ |
+| `main.css`   | Tokens, base elements, buttons, fields, header, footer |
+| `home.css`   | Homepage, stage labels                                 |
+| `origin.css` | Origin story, loaded by `story.html` only              |
+| `lab.css`    | Virtual Lab index and workspace, print styles          |
+| `pages.css`  | Fund, donation, contact, account, sign-in, other pages |
 
 Each file keeps its own responsive rules at the end. Only the Tailwind reset is used; there are no utility classes in the templates.
 
 ## Responsive behavior
 
-| Width             | Layout                                                                       |
-| ----------------- | ---------------------------------------------------------------------------- |
-| 320–899 px        | One column. In the lab, the scene stays at the top while instructions scroll |
-| From 900 px       | Side-by-side layouts                                                         |
-| Up to 1020 px     | Collapsed menu                                                               |
-| Under 480 px tall | Header scrolls away; the homepage story becomes a normal page with stills    |
+| Width             | Layout                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| 320–899 px        | One column. In the lab, the scene stays at the top while instructions scroll         |
+| From 900 px       | Side-by-side layouts                                                                 |
+| Up to 1020 px     | Collapsed menu                                                                       |
+| Under 480 px tall | Header scrolls away; the homepage and origin stories become normal pages with stills |
 
 - No page scrolls sideways from 320 px up. Wide tables scroll inside `.table-scroll`, which needs `tabindex="0"`, `role="region"` and a label so that keyboard users can scroll it.
 - On phones and tablets, controls are at least 44 px high and inputs use 16 px text, which stops iOS from zooming.
@@ -45,7 +46,7 @@ Each file keeps its own responsive rules at the end. Only the Tailwind reset is 
 
 - Template images come from `public/assets/web/` through `img()`, which prints their dimensions to reserve space.
 - `main.css` defines fallback fonts scaled to match Montserrat, so text does not reflow when it arrives. Recalculate them if the fonts change.
-- three.js loads only on the homepage and in a lesson, after the page is usable. The scene draws a frame only when something changes.
+- three.js loads only on the homepage, in the origin story and in a lesson, after the page is usable. The scene draws a frame only when something changes.
 - Budgets: 160 KB per image, 700 KB per page before the 3D scene, 1.3 MB with it, and layout shift below 0.1.
 
 ## Checklist for interface changes
@@ -53,7 +54,7 @@ Each file keeps its own responsive rules at the end. Only the Tailwind reset is 
 - [ ] Checked at 320, 390, 768, 1024, 1440 and 1920 px with no page-level sideways scroll
 - [ ] Completed the task with the keyboard alone, with focus visible throughout
 - [ ] Checked text and focus-ring contrast
-- [ ] Checked with WebGL turned off if the change touches the homepage story or a lesson
+- [ ] Checked with WebGL turned off if the change touches the homepage, the origin story or a lesson
 - [ ] Checked with reduced motion on
 - [ ] Checked empty, loading, error and success states
 - [ ] Long names, emails and numbers wrap

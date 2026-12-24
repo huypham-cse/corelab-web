@@ -1,0 +1,1479 @@
+/* The closing box sits where the homepage draws its own, so the change of page is a dissolve around it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+/* story.html only. The base is a readable article; `html.js .origin:not([data-still])` pins the scenes. */
+.origin {
+  --paper-grid: #cfdded;
+  position: relative;
+}
+.origin section {
+  position: relative;
+  z-index: 1;
+}
+/* Scenes fill the window behind the header, so links to them cancel the padding set on <html>. */
+.o-scene {
+  scroll-margin-top: calc((var(--header) + 1rem) * -1);
+}
+.origin > section:not(.o-scene) {
+  scroll-margin-top: -1rem;
+}
+
+/* Header: the running head of a handbook page, plus the way out */
+.o-header {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.o-header > p {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.o-skip {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--navy);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--orange);
+}
+.o-skip:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* Plumb line: page 2 of the handbook hangs a nut on a thread to check that the box stands upright.
+   Here the thread grows with the page and the nut passes one mark per chapter. */
+.plumb {
+  position: fixed;
+  z-index: 30;
+  top: calc(var(--header) + 3.5rem);
+  bottom: 4rem;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 3.6rem;
+  color: var(--ink);
+  transition: color 0.3s;
+}
+.plumb::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 1.375rem;
+  bottom: 1.375rem;
+  width: 0.6rem;
+  border-block: 2px solid;
+  background: repeating-linear-gradient(currentColor 0 1px, transparent 1px calc(100% / 60));
+  opacity: 0.75;
+}
+.plumb a {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-right: 0.95rem;
+  color: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.plumb a b {
+  width: 0.8rem;
+  text-align: center;
+}
+.plumb a span {
+  position: absolute;
+  right: 3.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.plumb a:hover span,
+.plumb a:focus-visible span {
+  opacity: 1;
+}
+.plumb-line,
+.plumb-nut {
+  position: absolute;
+  z-index: 1;
+  right: 2.35rem;
+}
+.plumb-line {
+  top: calc(var(--header) * -0.78 - 1.375rem);
+  height: calc(var(--header) * 0.78 + 2.75rem + var(--at, 0) * (100% - 2.75rem));
+  border-right: 2px solid #7a5230;
+}
+.plumb-nut {
+  top: calc(1.375rem + var(--at, 0) * (100% - 2.75rem));
+  width: 1.15rem;
+  height: 0.62rem;
+  translate: calc(50% - 1px) -50%;
+  border: 1.5px solid #55627a;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8d9aae 0 26%, #dbe2ec 26% 68%, #9ba8bb 68%);
+}
+html[data-tone='night'] .plumb {
+  color: #fff;
+}
+html[data-tone='night'] .plumb-line {
+  border-color: var(--kraft);
+}
+
+html[data-tone='board'] .plumb {
+  background: linear-gradient(90deg, transparent, #fff 45%);
+}
+
+/* The stage sits still behind the page; sections without a background let it show. */
+.o-stage {
+  position: fixed;
+  z-index: 0;
+  inset: var(--header) 0 auto;
+  height: calc(100vh - var(--header));
+  background:
+    repeating-linear-gradient(var(--paper-grid) 0 1px, transparent 1px 3.4vw),
+    repeating-linear-gradient(90deg, var(--paper-grid) 0 1px, transparent 1px 3.4vw), var(--sky);
+}
+.o-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(rgb(255 255 255 / 0.09) 0 1px, transparent 1px 3.4vw),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 3.4vw), var(--navy);
+  opacity: var(--night, 0);
+}
+.o-stage canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.origin[data-live] .o-stage canvas {
+  opacity: 1;
+}
+.o-frame {
+  position: relative;
+  padding: 3rem var(--gutter);
+}
+.o-say {
+  max-width: 24em;
+  color: var(--navy);
+  font-size: clamp(1.25rem, 2.1vw, 2.1rem);
+  font-weight: 450;
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+}
+.o-say.strong {
+  font-weight: 750;
+}
+.o-say + .o-say {
+  margin-top: 1.2em;
+}
+.o-still img {
+  width: min(100%, 44rem);
+  height: auto;
+}
+
+/* 0. A printed figure that answers when touched */
+.o-open .o-slot {
+  position: relative;
+  aspect-ratio: 640 / 420;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+.o-open h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.sheet {
+  position: absolute;
+  inset: -16% -9% -13%;
+  border: 1px solid var(--grid);
+  background: #fff;
+  opacity: calc(1 - var(--turn, 0) * 9);
+}
+.sheet p {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  height: 11%;
+  margin: 1.4% 2% 0;
+  padding: 0 0.7em;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  font-size: clamp(0.72rem, 1.35vw, 1.3rem);
+  font-weight: 700;
+}
+.sheet b {
+  display: grid;
+  place-content: center;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--navy);
+}
+.sheet small {
+  position: absolute;
+  inset: auto 2% 1.2%;
+  padding-top: 0.25em;
+  border-top: 2px solid var(--navy);
+  color: var(--navy);
+  font-size: clamp(0.6rem, 0.9vw, 0.85rem);
+  font-weight: 700;
+  text-align: right;
+}
+.o-figure {
+  position: absolute;
+  inset: 0;
+}
+.o-figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.origin[data-live] .o-open .o-figure {
+  opacity: calc(1 - var(--turn, 0) * 14);
+}
+.o-touch {
+  position: absolute;
+  left: 38%;
+  top: 46%;
+  width: 24%;
+  height: 46%;
+  touch-action: pan-y;
+}
+.o-touch span {
+  position: absolute;
+  left: calc(50% + 2.6rem);
+  bottom: 14%;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.o-touch span::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 1.7rem;
+  border-top: 2px solid var(--navy);
+}
+.o-open[data-touched] .o-touch span {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.o-formula {
+  color: var(--navy);
+  font-size: clamp(2.6rem, 7.2vw, 7.6rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.o-formula + p {
+  margin-top: 0.8em;
+}
+.o-cue {
+  margin-top: 2.2rem;
+}
+.o-cue a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-left: 2rem;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.o-cue a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.o-cue a::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0.55rem;
+  height: 1.7rem;
+  border-left: 2px solid #7a5230;
+}
+.o-cue a::after {
+  content: '';
+  position: absolute;
+  left: calc(0.5rem - 6px);
+  top: 2rem;
+  width: 14px;
+  height: 8px;
+  border: 1.5px solid #55627a;
+  border-radius: 1px;
+  background: #cfd7e3;
+  animation: o-drop 2.6s ease-in-out infinite;
+}
+@keyframes o-drop {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-0.7rem);
+  }
+}
+
+/* 1. One hundred squares */
+.o-data {
+  display: grid;
+  grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 3.5rem) var(--gap);
+  padding: var(--band) calc(var(--gutter) + 2.4rem) var(--band) var(--gutter);
+  background: #fff;
+}
+.o-data h2 {
+  grid-column: 1;
+}
+.o-data h2 em {
+  white-space: nowrap;
+}
+.o-squares {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.o-squares svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.o-squares .kraft {
+  fill: var(--kraft);
+}
+.o-squares .paper {
+  fill: #fff;
+}
+.o-squares .filled {
+  fill: var(--navy);
+}
+.o-squares .lines {
+  stroke: #9fb4d0;
+  stroke-width: 0.025;
+  fill: none;
+}
+.o-squares .numbers {
+  fill: var(--ink-2);
+  font-size: 0.32px;
+  font-weight: 700;
+}
+.o-squares figcaption {
+  margin-top: 0.8rem;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+.o-number {
+  grid-column: 1;
+  align-self: end;
+}
+.o-big {
+  margin-left: -0.045em;
+  color: var(--navy);
+  font-size: clamp(4.6rem, 14.2vw, 18rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.o-big i {
+  margin-left: 0.06em;
+  font-size: 0.42em;
+  font-style: normal;
+  font-weight: 300;
+}
+.o-number p:last-child {
+  max-width: 24em;
+  margin-top: 1rem;
+  color: var(--navy);
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.o-why {
+  grid-column: 1;
+  max-width: 36em;
+  padding-top: clamp(1rem, 3vw, 3rem);
+  font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+}
+.o-why p + p {
+  margin-top: 1rem;
+}
+.o-levels {
+  grid-column: 2;
+  padding-top: clamp(1rem, 3vw, 3rem);
+}
+.o-levels h3 {
+  margin-bottom: 1rem;
+}
+.o-levels dl {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+}
+.o-levels dl div {
+  display: grid;
+  grid-template-columns: 8.6rem 1fr;
+  align-items: center;
+}
+.o-levels dt {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.o-levels dd {
+  position: relative;
+  height: 2.1rem;
+  margin-right: 4.4rem;
+  background: linear-gradient(90deg, transparent calc(100% - 1px), var(--line) 0) 0 0 / 25% 100%;
+  border-left: 2px solid var(--ink);
+}
+.o-levels i {
+  display: block;
+  width: calc(var(--v) * 1%);
+  height: 0.9rem;
+  margin-top: 0.6rem;
+  border-radius: 0 4px 4px 0;
+  background: #9db4d4;
+}
+.o-levels .here i {
+  background: var(--navy);
+}
+.o-levels .all i {
+  background: none;
+  border: 2px solid var(--ink-2);
+  border-left: 0;
+}
+.o-levels dd b {
+  position: absolute;
+  left: calc(100% + 0.8rem);
+  top: 0.3rem;
+  font-size: 1.05rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.o-levels .here :is(dt, b) {
+  color: var(--navy);
+  font-weight: 800;
+}
+.o-axis {
+  position: relative;
+  height: 1.8rem;
+  margin: 0.2rem 4.4rem 1rem 8.6rem;
+}
+.o-axis span {
+  position: absolute;
+  left: calc(var(--v) * 1%);
+  translate: -50% 0;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.o-source {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  gap: 1rem var(--gap);
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--navy);
+  font-size: 0.95rem;
+}
+.o-source cite,
+.o-paper cite {
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* 2. Clippings pinned to the measuring board */
+.o-press {
+  overflow-x: clip;
+  padding: var(--band) calc(var(--gutter) + 2.4rem) var(--band) var(--gutter);
+  background:
+    repeating-linear-gradient(var(--paper-grid) 0 1px, transparent 1px 3.4vw),
+    repeating-linear-gradient(90deg, var(--paper-grid) 0 1px, transparent 1px 3.4vw), #f6f9fd;
+}
+.o-press-head {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: 1.5rem var(--gap);
+}
+.o-wall {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 2.5rem clamp(1.2rem, 2.2vw, 2.4rem);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+.clip {
+  position: relative;
+  padding: clamp(1.3rem, 1.9vw, 2.1rem);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #dbe4f0,
+    0 14px 22px -14px rgb(11 44 125 / 0.32);
+  transform-origin: 50% 0;
+}
+.pin {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: -0.65rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-left: -0.65rem;
+  border: 2px solid #8c2408;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #f59a7c 0 18%, #e5532a 20%);
+  box-shadow: 0 5px 5px -2px rgb(20 40 75 / 0.4);
+}
+.clip-mast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 3px double var(--ink);
+  font-size: 0.95rem;
+}
+.clip-mast b {
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.clip-mast time {
+  color: var(--ink-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.clip h3 {
+  margin: 1rem 0 0.7rem;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 1.65vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+}
+.clip-link {
+  margin-top: 0.7rem;
+}
+.clip-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.clip-art {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+}
+.clip-nld {
+  grid-column: 1 / span 7;
+}
+.clip-nld h3 {
+  font-size: clamp(1.7rem, 3.6vw, 4.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.clip-nld > p:not(.clip-mast) {
+  max-width: 34em;
+}
+.clip-giaoduc {
+  grid-column: 8 / span 5;
+  margin-top: 4.5rem;
+}
+.clip-vov {
+  grid-column: 2 / span 6;
+  margin-top: -3.2rem;
+}
+.clip-figure {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.clip-figure b {
+  color: var(--navy);
+  font-size: clamp(2.6rem, 4.6vw, 5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.o-turn {
+  margin-top: var(--band);
+  text-align: right;
+}
+.clip-dantri {
+  grid-column: 1 / span 7;
+}
+.clip-dantri h3 {
+  font-size: clamp(1.5rem, 2.7vw, 3rem);
+  line-height: 1.15;
+}
+.clip-thoidai {
+  grid-column: 8 / span 5;
+  margin-top: 6rem;
+}
+.o-paper {
+  max-width: 62rem;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  padding-top: 1rem;
+  border-top: 2px solid var(--navy);
+}
+
+/* 3. A room that becomes a box */
+.o-room h2 {
+  font-size: clamp(2.2rem, 6.6vw, 7.6rem);
+  line-height: 1.12;
+}
+.o-things h3 {
+  color: var(--ink-2);
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  font-weight: 600;
+}
+.o-things ul {
+  margin: 1.4rem 0;
+}
+.o-things li + li {
+  margin-top: 0.45em;
+}
+.o-things li {
+  color: var(--navy);
+  font-size: clamp(1.6rem, 2.7vw, 3rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+}
+.o-six {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 1.5rem var(--gap);
+  min-height: 100svh;
+  align-content: center;
+  padding: clamp(4rem, 7vw, 7rem) calc(var(--gutter) + 2.4rem) clamp(4rem, 7vw, 7rem) var(--gutter);
+  background: #fff;
+}
+.o-six h2 {
+  font-size: clamp(2.4rem, 6vw, 6.6rem);
+}
+.o-six ol {
+  grid-column: 1 / -1;
+  margin-top: clamp(1rem, 2.5vw, 2.5rem);
+  border-top: 2px solid var(--navy);
+}
+.o-six li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 5fr) minmax(0, 6fr) 6rem 4rem;
+  align-items: center;
+  gap: 0.2rem 1.2rem;
+  min-height: 4.1rem;
+  border-bottom: 1px solid var(--grid);
+}
+.o-six li > b {
+  display: grid;
+  place-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.o-six li a {
+  color: var(--navy);
+  font-size: clamp(1.2rem, 1.9vw, 1.85rem);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  padding-block: 0.6rem;
+}
+.o-six li a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+.o-six small {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.o-six .lid-icon {
+  width: 3.6rem;
+  color: var(--navy);
+}
+.o-six .warm {
+  color: #c8621a;
+}
+
+/* 4. Guess, hang, read */
+.o-try .o-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--gap);
+  min-height: 100svh;
+  padding: calc(var(--header) + 1.5rem) calc(var(--gutter) + 2.4rem) 2rem var(--gutter);
+}
+.o-try .o-slot {
+  position: relative;
+  align-self: stretch;
+  min-height: 24rem;
+}
+.o-try [data-hanging] text {
+  display: none;
+}
+.origin[data-live] .o-try .o-figure {
+  opacity: 0;
+}
+.o-guess,
+.o-was {
+  position: absolute;
+  left: 0;
+  right: 6%;
+  top: 0;
+  border-top: 3px solid var(--red);
+  pointer-events: none;
+}
+.o-guess {
+  border-top-style: dashed;
+}
+.o-was {
+  border-top: 2px solid var(--ink-2);
+}
+.o-guess span,
+.o-was span {
+  position: absolute;
+  left: 0;
+  bottom: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.o-guess span {
+  top: 0.35rem;
+  bottom: auto;
+}
+.o-was span {
+  left: auto;
+  right: 0;
+  background: var(--ink-2);
+}
+.o-panel {
+  padding: clamp(1.4rem, 2.4vw, 2.6rem);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--grid);
+}
+.o-panel h2 {
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+}
+.o-ask {
+  margin: 0.8rem 0 1.4rem;
+  font-size: 1.1rem;
+}
+.o-step {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 1.2rem;
+}
+.o-step label,
+.o-hang p {
+  color: var(--navy);
+  font-weight: 700;
+}
+.o-step label {
+  grid-column: 1 / -1;
+}
+.o-step output {
+  color: var(--red);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.o-hang {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1.2rem;
+}
+.o-hang p {
+  grid-column: 1 / -1;
+}
+.o-hang div {
+  display: flex;
+  gap: 0.6rem;
+}
+.o-hang div button {
+  position: relative;
+  width: 4rem;
+  aspect-ratio: 1.12;
+  background: #77869d;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.o-hang div button::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+}
+.o-hang div button:hover {
+  background: var(--navy);
+}
+.o-hang div button:focus-visible {
+  outline: none;
+  background: var(--orange);
+}
+.o-hang div button:disabled {
+  background: #dbe2ec;
+}
+.o-reset {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.o-result {
+  min-height: 1rem;
+  margin: 1rem 0;
+}
+.o-result p + p {
+  margin-top: 0.6rem;
+}
+.o-reading {
+  color: var(--navy);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* 5. Page, screen, table: the same experiment three times, each one closer to the hand */
+.o-bridge {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3.5rem) clamp(1rem, 2vw, 2rem);
+  padding: var(--band) 0 0 var(--gutter);
+  background: #fff;
+  overflow: clip;
+}
+.o-bridge h2 {
+  grid-column: 1 / span 8;
+}
+.o-bridge figcaption {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.o-bridge img,
+.o-bridge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.b-paper {
+  grid-column: 1 / span 3;
+}
+.b-paper div {
+  padding: 0.5rem;
+  border: 1px solid var(--grid);
+  background: #fff;
+}
+.b-one {
+  grid-column: 5 / span 5;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+}
+.b-screen {
+  grid-column: 3 / span 6;
+}
+.b-screen img {
+  border: 10px solid var(--ink);
+  border-radius: 14px;
+}
+.b-two {
+  grid-column: 9 / span 4;
+  padding-right: calc(var(--gutter) + 2.4rem);
+  color: var(--navy);
+  font-size: clamp(1.6rem, 2.7vw, 3rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+.b-two em {
+  font-style: normal;
+  font-weight: 300;
+}
+.b-kit {
+  grid-column: 5 / -1;
+  grid-row: 4;
+  margin: clamp(-4rem, -3vw, 0rem) -4vw 0 0;
+}
+.b-kit figcaption {
+  margin: -2.5rem 0 0 14%;
+}
+.b-three {
+  grid-column: 1 / span 4;
+  grid-row: 4;
+  font-size: clamp(1.02rem, 1.2vw, 1.2rem);
+}
+.b-three p + p {
+  margin-top: 1rem;
+}
+
+.o-mission {
+  padding: var(--band) calc(var(--gutter) + 2.4rem) var(--band) var(--gutter);
+  background: #fff;
+}
+.o-mission h2 {
+  max-width: 15em;
+  font-size: clamp(2.2rem, 5.6vw, 6.2rem);
+}
+.o-dream {
+  max-width: 34em;
+  margin: clamp(1.5rem, 3vw, 3rem) 0 clamp(2rem, 4vw, 4rem) auto;
+  color: var(--navy);
+  font-size: clamp(1.15rem, 1.8vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.o-mission dl {
+  border-top: 2px solid var(--navy);
+}
+.o-mission dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: baseline;
+  gap: 0.3rem var(--gap);
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--grid);
+}
+.o-mission dt {
+  color: var(--navy);
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.o-mission dd {
+  max-width: 40em;
+  font-size: 1.1rem;
+}
+.o-help {
+  max-width: 48em;
+  margin-top: 2rem;
+  font-size: 1.1rem;
+}
+
+/* 6. The box closes where the homepage opens it */
+.o-end h2 span {
+  display: block;
+  white-space: nowrap;
+}
+.o-end .o-beat > p {
+  max-width: 34em;
+  margin-top: 1.3rem;
+}
+.o-give a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.o-give {
+  margin-top: 0.4rem !important;
+}
+
+@media (scripting: enabled) {
+  html.js .origin:not([data-still]) .o-still {
+    display: none;
+  }
+  html.js .origin:not([data-still]) .o-scene:where(:not(.o-try)) {
+    height: calc(100svh + (var(--beats) - 1) * var(--pace, 84svh));
+  }
+  html.js .origin:not([data-still]) .o-open {
+    margin-top: calc(var(--header) * -1);
+  }
+  html.js .origin:not([data-still]) .o-scene:where(:not(.o-try)) .o-frame {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+    overflow: clip;
+  }
+  html.js .origin:not([data-still]) .o-scene:where(:not(.o-try)) .o-beat {
+    position: absolute;
+    inset: var(--header) auto 0 var(--gutter);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 40vw;
+  }
+  html.js .origin:not([data-still]) [data-beat] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1.4rem);
+    transition:
+      opacity 0.28s,
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s 0.28s;
+  }
+  html.js .origin:not([data-still]) [data-beat][data-on] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s 0.14s,
+      transform 0.5s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s;
+  }
+  html.js .origin:not([data-still]) .o-open .o-slot {
+    position: absolute;
+    left: auto;
+    right: 8.6vw;
+    top: calc(50% + var(--header) / 2 + 1svh);
+    width: min(42vw, 100svh);
+    margin: 0;
+    translate: 0 -50%;
+  }
+  html.js .origin:not([data-still]) .o-open h1 {
+    position: relative;
+    font-size: min(5.2vw, 12svh, 7.6rem);
+  }
+  html.js .origin:not([data-still]) #nho-va-hieu {
+    width: 36vw;
+  }
+  html.js .origin:not([data-still]) .o-room .o-slot {
+    position: absolute;
+    left: 41vw;
+    right: 6vw;
+    top: calc(var(--header) + 3svh);
+    bottom: 3svh;
+  }
+  html.js .origin:not([data-still]) .o-room .o-beat {
+    width: 30vw;
+  }
+  html.js .origin:not([data-still]) .o-room .o-beat[data-beat='0'] {
+    width: 82vw;
+  }
+  html.js .origin:not([data-still]) .o-room .o-beat[data-beat='0'] h2,
+  html.js .origin:not([data-still]) .o-room .o-beat[data-beat='1'] .o-say {
+    color: #fff;
+  }
+  html.js .origin:not([data-still]) .o-room .o-things {
+    width: 34vw;
+  }
+  html.js .origin:not([data-still]) .o-things li {
+    color: #6f86ad;
+    font-weight: 300;
+    transition: color 0.25s;
+  }
+  html.js .origin:not([data-still]) .o-things li[data-on] {
+    color: var(--navy);
+    font-weight: 800;
+  }
+  /* These numbers repeat the first frame of the homepage story, see WIDE in src/kit/story.js. */
+  html.js .origin:not([data-still]) .o-end .o-slot {
+    position: absolute;
+    left: 73.5%;
+    top: calc(var(--header) + (100svh - var(--header)) * 0.65);
+    width: 47%;
+    height: calc((100svh - var(--header)) * 0.62);
+    translate: -50% -50%;
+  }
+  html.js .origin:not([data-still]) .o-end .o-beat {
+    width: 52vw;
+  }
+  html.js .origin:not([data-still]) .o-end h2 {
+    font-size: min(5.1vw, 9.6svh, 6.6rem);
+  }
+  html.js .origin:not([data-still]) .o-end .o-beat > p {
+    max-width: 29em;
+  }
+  html.js .origin:not([data-still]) .o-end .actions {
+    margin-top: 1.6rem;
+  }
+}
+/* Without 3D the blueprint keeps its navy page. */
+.origin[data-still] .o-stage {
+  display: none;
+}
+.origin[data-still] .o-open,
+.origin[data-still] .o-try,
+.origin[data-still] .o-end {
+  background: var(--sky);
+}
+.origin[data-still] .o-open .o-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+  padding-top: 3rem;
+}
+.origin[data-still] .o-open [data-beat='0'] {
+  order: -1;
+}
+.origin[data-still] .o-open .o-slot {
+  width: 78%;
+}
+.origin[data-still] .o-room {
+  background: var(--sky);
+}
+.origin[data-still] .o-room .o-beat + .o-beat {
+  margin-top: 2.5rem;
+}
+.origin[data-still] .o-room .o-frame {
+  padding-top: 0;
+}
+.origin[data-still] .o-room .o-beat:is([data-beat='0'], [data-beat='1']) {
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 3.5rem var(--gutter) 1rem;
+  background: var(--navy);
+}
+.origin[data-still] .o-room .o-beat[data-beat='0'] h2,
+.origin[data-still] .o-room .o-beat[data-beat='1'] .o-say {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .origin .o-squares:not([data-seen]) .filled rect {
+    opacity: 0;
+  }
+  .o-squares .filled rect {
+    transition: opacity 0.12s calc(var(--i) * 36ms);
+  }
+  html.js .origin .o-levels:not([data-seen]) i {
+    width: 0;
+  }
+  .o-levels i {
+    transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* A clipping swings once from its pin when it is hung, then stays straight. */
+  html.js .origin .o-wall:not([data-seen]) .clip {
+    opacity: 0;
+    transform: rotate(-2.4deg) translateY(-0.8rem);
+  }
+  .clip {
+    transition:
+      opacity 0.25s,
+      transform 0.9s cubic-bezier(0.3, 2.1, 0.5, 0.9);
+  }
+  .clip:nth-child(2) {
+    transition-delay: 0.14s;
+  }
+  .clip:nth-child(3) {
+    transition-delay: 0.26s;
+  }
+}
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .plumb {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 0.5rem;
+    flex-direction: row;
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc(100% / 60)) 0 0 / 100% 100%,
+      #fff;
+  }
+  .plumb::after,
+  .plumb-line,
+  .plumb a {
+    display: none;
+  }
+  .plumb-nut {
+    top: 50%;
+    right: auto;
+    left: calc(var(--at, 0) * (100% - 1.3rem));
+    width: 1.3rem;
+    height: 0.75rem;
+    translate: 0 -50%;
+  }
+  .o-data,
+  .o-press-head,
+  .o-six,
+  .o-source,
+  .o-bridge {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .o-data,
+  .o-press,
+  .o-six,
+  .o-mission {
+    padding-inline: var(--gutter);
+  }
+  .origin .o-data > *,
+  .origin .o-bridge > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .o-number {
+    order: -1;
+  }
+  .o-data h2 {
+    order: -2;
+  }
+  .o-big {
+    font-size: min(23vw, 11rem);
+  }
+  .o-wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clip {
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .clip:nth-child(even) {
+    margin-left: 1.2rem;
+  }
+  .clip:nth-child(odd) {
+    margin-right: 1.2rem;
+  }
+  .o-turn {
+    text-align: left;
+  }
+  .o-six li {
+    grid-template-columns: 2.4rem minmax(0, 1fr) 3.4rem;
+    padding: 0.5rem 0;
+  }
+  .o-six li span {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.98rem;
+  }
+  .o-six small {
+    display: none;
+  }
+  .o-six .lid-icon {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .o-try .o-frame {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1rem;
+    padding: calc(var(--header) + 1rem) var(--gutter) 2rem;
+  }
+  .o-try .o-slot {
+    min-height: 0;
+    height: 35svh;
+  }
+  .o-panel {
+    padding: 1.1rem 1.2rem;
+  }
+  .o-panel h2 {
+    font-size: min(7vw, 2.4rem);
+  }
+  .o-ask {
+    margin: 0.5rem 0 0.9rem;
+    font-size: 1rem;
+  }
+  .o-hang {
+    margin-top: 0.7rem;
+  }
+  .o-bridge {
+    padding: var(--band) var(--gutter) 0;
+  }
+  .b-paper {
+    width: 62%;
+  }
+  .b-two {
+    padding-right: 0;
+    font-size: 2rem;
+  }
+  .b-kit {
+    margin: 0 calc(var(--gutter) * -1);
+  }
+  .b-kit figcaption {
+    margin: 0 var(--gutter);
+  }
+  .o-mission dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.js .origin:not([data-still]) .o-scene {
+    --pace: 66svh;
+  }
+  html.js .origin:not([data-still]) .o-scene:where(:not(.o-try)) .o-beat {
+    inset: auto var(--gutter) max(1.8rem, env(safe-area-inset-bottom));
+    width: auto;
+    justify-content: flex-end;
+  }
+  html.js .origin:not([data-still]) .o-open .o-slot {
+    left: 8.5vw;
+    right: 8.5vw;
+    top: calc(var(--header) + 25svh);
+    width: auto;
+    max-width: none;
+  }
+  html.js .origin:not([data-still]) .o-open h1 {
+    font-size: min(11.8vw, 7.4svh);
+  }
+  html.js .origin:not([data-still]) #nho-va-hieu {
+    width: auto;
+  }
+  .o-touch {
+    left: 30%;
+    width: 40%;
+  }
+  html.js .origin:not([data-still]) .o-room .o-slot {
+    left: 3vw;
+    right: 3vw;
+    top: calc(var(--header) + 2svh);
+    bottom: 40svh;
+  }
+  html.js .origin:not([data-still]) .o-room .o-beat[data-beat='0'] {
+    width: auto;
+    top: var(--header);
+    justify-content: center;
+  }
+  html.js .origin:not([data-still]) .o-room .o-beat[data-beat='0'] h2 {
+    font-size: min(10.4vw, 7.4svh);
+  }
+  html.js .origin:not([data-still]) .o-room .o-things {
+    inset: auto 0 0;
+    width: auto;
+    padding: 3.5rem var(--gutter) 1.6rem;
+    background: linear-gradient(transparent, var(--sky) 3rem);
+  }
+  .o-things ul {
+    margin: 0.7rem 0;
+  }
+  html.js .origin:not([data-still]) .o-end .o-slot {
+    left: 5vw;
+    right: 5vw;
+    top: calc(var(--header) + 2svh);
+    width: auto;
+    height: 27svh;
+    translate: none;
+  }
+  html.js .origin:not([data-still]) .o-end h2 {
+    font-size: min(8.6vw, 6svh);
+  }
+  html.js .origin:not([data-still]) .o-end .o-beat > p {
+    margin-top: 0.9rem;
+  }
+  html.js .origin:not([data-still]) .o-end .o-beat > .o-give {
+    margin-top: 0.2rem;
+  }
+}
+@media (max-width: 640px) {
+  .o-header {
+    grid-template-columns: 1fr auto;
+  }
+  .o-header > p {
+    display: none;
+  }
+  .o-levels dl div {
+    grid-template-columns: 6.2rem 1fr;
+  }
+  .o-axis {
+    margin-left: 6.2rem;
+  }
+  .o-touch span {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 379px) {
+  .o-header {
+    gap: 0.5rem;
+  }
+  .o-header .brand {
+    gap: 0.4rem;
+    font-size: 1.1rem;
+  }
+  .o-skip {
+    font-size: 0.9rem;
+  }
+  .o-touch span {
+    left: calc(50% + 1.6rem);
+    font-size: 0.78rem;
+  }
+  .o-touch span::before {
+    width: 0.9rem;
+  }
+  html.js .origin:not([data-still]) .o-things li {
+    font-size: 1.35rem;
+  }
+}
+/* Short phones: the closing scene has to hold the box, the text and three ways on. */
+@media (max-width: 899px) and (max-height: 700px) {
+  html.js .origin:not([data-still]) .o-end .o-slot {
+    top: calc(var(--header) + 0.4rem);
+    height: 21svh;
+  }
+  html.js .origin:not([data-still]) .o-end .o-beat {
+    bottom: 0.9rem;
+  }
+  html.js .origin:not([data-still]) .o-end .o-beat > p {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  html.js .origin:not([data-still]) .o-end .button {
+    min-height: 2.75rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.92rem;
+  }
+  html.js .origin:not([data-still]) .o-end .actions {
+    gap: 0.5rem;
+  }
+}

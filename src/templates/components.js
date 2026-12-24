@@ -34,9 +34,15 @@ export const accountSidebar = (active) =>
 export const field = (name, label, type = 'text', extra = '') =>
   `<label class="field" for="${name}"><span>${label}</span><input id="${name}" name="${name}" type="${type}" ${extra}></label>`;
 
-/** `head` adds tags to <head>; `body` adds attributes to <body>. */
-export const doc = (title, active, content, body = '', { head = '', foot = true } = {}) =>
-  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2c7d"><meta name="description" content="${description}"><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/web/favicon.png">${head}<script>document.documentElement.classList.add('js')</script></head><body ${body}>${nav(active)}<main id="main">${content}</main>${foot ? footer() : ''}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog" aria-labelledby="policy-title"><button class="dialog-close" type="button" aria-label="Đóng">×</button><h2 id="policy-title"></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;
+/** `head` adds tags to <head>; `body` adds attributes to <body>; `header` and `about` replace the shared ones. */
+export const doc = (
+  title,
+  active,
+  content,
+  body = '',
+  { head = '', foot = true, header = nav(active), about = description } = {},
+) =>
+  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2c7d"><meta name="description" content="${about}"><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/web/favicon.png">${head}<script>document.documentElement.classList.add('js')</script></head><body ${body}>${header}<main id="main">${content}</main>${foot ? footer() : ''}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog" aria-labelledby="policy-title"><button class="dialog-close" type="button" aria-label="Đóng">×</button><h2 id="policy-title"></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;
 
 // Line icons redrawn from the lid of the box.
 const icon = (body) =>

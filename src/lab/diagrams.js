@@ -102,11 +102,12 @@ const drawings = {
     const y = CY + (live?.length ?? hookeLength(s.n)) * U;
     return (
       board() +
-      line(CX, CY, CX, y, '#e08e00', 5) +
-      `<path d="M${CX - 20} ${y}L${CX} ${y - 7}L${CX + 20} ${y}L${CX} ${y + 7}Z" fill="#14161c"/>` +
+      line(CX, CY, CX, y, '#e08e00', 5, 'data-band') +
+      `<g data-hanging><path d="M${CX - 20} ${y}L${CX} ${y - 7}L${CX + 20} ${y}L${CX} ${y + 7}Z" fill="#14161c"/>` +
       load(CX, y + 6, s.n) +
-      pin(CX, CY) +
-      text(CX - 34, y + 5, 'kim chỉ', { anchor: 'end' })
+      text(CX - 34, y + 5, 'kim chỉ', { anchor: 'end' }) +
+      '</g>' +
+      pin(CX, CY)
     );
   },
   'bao-toan-co-nang'(s) {

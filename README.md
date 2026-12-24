@@ -19,13 +19,13 @@ Open http://127.0.0.1:5173/. The committed `.env` contains only public browser s
 
 ## What works today
 
-| Area                                                             | Status                                                 |
-| ---------------------------------------------------------------- | ------------------------------------------------------ |
-| Homepage, six handbook experiments, Newton lesson, design system | Implemented                                            |
-| Accounts, profile, lab history, contact form                     | Implemented. Live emails need a test with a real inbox |
-| AI hints in the Newton lesson                                    | Built, disabled                                        |
-| Donations through VietQR and Casso                               | Built, disabled                                        |
-| Private Google Sheets ledger                                     | Planned                                                |
+| Area                                                                           | Status                                                 |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| Homepage, origin story, six handbook experiments, Newton lesson, design system | Implemented                                            |
+| Accounts, profile, lab history, contact form                                   | Implemented. Live emails need a test with a real inbox |
+| AI hints in the Newton lesson                                                  | Built, disabled                                        |
+| Donations through VietQR and Casso                                             | Built, disabled                                        |
+| Private Google Sheets ledger                                                   | Planned                                                |
 
 [Project status](docs/STATUS.md) has the evidence and known gaps.
 
@@ -36,7 +36,7 @@ src/
   main.js        Entry point for every page
   templates/     Page content and shared HTML. Edit here
   ui/            Shared interface behavior: menu, forms, toast, dialogs
-  features/      One module per product area: account, auth, donations, fund, homepage
+  features/      One module per product area: account, auth, donations, fund, homepage, origin story
   kit/           The kit in 3D: parts, experiments, scroll story
   lab/           Virtual Lab: physics, lessons, workspace
   lib/           Supabase client, Auth rules, DOM and storage helpers
@@ -58,6 +58,7 @@ design/          Figma exports and the original page mapping
 | [Development and publishing](docs/DEVELOPMENT.md)       | Commands, environment variables, testing, GitHub Pages                |
 | [UI and UX](docs/UI-UX.md)                              | Design baseline, responsive and accessibility rules, change checklist |
 | [Design direction](docs/DESIGN.md)                      | Source of the identity, storyboard, decisions, review scores          |
+| [The origin story](docs/ORIGIN-STORY.md)                | Storyboard, first-visit rules, sources and image rights               |
 | [The six experiments](docs/EXPERIMENTS.md)              | Physics models, assumptions, how a lesson works                       |
 | [Experiment specification](docs/EXPERIMENT-TEMPLATE.md) | Designing, building and reviewing a physics lesson                    |
 | [Donation runbook](docs/DONATIONS.md)                   | Bank account, VietQR, Casso, reconciliation, Sheets                   |

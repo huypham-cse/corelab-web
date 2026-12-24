@@ -330,7 +330,8 @@ export function hookeRig() {
     set(next, instant) {
       Object.assign(state, next);
       load.userData.setNuts(state.n);
-      goal = hookeLength(Math.max(2, state.n));
+      // A caller that moves the band itself, as the origin story does, passes the length in centimetres.
+      goal = state.length ?? hookeLength(Math.max(2, state.n));
       if (instant) {
         length = goal;
         speed = 0;

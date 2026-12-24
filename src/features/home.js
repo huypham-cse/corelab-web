@@ -1,4 +1,5 @@
 // Homepage: the kit story, the ruler that can be read, and the paper-to-screen comparison.
+import { canShow3d } from '../lib/device.js';
 import { hookeLength } from '../lab/models.js';
 
 const decimals = (value, digits) =>
@@ -98,14 +99,9 @@ export function initHome() {
   if (!story) return;
   initReading(document.querySelector('.reading-band'));
   initWipe(document.querySelector('[data-wipe]'));
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('webgl2');
-  context?.getExtension('WEBGL_lose_context')?.loseContext();
-  // Phones with little memory or a data-saving connection get the pictures instead of the 3D download.
-  const light = navigator.connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 2);
   // A phone held sideways is too short for a pinned scene with text, so it reads as a normal page.
   const short = matchMedia('(max-height: 479px)');
-  let failed = !context || light;
+  let failed = !canShow3d();
   let started = false;
   function apply() {
     const still = failed || short.matches;

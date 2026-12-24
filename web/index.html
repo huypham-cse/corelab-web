@@ -10,6 +10,28 @@
     />
     <title>Bộ kit thí nghiệm Vật lí 10 | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <script>
+      (function (l, k, s) {
+        try {
+          if (!/\/$/.test(l.pathname) || l.hash || /[?&](code|error|token)/.test(l.search)) return;
+          if (localStorage.getItem(k)) return;
+          localStorage.setItem(k + "_probe", "1");
+          localStorage.removeItem(k + "_probe");
+          s.visibility = "hidden";
+          setTimeout(function () {
+            s.visibility = "";
+          }, 4000);
+          l.replace("./story.html");
+        } catch (e) {}
+      })(location, "corelab_story_completed_v1", document.documentElement.style);
+    </script>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <link rel="preload" as="image" href="./assets/web/kit-hero.webp" type="image/webp" />
     <script>
       document.documentElement.classList.add("js");
@@ -38,6 +60,9 @@
               <h1>
                 <span>Phòng thí nghiệm</span> <span>nằm trong</span> <span>một chiếc <em>hộp.</em></span>
               </h1>
+              <p class="journey-place">
+                <a class="journey" href="./story.html"><span>Theo dõi hành trình CoreLab</span></a>
+              </p>
               <p>
                 Bìa carton, nắp chai, dây thun, đai ốc. Đủ để học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong
                 sách giáo khoa.
@@ -517,80 +542,82 @@
               <text x="540" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">11</text>
               <text x="80" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">12</text>
               <text x="560" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">12</text>
-              <path d="M320 44L320 204.16000000000003" stroke="#e08e00" stroke-width="5" />
-              <path
-                d="M300 204.16000000000003L320 197.16000000000003L340 204.16000000000003L320 211.16000000000003Z"
-                fill="#14161c"
-              />
-              <path
-                d="M320 210.16000000000003q9 -9 9 2q0 8 -9 10q-9 3 -9 11q0 11 9 3"
-                stroke="#5b6678"
-                stroke-width="3"
-              />
-              <rect
-                x="306"
-                y="240.16000000000003"
-                width="28"
-                height="12"
-                rx="1.5"
-                fill="#aeb9c8"
-                stroke="#55627a"
-                stroke-width="1.5"
-              />
-              <rect
-                x="306"
-                y="252.16000000000003"
-                width="28"
-                height="12"
-                rx="1.5"
-                fill="#aeb9c8"
-                stroke="#55627a"
-                stroke-width="1.5"
-              />
-              <rect
-                x="306"
-                y="264.16"
-                width="28"
-                height="12"
-                rx="1.5"
-                fill="#aeb9c8"
-                stroke="#55627a"
-                stroke-width="1.5"
-              />
-              <rect
-                x="306"
-                y="276.16"
-                width="28"
-                height="12"
-                rx="1.5"
-                fill="#aeb9c8"
-                stroke="#55627a"
-                stroke-width="1.5"
-              />
-              <rect
-                x="306"
-                y="288.16"
-                width="28"
-                height="12"
-                rx="1.5"
-                fill="#aeb9c8"
-                stroke="#55627a"
-                stroke-width="1.5"
-              />
-              <rect
-                x="306"
-                y="300.16"
-                width="28"
-                height="12"
-                rx="1.5"
-                fill="#aeb9c8"
-                stroke="#55627a"
-                stroke-width="1.5"
-              />
+              <path d="M320 44L320 204.16000000000003" stroke="#e08e00" stroke-width="5" data-band />
+              <g data-hanging>
+                <path
+                  d="M300 204.16000000000003L320 197.16000000000003L340 204.16000000000003L320 211.16000000000003Z"
+                  fill="#14161c"
+                />
+                <path
+                  d="M320 210.16000000000003q9 -9 9 2q0 8 -9 10q-9 3 -9 11q0 11 9 3"
+                  stroke="#5b6678"
+                  stroke-width="3"
+                />
+                <rect
+                  x="306"
+                  y="240.16000000000003"
+                  width="28"
+                  height="12"
+                  rx="1.5"
+                  fill="#aeb9c8"
+                  stroke="#55627a"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="306"
+                  y="252.16000000000003"
+                  width="28"
+                  height="12"
+                  rx="1.5"
+                  fill="#aeb9c8"
+                  stroke="#55627a"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="306"
+                  y="264.16"
+                  width="28"
+                  height="12"
+                  rx="1.5"
+                  fill="#aeb9c8"
+                  stroke="#55627a"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="306"
+                  y="276.16"
+                  width="28"
+                  height="12"
+                  rx="1.5"
+                  fill="#aeb9c8"
+                  stroke="#55627a"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="306"
+                  y="288.16"
+                  width="28"
+                  height="12"
+                  rx="1.5"
+                  fill="#aeb9c8"
+                  stroke="#55627a"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="306"
+                  y="300.16"
+                  width="28"
+                  height="12"
+                  rx="1.5"
+                  fill="#aeb9c8"
+                  stroke="#55627a"
+                  stroke-width="1.5"
+                />
+                <text x="286" y="209.16000000000003" font-size="15" fill="#14284b" text-anchor="end" font-weight="700">
+                  kim chỉ
+                </text>
+              </g>
               <circle cx="320" cy="44" r="7" fill="#e5532a" stroke="#8c2408" stroke-width="2" />
-              <text x="286" y="209.16000000000003" font-size="15" fill="#14284b" text-anchor="end" font-weight="700">
-                kim chỉ
-              </text>
             </svg>
           </div>
           <i aria-hidden="true"></i
