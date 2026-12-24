@@ -1,4 +1,4 @@
-// The four 3D scenes of story.html, drawn on one canvas that stays behind the page. Each scene is a
+// The three 3D scenes of story.html, drawn on one canvas that stays behind the page. Each scene is a
 // function of its scroll position, and is framed inside the rectangle its page section reserves for it.
 import { contactShadow, kitBox, pending, THREE } from './parts.js';
 import { hookeRig } from './rigs.js';
@@ -10,7 +10,6 @@ const FOV = 26;
 // Same frame as the handbook drawing (640 × 420, 20 units per centimetre) and as still `board-front`.
 const FLAT = { dir: [0, 0, 1], at: [0, 10.01, 0], w: 32, h: 21, fov: 4 };
 const LIFTED = { dir: [-0.44, 0.14, 0.9], at: [0, 9.6, -1], w: 32, h: 21, fov: FOV };
-const MACRO = { dir: [0.1, 0.03, 1], at: [0, 8.95, 0.4], w: 8.6, h: 6.4, fov: 14 };
 // The room and the box share one camera, so that one can turn into the other.
 export const ROOM = { dir: [13, 33, 46], at: [0, 6.6, 0.6], w: 40, h: 36, fov: FOV };
 const CLOSE = [
@@ -109,10 +108,6 @@ export function createOriginStage(host, { onTurn = () => {} } = {}) {
       onTurn(turn);
       look(between(FLAT, LIFTED, turn));
     },
-    try() {
-      hookeScene().set(band, true);
-      look(MACRO);
-    },
     room(q) {
       kitScene();
       const grown = span(q, 1.3, 1.92);
@@ -175,11 +170,6 @@ export function createOriginStage(host, { onTurn = () => {} } = {}) {
     setBand(next) {
       band = next;
       stage.request();
-    },
-    /** Vertical position in the window of a reading on the vertical scale in centimetres. */
-    readingAt(cm) {
-      const v = new THREE.Vector3(0.9, 18.31 - cm, 0).project(stage.camera);
-      return ((1 - v.y) / 2) * stage.size.height + host.getBoundingClientRect().top;
     },
   };
 }

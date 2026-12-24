@@ -12,7 +12,7 @@ The redesign was published on 24 December 2026 from commit `7288ad9`. Auth, anon
 | Feature                                                    | Status               | Notes                                                                                    |
 | ---------------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------- |
 | Homepage story, fund board, design system                  | Implemented          | Live since 24 December 2026                                                              |
-| Origin story and first-visit opening                       | Implemented          | Not published yet. See [the origin story](ORIGIN-STORY.md)                               |
+| Origin story and first-visit opening                       | Implemented          | Live since 24 December 2026. See [the origin story](ORIGIN-STORY.md)                     |
 | Six handbook experiments                                   | Implemented          | Need a [physics review](EXPERIMENTS.md); some kit values are assumed                     |
 | Newton lesson with rule-based feedback, CSV and reset      | Implemented          | Runs are not saved after reload                                                          |
 | Registration, sign-in, recovery, profile, history, contact | Implemented          | Email confirmation is off for now                                                        |
@@ -64,7 +64,7 @@ The redesign was published on 24 December 2026 from commit `7288ad9`. Auth, anon
 
 - First visit, skip, return after closing the browser, homepage button, last button, Back and Forward, five direct links and blocked storage behave as described in [the origin story](ORIGIN-STORY.md#first-visit).
 - 21 pages at 390 and 1440 px: no sideways scroll, script errors or missing files. Origin story also at 320, 820, 1280 and 1920 px, on a landscape phone, without WebGL and with reduced motion.
-- The Hooke trial by mouse, touch and keyboard. axe reported no violations in the story and homepage at 390 and 1440 px.
+- axe reported no violations in the story and homepage at 390 and 1440 px.
 - Origin story: 0.25 MB before the 3D scene, 1.0 MB in total, layout shift 0.005.
 
 Redesign measurements:
