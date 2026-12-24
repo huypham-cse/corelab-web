@@ -75,7 +75,13 @@ Supabase accepted both published addresses on 24 December 2026, and the Site URL
 
 ### Sending Auth email
 
-Registration needs an email link. Supabase's built-in mail service [delivers only to members of the project's organization](https://supabase.com/docs/guides/auth/auth-smtp), and only two messages an hour. For any other address, registration fails with `email_address_not_authorized`. Before opening registration to students, set up a custom SMTP provider under Authentication → Emails → SMTP Settings. Its password belongs in Supabase only.
+Supabase's built-in mail service [delivers only to members of the project's organization](https://supabase.com/docs/guides/auth/auth-smtp), and only two messages an hour. For this reason the owner turned off email confirmation on 24 December 2026: a new account can sign in at once, and nobody has proved that they own its address. Password recovery emails still do not reach students.
+
+Before inviting students:
+
+1. Set up a custom SMTP provider under Authentication → Emails → SMTP Settings. Its password belongs in Supabase only.
+2. Turn on "Confirm email" again under Authentication → Sign In / Providers.
+3. Register and reset a password with a real inbox outside the organization.
 
 ## Publish to GitHub Pages
 

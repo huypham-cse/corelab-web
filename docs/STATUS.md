@@ -14,8 +14,8 @@ The redesign was published on 24 December 2026 from commit `7288ad9`. Auth, anon
 | Homepage story, fund board, design system                  | Implemented          | Live since 24 December 2026                                                              |
 | Six handbook experiments                                   | Implemented          | Need a [physics review](EXPERIMENTS.md); some kit values are assumed                     |
 | Newton lesson with rule-based feedback, CSV and reset      | Implemented          | Runs are not saved after reload                                                          |
-| Registration, sign-in, recovery, profile, history, contact | Implemented          | Emails still need a real inbox test                                                      |
-| Registration and recovery emails on the live site          | Unverified           | Supabase now accepts both published addresses                                            |
+| Registration, sign-in, recovery, profile, history, contact | Implemented          | Email confirmation is off for now                                                        |
+| Registration and recovery emails on the live site          | Unverified           | Limited to organization members until custom SMTP is set up                              |
 | Newton AI hint                                             | Disabled, unverified | Function is deployed; it rejects the live site's origin because its settings are missing |
 | Donation checkout, VietQR, Casso webhook                   | Disabled, unverified | Functions are deployed; the live checkout says that the channel is not ready             |
 | Fund total                                                 | Implemented          | Reads 0 ₫ from 0 donations                                                               |
@@ -23,7 +23,7 @@ The redesign was published on 24 December 2026 from commit `7288ad9`. Auth, anon
 
 ## Needs the owner
 
-1. **Test live email links.** Supabase accepted both published Auth addresses on 24 December 2026. Register and reset a password on the live site with a real inbox to confirm the whole flow.
+1. **Connect an email service.** Then turn email confirmation back on and test with a real inbox. Follow [sending Auth email](DEVELOPMENT.md#sending-auth-email).
 2. **GitHub Actions stays off for now.** GitHub reports a billing lock on the account, and on 24 December 2026 the owner chose to leave it. Every pull request shows a failed `verify` check, so run the checks locally.
 3. **Confirm the kit values** marked as assumed in [the six experiments](EXPERIMENTS.md#values-shared-by-all-models).
 

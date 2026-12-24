@@ -20,7 +20,6 @@ assert.equal(response.status, 200);
 const settings = await response.json();
 assert.equal(settings.external.email, true);
 assert.equal(settings.disable_signup, false);
-assert.equal(settings.mailer_autoconfirm, false);
 const login = await client.auth.signInWithPassword({
   email: 'corelab-qa@example.com',
   password: 'intentionally-invalid-test-password',
@@ -30,4 +29,5 @@ for (const table of ['profiles', 'lab_sessions', 'contact_messages']) {
   const { error } = await client.from(table).select('*').limit(1);
   assert.equal(error?.code, '42501', `Anonymous access must be denied: ${table}`);
 }
+console.log(`Email confirmation is ${settings.mailer_autoconfirm ? 'off' : 'on'}.`);
 console.log('PASS: live Auth settings, invalid login rejection, anonymous access denied on all user tables.');
