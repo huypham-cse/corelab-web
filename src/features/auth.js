@@ -6,6 +6,8 @@ import { toast } from '../ui/toast.js';
 
 const params = new URLSearchParams(location.search);
 const next = safeNext(params.get('next'));
+const deadResetLink =
+  'Liên kết khôi phục không hợp lệ, đã hết hạn hoặc được mở ở trình duyệt khác với nơi bạn yêu cầu. Hãy gửi lại liên kết.';
 
 function initAuthForms() {
   onForm('#register-form', async (data, form) => {
@@ -53,12 +55,23 @@ function initAuthForms() {
     status(form, 'Nếu email đã được đăng ký, bạn sẽ nhận được liên kết khôi phục. Kiểm tra cả mục thư rác.');
   });
   onForm('#reset-form', async (data, form) => {
-    if (!(await auth.user())) throw new Error('Liên kết khôi phục không hợp lệ hoặc đã hết hạn. Hãy gửi lại liên kết.');
+    if (!(await auth.user())) throw new Error(deadResetLink);
     await auth.updatePassword(data.get('password'), data.get('confirm-password'));
     await auth.logout();
     form.reset();
     status(form, 'Đã cập nhật mật khẩu. Bạn có thể đăng nhập bằng mật khẩu mới.');
   });
+}
+
+// Says that a recovery link is unusable before the student types a new password.
+async function checkResetLink() {
+  const form = $('#reset-form');
+  if (!form) return;
+  try {
+    if (!(await auth.user())) status(form, deadResetLink, true);
+  } catch (error) {
+    status(form, authError(error), true);
+  }
 }
 
 async function callback() {
@@ -109,5 +122,6 @@ function initSignOut() {
 export function initAuth() {
   initAuthForms();
   callback();
+  checkResetLink();
   initSignOut();
 }
