@@ -19,13 +19,13 @@ Open http://127.0.0.1:5173/. The committed `.env` contains only public browser s
 
 ## What works today
 
-| Area                                                             | Status                                                              |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Homepage, six handbook experiments, Newton lesson, design system | Implemented                                                         |
-| Accounts, profile, lab history, contact form                     | Implemented. Email links from the live site need a Supabase setting |
-| AI hints in the Newton lesson                                    | Built, disabled                                                     |
-| Donations through VietQR and Casso                               | Built, disabled                                                     |
-| Private Google Sheets ledger                                     | Planned                                                             |
+| Area                                                             | Status                                                 |
+| ---------------------------------------------------------------- | ------------------------------------------------------ |
+| Homepage, six handbook experiments, Newton lesson, design system | Implemented                                            |
+| Accounts, profile, lab history, contact form                     | Implemented. Live emails need a test with a real inbox |
+| AI hints in the Newton lesson                                    | Built, disabled                                        |
+| Donations through VietQR and Casso                               | Built, disabled                                        |
+| Private Google Sheets ledger                                     | Planned                                                |
 
 [Project status](docs/STATUS.md) has the evidence and known gaps.
 
