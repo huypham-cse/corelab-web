@@ -1,6 +1,9 @@
 // Poses for the still images. Used only by scripts/render-kit.mjs.
 import { contactShadow, kitBox, pending } from './parts.js';
 import { restState, rigFactories } from './rigs.js';
+import { ROOM } from './origin.js';
+import { roomDrawing } from './room.js';
+
 import { createStage, frameView } from './stage.js';
 import { collision, orbit, ramp } from '../lab/models.js';
 
@@ -45,6 +48,18 @@ export async function renderStill(name, [width, height]) {
     kit.set({ lid: 0, book: 0, layers: 0, stand: 0, empty: 0, ...state });
     stage.scene.add(kit.root);
     if (!state.stand) stage.scene.add(contactShadow(30, 20, 0.4));
+  } else if (name.startsWith('room-')) {
+    // The origin story shows a laboratory in line, then the box that takes its place in the same view.
+    view = ROOM;
+    if (name === 'room-lines') {
+      const room = roomDrawing();
+      room.set({ draw: 1, sink: 0, fade: 0 });
+      stage.scene.add(room.group);
+    } else {
+      const kit = kitBox();
+      kit.set({ lid: 1, book: 1 });
+      stage.scene.add(kit.root, contactShadow(30, 20, 0.4));
+    }
   } else {
     // board-front lines up with the 640 × 420 handbook drawing: 20 units per centimetre, point C at (320, 44).
     const id = name === 'board-front' ? 'dinh-luat-hooke' : name;

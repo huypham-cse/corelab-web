@@ -5,6 +5,10 @@ const render = (width, height) => ({ render: true, size: [width, height] });
 export const images = {
   emblem: { source: 'corelab-emblem.jpg', width: 160, size: [160, 160] },
   wordmark: { source: 'corelab-wordmark.jpg', width: 900, size: [900, 450] },
+  // A capture of the running moment-luc lesson, see docs/ORIGIN-STORY.md.
+  'lab-screen': { source: 'corelab-lab-screen.png', width: 1400, size: [1600, 1000] },
+  'room-lines': render(1200, 1000),
+  'room-kit': render(1200, 1000),
   'kit-hero': render(1400, 1000),
   'kit-open': render(1200, 1000),
   'kit-inside': render(1200, 1000),

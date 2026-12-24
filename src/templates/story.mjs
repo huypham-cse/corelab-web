@@ -1,5 +1,6 @@
 import { doc, experiments, img } from './components.js';
 import { diagram } from '../lab/diagrams.js';
+import { introScript } from '../lib/intro.js';
 
 export const storyPages = {};
 const chapter = (index, body, { cls = '', image = '' } = {}) =>
@@ -16,6 +17,7 @@ const kitStory = `
   ${chapter(
     0,
     `<h1><span>Phòng thí nghiệm</span> <span>nằm trong</span> <span>một chiếc <em>hộp.</em></span></h1>
+    <p class="journey-place"><a class="journey" href="./story.html"><span>Theo dõi hành trình CoreLab</span></a></p>
     <p>Bìa carton, nắp chai, dây thun, đai ốc. Đủ để học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa.</p>
     <p class="actions"><a class="button" href="./virtual-lab.html">Làm thử trên máy</a><a class="button button-quiet" href="./donate.html">Ủng hộ bộ kit</a></p>`,
     {
@@ -122,6 +124,6 @@ storyPages['index.html'] = doc(
   kitStory + reading + paper + mission + giving,
   'class="home"',
   {
-    head: '<link rel="preload" as="image" href="./assets/web/kit-hero.webp" type="image/webp">',
+    head: `<script>${introScript}</script><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><link rel="preload" as="image" href="./assets/web/kit-hero.webp" type="image/webp">`,
   },
 );

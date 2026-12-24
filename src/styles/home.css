@@ -810,3 +810,77 @@
     margin-top: 2.5rem;
   }
 }
+
+/* Way into story.html, under the headline. A small warm light travels round a thin outline. */
+.journey-place {
+  max-width: none;
+}
+.journey {
+  position: relative;
+  display: inline-block;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--grid);
+  color: var(--navy);
+  overflow: hidden;
+  text-decoration: none;
+}
+.journey::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7rem;
+  height: 7rem;
+  background: radial-gradient(closest-side, var(--orange) 0 25%, var(--yellow) 55%, transparent);
+  offset-path: inset(0 round 10px);
+  offset-rotate: 0deg;
+  animation: journey-round 4s linear infinite;
+}
+.journey span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.85rem;
+  padding: 0.5rem 1.35rem;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background-color 0.16s;
+}
+.journey:hover span {
+  background: var(--cream);
+}
+.journey:hover {
+  background: var(--orange);
+}
+@supports not (offset-path: inset(0 round 10px)) {
+  .journey {
+    background: var(--orange);
+  }
+  .journey::before {
+    display: none;
+  }
+}
+@keyframes journey-round {
+  to {
+    offset-distance: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey {
+    background: var(--orange);
+  }
+  .journey::before {
+    display: none;
+  }
+}
+@media (max-width: 379px) {
+  .journey span {
+    padding-inline: 0.9rem;
+    font-size: 0.95rem;
+  }
+}

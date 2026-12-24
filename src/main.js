@@ -32,3 +32,4 @@ initFund(supabase);
 initNewton(supabase);
 initLiveDonations(supabase).catch(console.error);
 if (document.querySelector('#lab')) import('./lab/lab.js').then(({ initLab }) => initLab());
+if (document.querySelector('.origin')) import('./features/origin.js').then(({ initOrigin }) => initOrigin());
