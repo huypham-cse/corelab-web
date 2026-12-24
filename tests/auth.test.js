@@ -113,3 +113,9 @@ test('a new confirmation email returns to the same site', async () => {
     options: { emailRedirectTo: 'https://corelab.example/sub/auth-callback.html' },
   });
 });
+test('a taken username is explained although Supabase hides the reason', () => {
+  assert.match(
+    authError({ code: 'unexpected_failure', status: 500, message: 'Database error saving new user' }),
+    /Tên tài khoản/,
+  );
+});
