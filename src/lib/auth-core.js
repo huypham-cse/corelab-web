@@ -27,9 +27,11 @@ export function authError(error) {
     email_not_confirmed: 'Bạn cần xác nhận email trước khi đăng nhập.',
     user_already_exists: 'Email này đã được đăng ký. Hãy đăng nhập hoặc khôi phục mật khẩu.',
     email_exists: 'Email này đã được đăng ký.',
+    // Supabase's built-in mail service only delivers to members of the project's organization.
+    email_address_not_authorized: 'CoreLab chưa gửi được email tới địa chỉ này. Hãy thử lại sau.',
     email_address_invalid: 'Địa chỉ email không được dịch vụ chấp nhận. Hãy dùng email thật của bạn.',
     weak_password: 'Mật khẩu chưa đủ mạnh. Hãy dùng mật khẩu dài và khó đoán hơn.',
-    over_email_send_rate_limit: 'Bạn vừa yêu cầu nhiều email. Hãy chờ một lúc rồi thử lại.',
+    over_email_send_rate_limit: 'CoreLab đã gửi hết lượt email cho lúc này. Hãy thử lại sau khoảng một giờ.',
     over_request_rate_limit: 'Có quá nhiều yêu cầu. Hãy thử lại sau.',
     signup_disabled: 'CoreLab đang tạm dừng nhận tài khoản mới.',
     otp_expired: 'Liên kết đã hết hạn. Hãy yêu cầu một liên kết mới.',
@@ -37,6 +39,7 @@ export function authError(error) {
   };
   if (messages[error?.code]) return messages[error.code];
   if (error?.message?.includes('Failed to fetch')) return 'Không thể kết nối. Kiểm tra mạng và thử lại.';
+  if (error?.message?.startsWith('Error sending')) return 'CoreLab chưa gửi được email. Hãy thử lại sau.';
   if (error?.message?.includes('duplicate key')) return 'Tên tài khoản đã được sử dụng. Hãy chọn tên khác.';
   // Messages written in this project are Vietnamese. Anything else comes from a service in English.
   if (error && !error.code && !error.status && /[^\x00-\x7f]/.test(error.message)) return error.message;
@@ -56,7 +59,7 @@ export function createAuthService(client, baseUrl) {
   return {
     async register(input) {
       const valid = validateRegistration(input);
-      return check(
+      const data = check(
         await requireClient().auth.signUp({
           email: valid.email,
           password: valid.password,
@@ -64,6 +67,19 @@ export function createAuthService(client, baseUrl) {
             emailRedirectTo: url('auth-callback.html'),
             data: { full_name: valid.fullName, username: valid.username },
           },
+        }),
+      );
+      // For a confirmed address Supabase reports success with no identities, and sends no email.
+      if (data.user?.identities?.length === 0)
+        throw Object.assign(new Error('User already registered'), { code: 'user_already_exists' });
+      return data;
+    },
+    async resendConfirmation(email) {
+      return check(
+        await requireClient().auth.resend({
+          type: 'signup',
+          email: email.trim(),
+          options: { emailRedirectTo: url('auth-callback.html') },
         }),
       );
     },

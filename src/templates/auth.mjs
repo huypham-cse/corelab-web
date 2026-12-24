@@ -13,7 +13,7 @@ const status = '<p class="form-status" role="status" aria-live="polite"></p>';
 authPages['login.html'] = layout(
   'Đăng nhập',
   'Phiếu số liệu của bạn đang chờ dòng tiếp theo.',
-  `<form id="login-form" class="auth-form"><h1>Đăng nhập</h1>${field('email', 'Email', 'email', 'required autocomplete="email" maxlength="254"')}${password('password', 'Mật khẩu')}<p class="auth-help"><a class="text-link" href="./forgot-password.html">Quên mật khẩu?</a></p>${status}<button class="button" type="submit">Đăng nhập</button><p class="auth-switch">Chưa có tài khoản? <a class="text-link" href="./register.html">Đăng ký</a></p></form>`,
+  `<form id="login-form" class="auth-form"><h1>Đăng nhập</h1>${field('email', 'Email', 'email', 'required autocomplete="email" maxlength="254"')}${password('password', 'Mật khẩu')}<p class="auth-help"><a class="text-link" href="./forgot-password.html">Quên mật khẩu?</a></p>${status}<button class="button" type="submit">Đăng nhập</button><button class="button button-quiet" id="resend-confirmation" type="button" hidden>Gửi lại email xác nhận</button><p class="auth-switch">Chưa có tài khoản? <a class="text-link" href="./register.html">Đăng ký</a></p></form>`,
 );
 authPages['register.html'] = layout(
   'Đăng ký',

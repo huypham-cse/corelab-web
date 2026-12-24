@@ -24,9 +24,29 @@ function initAuthForms() {
     form.reset();
   });
   onForm('#login-form', async (data, form) => {
-    await auth.login(data.get('email'), data.get('password'));
+    const resend = $('#resend-confirmation');
+    resend.hidden = true;
+    try {
+      await auth.login(data.get('email'), data.get('password'));
+    } catch (error) {
+      resend.hidden = error?.code !== 'email_not_confirmed';
+      throw error;
+    }
     status(form, 'Đăng nhập thành công.');
     location.assign('./' + next);
+  });
+  $('#resend-confirmation')?.addEventListener('click', async ({ currentTarget: button }) => {
+    const form = button.form;
+    button.disabled = true;
+    status(form, 'Đang gửi…');
+    try {
+      await auth.resendConfirmation(form.elements.email.value);
+      status(form, 'Đã gửi lại email xác nhận. Kiểm tra cả mục thư rác.');
+    } catch (error) {
+      status(form, authError(error), true);
+    } finally {
+      button.disabled = false;
+    }
   });
   onForm('#forgot-form', async (data, form) => {
     await auth.reset(data.get('email'));
@@ -50,9 +70,13 @@ async function callback() {
   }
   try {
     const user = await auth.user();
+    // Supabase adds a code only after it has confirmed the email. The session itself
+    // opens only in the browser that registered, so elsewhere the student signs in.
     element.textContent = user
       ? 'Email đã được xác nhận. Tài khoản của bạn đã sẵn sàng.'
-      : 'Chưa tìm thấy phiên xác thực. Hãy mở lại liên kết trong email trên trình duyệt đã dùng để đăng ký.';
+      : params.has('code')
+        ? 'Email đã được xác nhận. Bạn có thể đăng nhập.'
+        : 'Chưa tìm thấy phiên xác thực. Hãy mở lại liên kết trong email trên trình duyệt đã dùng để đăng ký.';
     if (user) {
       const a = $('.auth-form .button');
       a.href = './account.html';
