@@ -31,6 +31,7 @@ export function authError(error) {
     email_address_not_authorized: 'CoreLab chưa gửi được email tới địa chỉ này. Hãy thử lại sau.',
     email_address_invalid: 'Địa chỉ email không được dịch vụ chấp nhận. Hãy dùng email thật của bạn.',
     weak_password: 'Mật khẩu chưa đủ mạnh. Hãy dùng mật khẩu dài và khó đoán hơn.',
+    same_password: 'Mật khẩu mới cần khác mật khẩu cũ.',
     over_email_send_rate_limit: 'CoreLab đã gửi hết lượt email cho lúc này. Hãy thử lại sau khoảng một giờ.',
     over_request_rate_limit: 'Có quá nhiều yêu cầu. Hãy thử lại sau.',
     signup_disabled: 'CoreLab đang tạm dừng nhận tài khoản mới.',
