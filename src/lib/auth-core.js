@@ -40,7 +40,10 @@ export function authError(error) {
   if (messages[error?.code]) return messages[error.code];
   if (error?.message?.includes('Failed to fetch')) return 'Không thể kết nối. Kiểm tra mạng và thử lại.';
   if (error?.message?.startsWith('Error sending')) return 'CoreLab chưa gửi được email. Hãy thử lại sau.';
-  if (error?.message?.includes('duplicate key')) return 'Tên tài khoản đã được sử dụng. Hãy chọn tên khác.';
+  // Supabase hides why the profile was refused. The form has already checked every other
+  // profile rule, so a username that is taken is the expected cause.
+  if (error?.message?.includes('duplicate key') || error?.message === 'Database error saving new user')
+    return 'Tên tài khoản này có thể đã có người dùng. Hãy chọn tên khác rồi thử lại.';
   // Messages written in this project are Vietnamese. Anything else comes from a service in English.
   if (error && !error.code && !error.status && /[^\x00-\x7f]/.test(error.message)) return error.message;
   return 'Có lỗi xảy ra. Vui lòng thử lại.';
