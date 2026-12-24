@@ -3,141 +3,682 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0B1F5C" />
-    <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Trang chủ | CoreLab</title>
+    <meta name="theme-color" content="#0b2c7d" />
+    <meta
+      name="description"
+      content="CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa Vật lí."
+    />
+    <title>Bộ kit thí nghiệm Vật lí 10 | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <link rel="preload" as="image" href="./assets/web/kit-hero.webp" type="image/webp" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body>
+  <body class="home">
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
-      <div class="nav-inner">
-        <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
-          ><img src="./assets/web/logo.webp" width="707" height="353" alt="CoreLab" class="" /></a
-        ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
-        <nav id="main-nav" aria-label="Điều hướng chính">
-          <a href="./index.html" aria-current="page"
-            ><img src="./assets/web/home.webp" width="509" height="491" alt="" class="" /><span>Trang chủ</span></a
-          ><a href="./virtual-lab.html"
-            ><img src="./assets/web/lab.webp" width="500" height="500" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html"
-            ><img src="./assets/web/bank.webp" width="500" height="500" alt="" class="" /><span>Quỹ CoreLab</span></a
-          ><a href="./contact.html"
-            ><img src="./assets/web/phone.webp" width="500" height="500" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./themes.html"
-            ><img src="./assets/web/code.webp" width="481" height="519" alt="" class="" /><span>Thư viện UI</span></a
-          ><a href="./account.html"
-            ><img src="./assets/web/settings.webp" width="324" height="324" alt="" class="" /><span>Tài khoản</span></a
-          >
-        </nav>
-      </div>
+      <a class="brand" href="./index.html" aria-label="CoreLab, trang chủ"
+        ><img src="./assets/web/emblem.webp" width="160" height="160" alt="" /><span>CoreLab</span></a
+      ><button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">
+        <i></i><i></i>
+      </button>
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html" aria-current="page">Bộ kit</a><a href="./virtual-lab.html">Phòng thí nghiệm ảo</a
+        ><a href="./fund.html">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a><a href="./account.html">Tài khoản</a
+        ><a class="nav-give" href="./donate.html">Ủng hộ</a>
+      </nav>
     </header>
     <main id="main">
-      <section class="story-hero">
-        <div class="story-opening">
-          <p class="story-kicker">CoreLab · Vật lý THPT</p>
-          <h1>Vật lý bắt đầu bằng <em>một câu hỏi.</em></h1>
-          <p>
-            Nếu đẩy một chiếc xe mạnh gấp đôi, nó sẽ tăng tốc thế nào? Hãy tự dự đoán, chạy thí nghiệm và tìm câu trả
-            lời từ số liệu của bạn.
-          </p>
-          <div class="story-actions">
-            <a class="button story-primary" href="./newton.html">Thử bài Newton <span aria-hidden="true">↗</span></a
-            ><a class="story-jump" href="#about">Khám phá câu chuyện ↓</a>
-          </div>
+      <section class="kit-story" id="hop-kit" aria-label="Mở hộp kit CoreLab">
+        <div class="story-frame">
+          <div class="stage"></div>
+          <article class="chapter opening" data-chapter="0" data-state="on">
+            <div class="chapter-text">
+              <h1>
+                <span>Phòng thí nghiệm</span> <span>nằm trong</span> <span>một chiếc <em>hộp.</em></span>
+              </h1>
+              <p>
+                Bìa carton, nắp chai, dây thun, đai ốc. Đủ để học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong
+                sách giáo khoa.
+              </p>
+              <p class="actions">
+                <a class="button" href="./virtual-lab.html">Làm thử trên máy</a
+                ><a class="button button-quiet" href="./donate.html">Ủng hộ bộ kit</a>
+              </p>
+            </div>
+            <div class="chapter-still">
+              <img
+                src="./assets/web/kit-hero.webp"
+                width="1400"
+                height="1000"
+                alt="Hộp kit thí nghiệm Vật Lí 10 của CoreLab, kích thước 30 × 20 × 5 cm"
+                fetchpriority="high"
+              />
+            </div>
+          </article>
+          <article class="chapter" data-chapter="1" data-state="next">
+            <div class="chapter-text">
+              <h2>Mở nắp là thấy sổ tay.</h2>
+              <p>
+                12 trang, viết theo SGK Vật lí 10 bộ Kết nối tri thức. Mỗi thí nghiệm có một câu hỏi, sáu bước làm và
+                một bảng số liệu để tự điền.
+              </p>
+              <p>Mặt trong nắp in danh sách đồ và sơ đồ xếp hộp, để lần sau mở ra vẫn còn đủ.</p>
+            </div>
+            <div class="chapter-still">
+              <img
+                src="./assets/web/kit-open.webp"
+                width="1200"
+                height="1000"
+                alt="Hộp kit mở nắp, sổ tay nằm trên cùng"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <article class="chapter right" data-chapter="2" data-state="next">
+            <div class="chapter-text">
+              <h2>Toàn những thứ <em>quen tay.</em></h2>
+              <dl class="counts">
+                <div>
+                  <dt>xe lăn bìa carton</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>đai ốc M8</dt>
+                  <dd>10</dd>
+                </div>
+                <div>
+                  <dt>dây thun</dt>
+                  <dd>11</dd>
+                </div>
+                <div>
+                  <dt>đinh ghim</dt>
+                  <dd>6</dd>
+                </div>
+                <div>
+                  <dt>móc chữ S</dt>
+                  <dd>2</dd>
+                </div>
+                <div>
+                  <dt>tâm quay từ nắp chai</dt>
+                  <dd>1</dd>
+                </div>
+              </dl>
+              <p>Còn que nối, dải đo, kim chỉ, kẹp giấy và băng gai. Hỏng món nào cũng dễ tìm thay.</p>
+            </div>
+            <div class="chapter-still">
+              <img
+                src="./assets/web/kit-inside.webp"
+                width="1200"
+                height="1000"
+                alt="Bên trong hộp: hai xe lăn, tâm quay, que, bút lông, túi B, túi C và dải đo"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <article class="chapter" data-chapter="3" data-state="next">
+            <div class="chapter-text">
+              <h2>Ba lớp, xếp vừa một hộp cao 5 cm.</h2>
+              <p>
+                Tấm nền in thước 0 đến 28 cm nằm dưới cùng. Dụng cụ xếp một lớp ở giữa. Sổ tay gập đôi đậy lên trên.
+              </p>
+            </div>
+            <div class="chapter-still">
+              <img
+                src="./assets/web/kit-layers.webp"
+                width="1200"
+                height="1000"
+                alt="Ba lớp của hộp kit tách rời: tấm nền, dụng cụ, sổ tay"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <article class="chapter board" data-chapter="4" data-state="next">
+            <div class="chapter-text">
+              <h2>Dựng hộp lên <em>là có bảng đo.</em></h2>
+              <p>
+                Mặt đáy dán lưới ô vuông 1 × 1 cm và thước dọc chia đến milimét. Ghim một đinh vào điểm C là treo được
+                thí nghiệm đầu tiên.
+              </p>
+            </div>
+            <div class="chapter-still">
+              <img
+                src="./assets/web/kit-board.webp"
+                width="1200"
+                height="900"
+                alt="Hộp kit dựng trên cạnh dài, mặt đáy là bảng kẻ vạch"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <article class="chapter six" data-chapter="5" data-state="next">
+            <div class="chapter-text">
+              <h2>Một hộp, sáu thí nghiệm.</h2>
+              <ol class="contents">
+                <li data-experiment="moment-luc" data-on>
+                  <button type="button"><b>1</b><span>Moment lực</span><small>Bài 21</small></button>
+                  <div>
+                    <strong>Moment lực, Bài 21</strong>
+                    <p>Vì sao một đai ốc cân được hai đai ốc?</p>
+                    <a href="./simulation.html?bai=moment-luc">Làm thí nghiệm này</a>
+                  </div>
+                  <div class="chapter-still">
+                    <img
+                      src="./assets/web/moment-luc.webp"
+                      width="1000"
+                      height="700"
+                      alt="Thước nhựa treo ở điểm C trên bảng đo, hai đai ốc bên trái và một đai ốc bên phải"
+                      loading="lazy"
+                    />
+                  </div>
+                </li>
+                <li data-experiment="tong-hop-luc">
+                  <button type="button"><b>2</b><span>Tổng hợp lực</span><small>Bài 22</small></button>
+                  <div>
+                    <strong>Tổng hợp lực, Bài 22</strong>
+                    <p>Hai sợi thun cùng kéo. Cộng lại được bao nhiêu?</p>
+                    <a href="./simulation.html?bai=tong-hop-luc">Làm thí nghiệm này</a>
+                  </div>
+                  <div class="chapter-still">
+                    <img
+                      src="./assets/web/tong-hop-luc.webp"
+                      width="1000"
+                      height="700"
+                      alt="Hai sợi thun ghim trên bảng đo cùng giữ một chuỗi tám đai ốc, có thước đo độ ở nút O"
+                      loading="lazy"
+                    />
+                  </div>
+                </li>
+                <li data-experiment="bao-toan-co-nang">
+                  <button type="button"><b>3</b><span>Bảo toàn cơ năng</span><small>Bài 26</small></button>
+                  <div>
+                    <strong>Bảo toàn cơ năng, Bài 26</strong>
+                    <p>Thêm đai ốc lên xe, xe có xuống dốc nhanh hơn?</p>
+                    <a href="./simulation.html?bai=bao-toan-co-nang">Làm thí nghiệm này</a>
+                  </div>
+                  <div class="chapter-still">
+                    <img
+                      src="./assets/web/bao-toan-co-nang.webp"
+                      width="1000"
+                      height="700"
+                      alt="Xe lăn bằng bìa carton trên tấm nền in thước kê lên chồng sách"
+                      loading="lazy"
+                    />
+                  </div>
+                </li>
+                <li data-experiment="va-cham">
+                  <button type="button"><b>4</b><span>Va chạm mềm và đàn hồi</span><small>Bài 29, 30</small></button>
+                  <div>
+                    <strong>Va chạm mềm và đàn hồi, Bài 29, 30</strong>
+                    <p>Hai xe dính vào nhau. Tốc độ còn lại bao nhiêu?</p>
+                    <a href="./simulation.html?bai=va-cham">Làm thí nghiệm này</a>
+                  </div>
+                  <div class="chapter-still">
+                    <img
+                      src="./assets/web/va-cham.webp"
+                      width="1000"
+                      height="700"
+                      alt="Hai xe lăn đánh số 1 và 2 trước tấm nền dựng đứng làm thước"
+                      loading="lazy"
+                    />
+                  </div>
+                </li>
+                <li data-experiment="luc-huong-tam">
+                  <button type="button"><b>5</b><span>Lực hướng tâm</span><small>Bài 32</small></button>
+                  <div>
+                    <strong>Lực hướng tâm, Bài 32</strong>
+                    <p>Tháo que nối ra, xe sẽ đi đường nào?</p>
+                    <a href="./simulation.html?bai=luc-huong-tam">Làm thí nghiệm này</a>
+                  </div>
+                  <div class="chapter-still">
+                    <img
+                      src="./assets/web/luc-huong-tam.webp"
+                      width="1000"
+                      height="700"
+                      alt="Xe lăn nối với tâm quay bằng que gỗ, chạy trên vòng tròn bán kính 15 xentimét"
+                      loading="lazy"
+                    />
+                  </div>
+                </li>
+                <li data-experiment="dinh-luat-hooke">
+                  <button type="button"><b>6</b><span>Định luật Hooke</span><small>Bài 33</small></button>
+                  <div>
+                    <strong>Định luật Hooke, Bài 33</strong>
+                    <p>Mỗi đai ốc kéo sợi thun dài thêm bao nhiêu?</p>
+                    <a href="./simulation.html?bai=dinh-luat-hooke">Làm thí nghiệm này</a>
+                  </div>
+                  <div class="chapter-still">
+                    <img
+                      src="./assets/web/dinh-luat-hooke.webp"
+                      width="1000"
+                      height="700"
+                      alt="Sợi thun treo sáu đai ốc ở điểm C, kim chỉ nằm cạnh thước dọc"
+                      loading="lazy"
+                    />
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </article>
+          <nav class="story-ruler" aria-label="Các phần của hộp kit">
+            <i data-needle></i><a href="#phan-0" aria-current="step"><b>0</b><span>Hộp kit</span></a
+            ><a href="#phan-1"><b>1</b><span>Mở nắp</span></a
+            ><a href="#phan-2"><b>2</b><span>Đồ bên trong</span></a
+            ><a href="#phan-3"><b>3</b><span>Ba lớp</span></a
+            ><a href="#phan-4"><b>4</b><span>Bảng đo</span></a
+            ><a href="#phan-5"><b>5</b><span>Sáu thí nghiệm</span></a>
+          </nav>
         </div>
-        <figure class="story-photo">
-          <img
-            fetchpriority="high"
-            src="./assets/web/story.webp"
-            srcset="./assets/web/story-small.webp 768w, ./assets/web/story.webp 1536w"
-            sizes="(max-width: 760px) 100vw, 50vw"
-            width="1536"
-            height="1024"
-            alt="Minh họa 3D xe động lực trên ray, ròng rọc, quả nặng và sổ thí nghiệm"
-          />
-          <figcaption>Từ bàn học đến bàn thí nghiệm.</figcaption>
+        <span class="story-stop" style="--top: 0" id="phan-0"></span
+        ><span class="story-stop" style="--top: 95" id="phan-1"></span
+        ><span class="story-stop" style="--top: 190" id="phan-2"></span
+        ><span class="story-stop" style="--top: 285" id="phan-3"></span
+        ><span class="story-stop" style="--top: 385" id="phan-4"></span
+        ><span class="story-stop" style="--top: 470" id="phan-5"></span
+        ><span class="story-stop" style="--top: 525"></span><span class="story-stop" style="--top: 580"></span
+        ><span class="story-stop" style="--top: 635"></span><span class="story-stop" style="--top: 690"></span
+        ><span class="story-stop" style="--top: 745"></span><span class="story-stop" style="--top: 800"></span>
+      </section>
+      <section class="reading-band" id="doc-so" aria-labelledby="reading-title">
+        <div class="reading-head">
+          <h2 id="reading-title">Treo thêm hai đai ốc. <br />Sợi thun dài ra <em>bao nhiêu?</em></h2>
+          <p>Đây là thước dọc trên bảng đo, phóng to và xoay ngang. Chạm vào đai ốc để treo, rồi đọc số ở đầu kim.</p>
+        </div>
+        <div class="big-ruler" data-big-ruler>
+          <svg aria-hidden="true"></svg>
+          <div class="big-needle" aria-hidden="true"></div>
+        </div>
+        <div class="reading-foot">
+          <div class="hang" role="group" aria-label="Số đai ốc đang treo">
+            <button type="button" data-nut="1" aria-pressed="true" aria-label="Treo 2 đai ốc"></button
+            ><button type="button" data-nut="2" aria-pressed="true" aria-label="Treo 2 đai ốc"></button
+            ><button type="button" data-nut="3" aria-pressed="false" aria-label="Treo 3 đai ốc"></button
+            ><button type="button" data-nut="4" aria-pressed="false" aria-label="Treo 4 đai ốc"></button
+            ><button type="button" data-nut="5" aria-pressed="false" aria-label="Treo 5 đai ốc"></button
+            ><button type="button" data-nut="6" aria-pressed="false" aria-label="Treo 6 đai ốc"></button
+            ><button type="button" data-nut="7" aria-pressed="false" aria-label="Treo 7 đai ốc"></button
+            ><button type="button" data-nut="8" aria-pressed="false" aria-label="Treo 8 đai ốc"></button
+            ><button type="button" data-nut="9" aria-pressed="false" aria-label="Treo 9 đai ốc"></button
+            ><button type="button" data-nut="10" aria-pressed="false" aria-label="Treo 10 đai ốc"></button>
+            <p><b data-count>2</b> đai ốc</p>
+          </div>
+          <p class="length" role="status"><span>ℓ =</span> <b data-length>7,60</b> <span>cm</span></p>
+          <p class="delta" data-delta>Đây là mốc. Hãy treo thêm.</p>
+        </div>
+      </section>
+      <section class="paper-screen" aria-labelledby="paper-title">
+        <div class="paper-text">
+          <h2 id="paper-title">Hình trong sổ tay, <br />giờ kéo được.</h2>
+          <p>
+            Phòng thí nghiệm ảo dùng đúng bảng đo, đúng số đai ốc và đúng Bảng 1 đến Bảng 6 của sổ tay. Kéo vạch đỏ để
+            đi từ trang giấy ra mô hình 3D.
+          </p>
+          <p>
+            Chưa có hộp kit trong tay, bạn vẫn dự đoán, lắp, đo và viết được kết luận. Có hộp kit rồi, bạn biết trước
+            mình sẽ đo gì.
+          </p>
+          <p class="actions"><a class="button" href="./virtual-lab.html">Vào phòng thí nghiệm ảo</a></p>
+        </div>
+        <figure class="wipe" data-wipe style="--cut: 36%">
+          <div class="wipe-3d">
+            <img
+              src="./assets/web/board-front.webp"
+              width="1280"
+              height="840"
+              alt="Mô hình 3D thí nghiệm định luật Hooke, nhìn thẳng"
+              loading="lazy"
+            />
+          </div>
+          <div class="wipe-paper" aria-hidden="true">
+            <svg
+              viewBox="0 0 640 420"
+              role="img"
+              aria-label="Sợi thun treo đai ốc cạnh thước dọc"
+              preserveAspectRatio="xMidYMid meet"
+              fill="none"
+            >
+              <rect x="18" y="8" width="604" height="404" fill="#d8a066" stroke="#8a5a22" stroke-width="2" />
+              <rect x="40" y="24" width="560" height="372" fill="#fff" />
+              <path d="M80 44L80 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M100 44L100 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M120 44L120 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M140 44L140 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M160 44L160 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M180 44L180 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M200 44L200 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M220 44L220 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M240 44L240 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M260 44L260 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M280 44L280 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M300 44L300 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M320 44L320 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M340 44L340 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M360 44L360 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M380 44L380 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M400 44L400 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M420 44L420 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M440 44L440 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M460 44L460 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M480 44L480 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M500 44L500 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M520 44L520 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M540 44L540 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M560 44L560 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 44L560 44" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 64L560 64" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 84L560 84" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 104L560 104" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 124L560 124" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 144L560 144" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 164L560 164" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 184L560 184" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 204L560 204" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 224L560 224" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 244L560 244" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 264L560 264" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 284L560 284" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 304L560 304" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 324L560 324" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 344L560 344" stroke="#c3d2e6" stroke-width="1" />
+              <path d="M80 244L560 244" stroke="#14284b" stroke-width="3" />
+              <path d="M330 44L341 44" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 46L334 46" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 48L334 48" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 50L334 50" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 52L334 52" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 54L337 54" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 56L334 56" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 58L334 58" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 60L334 60" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 62L334 62" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 64L341 64" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 66L334 66" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 68L334 68" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 70L334 70" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 72L334 72" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 74L337 74" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 76L334 76" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 78L334 78" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 80L334 80" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 82L334 82" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 84L341 84" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 86L334 86" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 88L334 88" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 90L334 90" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 92L334 92" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 94L337 94" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 96L334 96" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 98L334 98" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 100L334 100" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 102L334 102" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 104L341 104" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 106L334 106" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 108L334 108" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 110L334 110" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 112L334 112" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 114L337 114" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 116L334 116" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 118L334 118" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 120L334 120" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 122L334 122" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 124L341 124" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 126L334 126" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 128L334 128" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 130L334 130" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 132L334 132" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 134L337 134" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 136L334 136" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 138L334 138" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 140L334 140" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 142L334 142" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 144L341 144" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 146L334 146" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 148L334 148" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 150L334 150" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 152L334 152" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 154L337 154" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 156L334 156" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 158L334 158" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 160L334 160" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 162L334 162" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 164L341 164" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 166L334 166" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 168L334 168" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 170L334 170" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 172L334 172" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 174L337 174" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 176L334 176" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 178L334 178" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 180L334 180" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 182L334 182" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 184L341 184" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 186L334 186" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 188L334 188" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 190L334 190" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 192L334 192" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 194L337 194" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 196L334 196" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 198L334 198" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 200L334 200" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 202L334 202" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 204L341 204" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 206L334 206" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 208L334 208" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 210L334 210" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 212L334 212" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 214L337 214" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 216L334 216" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 218L334 218" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 220L334 220" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 222L334 222" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 224L341 224" stroke="#14284b" stroke-width="1.4" />
+              <path d="M330 226L334 226" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 228L334 228" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 230L334 230" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 232L334 232" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 234L337 234" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 236L334 236" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 238L334 238" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 240L334 240" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 242L334 242" stroke="#14284b" stroke-width="0.7" />
+              <path d="M330 244L341 244" stroke="#14284b" stroke-width="1.4" />
+              <text x="350" y="48" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">0</text>
+              <text x="350" y="68" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">1</text>
+              <text x="350" y="88" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">2</text>
+              <text x="350" y="108" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">3</text>
+              <text x="350" y="128" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">4</text>
+              <text x="350" y="148" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">5</text>
+              <text x="350" y="168" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">6</text>
+              <text x="350" y="188" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">7</text>
+              <text x="350" y="208" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">8</text>
+              <text x="350" y="228" font-size="11" fill="#14284b" text-anchor="middle" font-weight="700">9</text>
+              <text x="300" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">1</text>
+              <text x="340" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">1</text>
+              <text x="280" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">2</text>
+              <text x="360" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">2</text>
+              <text x="260" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">3</text>
+              <text x="380" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">3</text>
+              <text x="240" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">4</text>
+              <text x="400" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">4</text>
+              <text x="220" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">5</text>
+              <text x="420" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">5</text>
+              <text x="200" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">6</text>
+              <text x="440" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">6</text>
+              <text x="180" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">7</text>
+              <text x="460" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">7</text>
+              <text x="160" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">8</text>
+              <text x="480" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">8</text>
+              <text x="140" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">9</text>
+              <text x="500" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">9</text>
+              <text x="120" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">10</text>
+              <text x="520" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">10</text>
+              <text x="100" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">11</text>
+              <text x="540" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">11</text>
+              <text x="80" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">12</text>
+              <text x="560" y="258" font-size="10" fill="#14284b" text-anchor="middle" font-weight="700">12</text>
+              <path d="M320 44L320 204.16000000000003" stroke="#e08e00" stroke-width="5" />
+              <path
+                d="M300 204.16000000000003L320 197.16000000000003L340 204.16000000000003L320 211.16000000000003Z"
+                fill="#14161c"
+              />
+              <path
+                d="M320 210.16000000000003q9 -9 9 2q0 8 -9 10q-9 3 -9 11q0 11 9 3"
+                stroke="#5b6678"
+                stroke-width="3"
+              />
+              <rect
+                x="306"
+                y="240.16000000000003"
+                width="28"
+                height="12"
+                rx="1.5"
+                fill="#aeb9c8"
+                stroke="#55627a"
+                stroke-width="1.5"
+              />
+              <rect
+                x="306"
+                y="252.16000000000003"
+                width="28"
+                height="12"
+                rx="1.5"
+                fill="#aeb9c8"
+                stroke="#55627a"
+                stroke-width="1.5"
+              />
+              <rect
+                x="306"
+                y="264.16"
+                width="28"
+                height="12"
+                rx="1.5"
+                fill="#aeb9c8"
+                stroke="#55627a"
+                stroke-width="1.5"
+              />
+              <rect
+                x="306"
+                y="276.16"
+                width="28"
+                height="12"
+                rx="1.5"
+                fill="#aeb9c8"
+                stroke="#55627a"
+                stroke-width="1.5"
+              />
+              <rect
+                x="306"
+                y="288.16"
+                width="28"
+                height="12"
+                rx="1.5"
+                fill="#aeb9c8"
+                stroke="#55627a"
+                stroke-width="1.5"
+              />
+              <rect
+                x="306"
+                y="300.16"
+                width="28"
+                height="12"
+                rx="1.5"
+                fill="#aeb9c8"
+                stroke="#55627a"
+                stroke-width="1.5"
+              />
+              <circle cx="320" cy="44" r="7" fill="#e5532a" stroke="#8c2408" stroke-width="2" />
+              <text x="286" y="209.16000000000003" font-size="15" fill="#14284b" text-anchor="end" font-weight="700">
+                kim chỉ
+              </text>
+            </svg>
+          </div>
+          <i aria-hidden="true"></i
+          ><input type="range" min="0" max="100" value="36" aria-label="So sánh hình trong sổ tay với mô hình 3D" />
+          <figcaption><span>Hình sổ tay</span><span>Mô hình 3D</span></figcaption>
         </figure>
       </section>
-      <section class="story-chapters" id="about">
-        <aside class="story-rail" aria-label="Các phần trong câu chuyện">
-          <a href="#question">Câu hỏi</a><a href="#test">Thử nghiệm</a><a href="#kit">Bộ dụng cụ thật</a>
-        </aside>
-        <div class="story-beats">
-          <article id="question">
-            <p class="story-kicker">Trong lớp học</p>
-            <h2>Một công thức. Hai dự đoán.</h2>
-            <p>
-              Hai nhóm cùng đẩy xe với một lực. Nhóm thứ hai đặt thêm quả cân lên xe. Liệu cả hai xe có tăng tốc như
-              nhau? Khi tự chọn một dự đoán, học sinh có lý do để quan sát và đặt câu hỏi về kết quả.
-            </p>
-          </article>
-          <article id="test">
-            <p class="story-kicker">Trong Virtual Lab</p>
-            <h2>Chỉ đổi một biến.</h2>
-            <p>
-              Giữ nguyên lực, tăng khối lượng rồi ghi lại gia tốc. Đổi cách thử: giữ nguyên khối lượng và tăng lực. Trợ
-              lý bài học giúp bạn so sánh các lượt đo và giải thích bằng chính dữ liệu đã thu được.
-            </p>
-            <a class="button" href="./newton.html">Mở thí nghiệm Newton ↗</a>
-          </article>
-          <article id="kit">
-            <p class="story-kicker">Trở lại phòng học</p>
-            <h2>Đưa thí nghiệm ra khỏi màn hình.</h2>
-            <p>
-              Với xe động lực, máng, quả cân và dụng cụ đo, học sinh có thể lặp lại bài thử trong lớp, nhận ra tác động
-              của ma sát và so sánh số đo thật với mô hình lý tưởng. Khoản ủng hộ giúp team mua những bộ dụng cụ đó.
-            </p>
-            <a href="./fund.html" class="button">Xem quỹ bộ dụng cụ ↗</a>
-          </article>
+      <section class="mission" id="su-menh" aria-labelledby="mission-title">
+        <h2 id="mission-title">Vật lí là môn học <em>phải chạm vào.</em></h2>
+        <div class="mission-body">
+          <p class="lead">
+            CoreLab là dự án cộng đồng OPC 2026. Chúng mình muốn học sinh nào cũng được tự tay làm thí nghiệm, dù trường
+            có phòng thực hành hay không.
+          </p>
+          <dl>
+            <div>
+              <dt>Với học sinh</dt>
+              <dd>Tự lắp, tự đo, sai thì tháo ra làm lại. Số liệu trong phiếu là số của chính bạn.</dd>
+            </div>
+            <div>
+              <dt>Với giáo viên</dt>
+              <dd>Mỗi thí nghiệm ghi rõ bài và trang SGK, có sẵn nguyên nhân sai số và câu hỏi để thảo luận.</dd>
+            </div>
+            <div>
+              <dt>Với người ủng hộ</dt>
+              <dd>
+                Khoản góp dùng để làm bộ kit cho lớp học. Tổng quỹ chỉ tính những khoản đã đối soát với ngân hàng.
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
-      <section class="story-close">
+      <section class="giving" aria-labelledby="giving-title">
         <div>
-          <p class="story-kicker">Cùng CoreLab</p>
-          <h2>Để nhiều học sinh được tự tay thử.</h2>
-          <p>Thử một bài, chia sẻ với lớp của bạn hoặc góp vào quỹ mua dụng cụ Vật lý.</p>
+          <h2 id="giving-title">Góp một hộp <br />cho một lớp học.</h2>
+          <p class="actions">
+            <a class="button button-warm" href="./donate.html">Ủng hộ bộ kit</a
+            ><a class="text-link" href="./fund.html">Xem quỹ được ghi nhận thế nào</a>
+          </p>
         </div>
-        <div class="story-actions">
-          <a class="button story-primary" href="./donate.html">Ủng hộ bộ dụng cụ</a
-          ><a class="story-jump" href="./newton.html">Học thử ↗</a>
+        <div class="giving-total" data-fund>
+          <p>Đã đối soát tới lúc này</p>
+          <p class="money" data-fund-total>…</p>
+          <p data-fund-note role="status">Đang tải số liệu quỹ</p>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-grid">
-        <section class="footer-brand">
-          <a href="./index.html" class="footer-logo"
-            ><img src="./assets/web/white.webp" width="1254" height="1254" alt="" class="" loading="lazy" /><strong
-              >CoreLab</strong
-            ></a
-          >
-          <p class="tagline">"Bring Physics Experiment to Everyone"</p>
-          <p class="footer-description">
-            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
-            đồng đam mê khoa học thực nghiệm.
-          </p>
-        </section>
-        <section>
-          <h2>KHÁM PHÁ TÀI LIỆU</h2>
-          <a href="./virtual-lab.html">Cơ học &amp; Động học 10</a
-          ><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a
-          ><a href="./themes.html" class="theme-link">Thư viện theme ↗</a>
-        </section>
-        <section>
-          <h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2>
-          <a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a
-          ><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a>
-        </section>
+      <div class="footer-top">
+        <img
+          src="./assets/web/wordmark.webp"
+          width="900"
+          height="450"
+          alt="CoreLab, Bring Physics Experiment to Everyone"
+          class="footer-mark"
+          loading="lazy"
+        />
+        <nav aria-label="Các bài thí nghiệm">
+          <h2>Sáu thí nghiệm</h2>
+          <a href="./simulation.html?bai=moment-luc">Moment lực</a
+          ><a href="./simulation.html?bai=tong-hop-luc">Tổng hợp lực</a
+          ><a href="./simulation.html?bai=bao-toan-co-nang">Bảo toàn cơ năng</a
+          ><a href="./simulation.html?bai=va-cham">Va chạm mềm và đàn hồi</a
+          ><a href="./simulation.html?bai=luc-huong-tam">Lực hướng tâm</a
+          ><a href="./simulation.html?bai=dinh-luat-hooke">Định luật Hooke</a>
+        </nav>
+        <nav aria-label="Dự án">
+          <h2>Dự án</h2>
+          <a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a
+          ><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a>
+        </nav>
+        <nav aria-label="Dành cho giáo viên và người đóng góp">
+          <h2>Tài liệu</h2>
+          <a href="./newton.html">Bài mở rộng: định luật II Newton</a
+          ><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a><a href="./themes.html">Hệ thống thiết kế</a>
+        </nav>
       </div>
-      <div class="footer-bottom">
-        <button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button
-        ><span>⌄</span>
+      <div class="page-foot">
+        <p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiment to Everyone</span></p>
+        <p>
+          <button type="button" data-policy="terms">Điều khoản</button>
+          <button type="button" data-policy="privacy">Bảo mật</button>
+        </p>
       </div>
     </footer>
     <div class="toast" role="status" aria-live="polite" hidden></div>
     <dialog id="policy-dialog" aria-labelledby="policy-title">
-      <button class="dialog-close" aria-label="Đóng">×</button>
+      <button class="dialog-close" type="button" aria-label="Đóng">×</button>
       <h2 id="policy-title"></h2>
       <p></p>
     </dialog>

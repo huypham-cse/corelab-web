@@ -1,6 +1,6 @@
 # Working on CoreLab
 
-CoreLab is a Vietnamese virtual physics lab: static multi-page HTML, Tailwind CSS 4, vanilla JavaScript and Vite, with Supabase behind it. Start with [README.md](README.md), then read the guide for the area you are changing. [docs/STATUS.md](docs/STATUS.md) says what is live, disabled and unverified; check it against the code before relying on it.
+CoreLab is a cardboard physics kit and a Vietnamese virtual lab. The site is static multi-page HTML, CSS, vanilla JavaScript, three.js and Vite, with Supabase behind it. Start with [README.md](README.md), then read the guide for the area you are changing. [docs/STATUS.md](docs/STATUS.md) says what is live, disabled and unverified; check it against the code before relying on it.
 
 ## Rules
 
@@ -8,7 +8,9 @@ CoreLab is a Vietnamese virtual physics lab: static multi-page HTML, Tailwind CS
 - Edit `src/templates/`, then run `npm run generate`. Never edit `web/` by hand. Commit both.
 - Keep the 20 page URLs, `public/assets/` URLs, `VITE_*` names, Edge Function names and applied migrations unchanged. Add a new migration for a schema change.
 - Links and assets must work below `/corelab-web/`. Use `./` paths and run `npm run test:dist` after a build.
-- Keep the navy-and-white identity and logo. Use stylized 2D or 3D illustration, not photorealistic people.
+- The handbook and 3D kit are the visual identity; read [docs/DESIGN.md](docs/DESIGN.md) before changing the look. Keep the logo. No photorealistic people.
+- Physics lives in `src/lab/models.js`. Change it together with its tests and [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
+- After changing `src/kit/`, run `npm run assets:render` so the stills match.
 - Show an empty or unavailable state when real data is missing. Never invent donors, totals or impact numbers.
 - Keep service keys, bank details, passwords and one-time codes out of Git, docs and browser code. This repository is public.
 - Live donations and the AI tutor are off. Turn either on only when the owner asks, following its guide.

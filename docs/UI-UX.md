@@ -2,37 +2,36 @@
 
 ## Baseline
 
-- **Identity.** Navy and white, the CoreLab logo, Montserrat for headings and controls, Be Vietnam Pro for body text. The homepage adds warm accents and tells a story from question to virtual test to physical kit.
-- **Themes.** CoreLab Original (`original`) is the default. Ocean Lab (`midnight`) and Paper & Copper (`warm`) change the color tokens. The choice is stored in the browser.
-- **Imagery.** Stylized 2D or 3D illustration. No photorealistic people.
-- **Language.** Vietnamese for everything a visitor can see or hear, including `alt` text and `aria-label`.
-- **Honest data.** Show a clear empty or unavailable state instead of sample figures. Sample content belongs only in `?preview=1` pages, with their banner, and in the UI library.
+- **Identity.** The handbook and the 3D kit. [Design direction](DESIGN.md) lists the colors, type, storyboard and decisions. There is one theme.
+- **Imagery.** The kit itself, drawn in 3D or as handbook line figures. No photorealistic people and no stock photos.
+- **Language.** Vietnamese for everything a visitor can see or hear, including `alt` text, `aria-label` and validation messages.
+- **Honest data.** Show a clear empty or unavailable state instead of sample figures. Sample content belongs only in `?preview=1` pages, with their banner.
 
 `themes.html` shows the colors, type and components in use.
 
-## CSS order
+## CSS files
 
-`src/main.js` loads the files in this order. Later rules override earlier ones, so changing the order changes the design.
+| File        | Holds                                                  |
+| ----------- | ------------------------------------------------------ |
+| `main.css`  | Tokens, base elements, buttons, fields, header, footer |
+| `home.css`  | Homepage, stage labels                                 |
+| `lab.css`   | Virtual Lab index and workspace, print styles          |
+| `pages.css` | Fund, donation, contact, account, sign-in, other pages |
 
-1. `story.css`: homepage, and the `.project-*` and `.story-*` styles that content pages share
-2. `newton.css` and `donate.css`: one page each
-3. Font files
-4. `main.css`: Tailwind, color tokens, base elements, original layout
-5. `refinements.css`: type scale, full-width layout, hover and motion
-6. `responsive.css`: phone, tablet and touch rules
+Each file keeps its own responsive rules at the end. Only the Tailwind reset is used; there are no utility classes in the templates.
 
 ## Responsive behavior
 
-| Width        | Layout                                                |
-| ------------ | ----------------------------------------------------- |
-| 320–599 px   | One column                                            |
-| 600–767 px   | Two-column library, compact account navigation        |
-| 768–1100 px  | Collapsed menu; simulation controls beside the canvas |
-| From 1101 px | Desktop menu and layout                               |
+| Width             | Layout                                                                       |
+| ----------------- | ---------------------------------------------------------------------------- |
+| 320–899 px        | One column. In the lab, the scene stays at the top while instructions scroll |
+| From 900 px       | Side-by-side layouts                                                         |
+| Up to 1020 px     | Collapsed menu                                                               |
+| Under 480 px tall | Header scrolls away; the homepage story becomes a normal page with stills    |
 
 - No page scrolls sideways from 320 px up. Wide tables scroll inside `.table-scroll`, which needs `tabindex="0"`, `role="region"` and a label so that keyboard users can scroll it.
-- Up to 1100 px, main controls are at least 44 px high and inputs use 16 px text, which stops iOS from zooming. On desktop, no target is smaller than 24 px.
-- On short landscape screens the header scrolls away and the Auth artwork is hidden.
+- On phones and tablets, controls are at least 44 px high and inputs use 16 px text, which stops iOS from zooming.
+- `h1` and `h2` line height must stay at 1.1 or more, or stacked Vietnamese marks touch the line above.
 
 ## Accessibility
 
@@ -45,14 +44,16 @@
 ## Loading
 
 - Template images come from `public/assets/web/` through `img()`, which prints their dimensions to reserve space.
-- `main.css` defines fallback fonts scaled to match the web fonts, so text does not reflow when they arrive. Recalculate them if the fonts change.
-- Budgets: 160 KB per optimized image, 700 KB per page on first load, and layout shift below 0.1.
+- `main.css` defines fallback fonts scaled to match Montserrat, so text does not reflow when it arrives. Recalculate them if the fonts change.
+- three.js loads only on the homepage and in a lesson, after the page is usable. The scene draws a frame only when something changes.
+- Budgets: 160 KB per image, 700 KB per page before the 3D scene, 1.3 MB with it, and layout shift below 0.1.
 
 ## Checklist for interface changes
 
 - [ ] Checked at 320, 390, 768, 1024, 1440 and 1920 px with no page-level sideways scroll
 - [ ] Completed the task with the keyboard alone, with focus visible throughout
-- [ ] Checked all three themes, including text and focus-ring contrast
+- [ ] Checked text and focus-ring contrast
+- [ ] Checked with WebGL turned off if the change touches the homepage story or a lesson
 - [ ] Checked with reduced motion on
 - [ ] Checked empty, loading, error and success states
 - [ ] Long names, emails and numbers wrap

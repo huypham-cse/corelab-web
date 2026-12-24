@@ -14,6 +14,7 @@ Run everything from the repository root with Node.js 24.
 | `npm run preview`         | Serve `dist/` locally                                                                               |
 | `npm run test:live`       | Check live Auth settings and that anonymous reads are denied. Creates no account and sends no email |
 | `npm run assets:optimize` | Rebuild `public/assets/web/` from the original images                                               |
+| `npm run assets:render`   | Re-render the stills of the 3D kit. Needs Playwright; see `scripts/render-kit.mjs`                  |
 | `npm run design:extract`  | Re-extract the original images and `design/manifest.json` from the Figma SVGs                       |
 | `npm run format`          | Format the code with Prettier                                                                       |
 
@@ -23,13 +24,15 @@ Run everything from the repository root with Node.js 24.
 2. Run `npm run generate` and reload. Vite updates CSS and JavaScript itself, but not templates.
 3. Commit the template and the generated file together. `npm test` fails when they differ.
 
-To add a page, add it to `src/templates/pages.mjs`. Vite finds new HTML files itself. Update the expected page count in `tests/application.test.js` and `scripts/check-dist.mjs`, and add the page to the library in `theme-library.mjs`.
+To add a page, add it to `src/templates/pages.mjs`. Vite finds new HTML files itself. Update the expected page count in `tests/application.test.js` and `scripts/check-dist.mjs`, and add the page to the library in `design-system.mjs`.
 
 ## Add an image
 
 1. Put the original in `public/assets/`.
 2. Add an entry to `src/templates/images.mjs` with its output width and original size.
 3. Run `npm run assets:optimize`, then use `img('name', 'Vietnamese alt text')` in the template.
+
+Entries marked `render` are stills of the 3D kit. Run `npm run assets:render` after changing `src/kit/`, with a name to render only one.
 
 Each optimized copy must stay at or below 160 KB. Keep the originals: they are the source for the copies, and their URLs are public.
 

@@ -15,12 +15,14 @@
     "predev": "npm run generate",
     "test:dist": "node scripts/check-dist.mjs",
     "test:live": "node scripts/check-live-auth.mjs",
-    "format": "prettier --write src scripts tests web docs README.md vite.config.js package.json"
+    "format": "prettier --write src scripts tests web docs README.md vite.config.js package.json",
+    "assets:render": "node scripts/render-kit.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource-variable/montserrat": "^5.3.1",
-    "@fontsource/be-vietnam-pro": "^5.3.1",
-    "@supabase/supabase-js": "2.120.1"
+    "@supabase/supabase-js": "2.120.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

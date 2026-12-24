@@ -16,7 +16,7 @@ Every CoreLab lesson follows this standard. The Newton lesson is the reference i
 
 **The AI is never the physics.** It receives only checked inputs, the server recomputes the results, and its text cannot change a measurement. The rule-based feedback must be complete without it.
 
-The pendulum and projectile simulations predate this standard. They have no prediction, recorded runs, export or unit labels on their sliders.
+The six handbook experiments follow the same flow; their models and assumptions are in [the six experiments](EXPERIMENTS.md). They still need a teacher's review.
 
 ## Reference values: Newton's second law
 

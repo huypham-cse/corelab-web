@@ -7,8 +7,8 @@ export function initPolicyDialog() {
       $('h2', dialog).textContent = button.dataset.policy === 'privacy' ? 'Bảo mật' : 'Điều khoản';
       $('p', dialog).textContent =
         button.dataset.policy === 'privacy'
-          ? 'Thông tin đăng ký được lưu bằng Supabase Auth. Mỗi tài khoản chỉ được truy cập hồ sơ và lịch sử của chính mình. Thông tin liên hệ kê khai khi tạo phiếu đóng góp chỉ dùng cho việc đối soát của nhóm vận hành. Bạn có thể đăng xuất để kết thúc phiên trên thiết bị.'
-          : 'CoreLab cung cấp mô phỏng Vật lý cho học sinh. Quỹ chỉ ghi nhận khoản chuyển khoản đã được đối soát qua Casso.';
+          ? 'Phiếu số liệu được giữ trên trình duyệt của bạn. Khi bạn bấm lưu vào tài khoản, bản tóm tắt của phiếu được gửi lên Supabase, dịch vụ lưu trữ của CoreLab. Mỗi tài khoản chỉ xem được hồ sơ, phiếu và khoản đóng góp của chính mình. Tên và email khi góp quỹ chỉ dùng để đối soát.'
+          : 'Phòng thí nghiệm ảo dùng cho việc học. Số liệu mô phỏng không thay thế số đo trên dụng cụ thật. Quỹ chỉ ghi nhận khoản chuyển khoản đã được đối soát với ngân hàng qua Casso.';
       dialog.showModal();
     }),
   );

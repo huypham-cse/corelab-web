@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as physics from '../src/lab/models.js';
+import { done, lessonById, lessons, number, STEPS } from '../src/lab/lessons.js';
+import { diagram } from '../src/lab/diagrams.js';
+import { experiments } from '../src/templates/components.js';
+
+const close = (actual, expected, error, message) =>
+  assert.ok(Math.abs(actual - expected) <= error, `${message ?? ''} ${actual} is not within ${error} of ${expected}`);
+
+test('lever balances where both torques match, including the weight of the hooks', () => {
+  const d2 = physics.balanceArm({ n1: 2, d1: 3, n2: 1 });
+  close(d2, (2.1 * 3) / 1.1, 1e-9);
+  assert.equal(physics.lever({ n1: 2, d1: 3, n2: 1, d2 }).balanced, true);
+  assert.ok(physics.lever({ n1: 2, d1: 3, n2: 1, d2: 3 }).tilt < 0, 'the heavier left side sinks');
+  assert.ok(physics.lever({ n1: 2, d1: 3, n2: 1, d2: 7 }).tilt > 0);
+  // The slider moves in 0.05 cm steps, so every guided set needs a step that balances.
+  for (const { set } of lessonById('moment-luc').plan) {
+    const nearest = Math.round(physics.balanceArm({ ...set, n2: 1 }) / 0.05) * 0.05;
+    assert.equal(physics.lever({ ...set, n2: 1, d2: nearest }).balanced, true);
+  }
+});
+
+test('two bands hold eight nuts in equilibrium for every pin position the lab allows', () => {
+  for (const spread of [3, 3.5, 4, 5, 6])
+    for (const drop of [0, 1, 2, 3]) {
+      const { lengths, alpha } = physics.concurrent({ spread, drop });
+      assert.ok(lengths.every(Number.isFinite), `spread ${spread}, drop ${drop}`);
+      const [f1, f2] = lengths.map((length, i) => physics.bandNuts(length, physics.BANDS[i]));
+      close(physics.resultant(f1, f2, (alpha * 180) / Math.PI), 8, 0.02, `spread ${spread}, drop ${drop}:`);
+    }
+  close(physics.resultant(3, 4, 90), 5, 1e-9);
+});
+
+test('cart on the ramp loses some mechanical energy and barely notices extra nuts', () => {
+  const speedAt = (nuts) => {
+    const run = physics.ramp({ height: 7, nuts });
+    return { v: 0.1 / (run.timeTo(4) - run.timeTo(14)), h: run.h };
+  };
+  const empty = speedAt(0);
+  const loaded = speedAt(3);
+  assert.ok(empty.v ** 2 / 2 < physics.G * empty.h, 'energy is never gained');
+  assert.ok(empty.v ** 2 / 2 > 0.75 * physics.G * empty.h);
+  close(loaded.v / empty.v, 1, 0.03);
+});
+
+test('collisions conserve momentum at contact and never gain kinetic energy', () => {
+  for (const type of ['soft', 'elastic'])
+    for (const nuts2 of [0, 3]) {
+      const run = physics.collision({ type, speed: 0.5, nuts2 });
+      const m1 = physics.CART_KG;
+      const m2 = m1 + nuts2 * physics.NUT_KG;
+      close(m1 * run.after1 + m2 * run.after2, m1 * run.v1, 1e-9, type);
+      assert.ok(m1 * run.after1 ** 2 + m2 * run.after2 ** 2 <= m1 * run.v1 ** 2 + 1e-12);
+      if (type === 'soft') assert.equal(run.after1, run.after2);
+    }
+});
+
+test('centripetal force follows m·v²/r', () => {
+  close(physics.centripetal(0.04, 0.6), (0.04 * 0.36) / 0.15, 1e-12);
+  close(physics.centripetal(0.04, 1.2) / physics.centripetal(0.04, 0.6), 4, 1e-9);
+});
+
+test('Hooke band reproduces the handbook example of about one millimetre per nut', () => {
+  close(physics.hookeLength(2), 7.6, 1e-9);
+  close((physics.hookeLength(10) - physics.hookeLength(2)) * 10, 8, 0.4);
+  assert.throws(() => physics.hookeLength(11), RangeError);
+});
+
+test('models reject values outside the range of the kit', () => {
+  assert.throws(() => physics.concurrent({ spread: 9 }), RangeError);
+  assert.throws(() => physics.ramp({ height: Number.NaN }), RangeError);
+});
+
+test('every lesson is complete and matches the list used on the other pages', () => {
+  assert.deepEqual(
+    lessons.map((l) => l.id),
+    experiments.map((e) => e.id),
+  );
+  assert.equal(STEPS.length, 7);
+  lessons.forEach((lesson, i) => {
+    assert.equal(lesson.no, i + 1);
+    assert.equal(lesson.book, experiments[i].book);
+    assert.equal(lesson.csv.length, lesson.columns.length, `${lesson.id}: one CSV name per column`);
+    assert.ok(lesson.predict.options[lesson.predict.answer]);
+    assert.ok(lesson.conclude.options[lesson.conclude.answer]);
+    assert.ok(lesson.errors.length && lesson.exercises.length && lesson.model);
+    assert.ok(diagram(lesson.id, lesson.initial).startsWith('<svg'));
+    assert.deepEqual(new Set(done(lesson, [])), new Set([false]));
+    for (const { set } of lesson.plan) assert.ok(diagram(lesson.id, { ...lesson.initial, ...set }).startsWith('<svg'));
+  });
+});
+
+test('worksheet progress counts repeated runs separately', () => {
+  const ramp = lessonById('bao-toan-co-nang');
+  assert.deepEqual(done(ramp, [{ nuts: 0 }]), [true, false, false]);
+  assert.deepEqual(done(ramp, [{ nuts: 0 }, { nuts: 0 }, { nuts: 3 }]), [true, true, true]);
+});
+
+test('numbers use the Vietnamese decimal comma', () => {
+  assert.equal(number(7.6, 2), '7,60');
+  assert.equal(number(1250000, 0), '1.250.000');
+});

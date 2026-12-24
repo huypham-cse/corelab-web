@@ -1,11 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
-import { pendulumPeriod, projectileRange } from '../src/features/physics.js';
-test('ideal physics models match established analytical values', () => {
-  assert.ok(Math.abs(pendulumPeriod(1, 9.81) - 2.00606668) < 1e-6);
-  assert.ok(Math.abs(projectileRange(10, Math.PI / 4, 10) - 10) < 1e-10);
-});
 test('all static HTML page links and referenced original assets resolve', () => {
   const files = readdirSync('web').filter((f) => f.endsWith('.html'));
   assert.equal(files.length, 20);
