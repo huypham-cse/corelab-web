@@ -1,24 +1,20 @@
-// Images used by the page templates. `source` is the full-size original in public/assets/.
-// `npm run assets:optimize` writes public/assets/web/<name>.webp at `width` pixels, about three times
-// the largest size the image is shown at. `size` is the original width and height, which the
-// templates print so that the browser reserves space before the file arrives.
+// Images used by the page templates. `npm run assets:optimize` writes public/assets/web/<name>.<type> from
+// `source` at `width` pixels. Entries with `render` are stills of the 3D kit; scripts/render-kit.mjs makes
+// them from the same code that draws the live scene. `size` is printed so the browser reserves space.
+const render = (width, height) => ({ render: true, size: [width, height] });
 export const images = {
-  logo: { source: 'figma-521a5c2ad9a9.png', width: 480, size: [707, 353] },
-  home: { source: 'figma-b4e6b75a3e00.png', width: 96, size: [509, 491] },
-  lab: { source: 'figma-b9be72523926.png', width: 96, size: [500, 500] },
-  bank: { source: 'figma-1385faca7fac.png', width: 96, size: [500, 500] },
-  phone: { source: 'figma-a4f2e5085e7a.png', width: 96, size: [500, 500] },
-  settings: { source: 'figma-5051a6e5c652.png', width: 96, size: [324, 324] },
-  code: { source: 'figma-2c894ec7168e.png', width: 96, size: [481, 519] },
-  account: { source: 'figma-1242e54bf6c7.png', width: 96, size: [500, 500] },
-  money: { source: 'figma-3bb040647d91.png', width: 96, size: [460, 460] },
-  history: { source: 'figma-2a95ce01f360.png', width: 96, size: [502, 497] },
-  hand: { source: 'figma-5a24452fbed5.png', width: 128, size: [500, 500] },
-  white: { source: 'figma-fc6c752b269b.png', width: 192, size: [1254, 1254] },
-  neon: { source: 'figma-15b86ae8a08b.png', width: 1000, size: [1945, 808] },
-  hero: { source: 'figma-8f4d7e03a825.png', width: 960, size: [960, 537] },
-  kit: { source: 'figma-236ae64bd3bf.png', width: 1280, size: [1280, 714] },
-  room: { source: 'figma-139fdefdb4c1.png', width: 1280, size: [1280, 956] },
-  story: { source: 'corelab-lab.jpg', width: 1536, size: [1536, 1024] },
-  'story-small': { source: 'corelab-lab.jpg', width: 768, size: [1536, 1024] },
+  emblem: { source: 'corelab-emblem.jpg', width: 160, size: [160, 160] },
+  wordmark: { source: 'corelab-wordmark.jpg', width: 900, size: [900, 450] },
+  'kit-hero': render(1400, 1000),
+  'kit-open': render(1200, 1000),
+  'kit-inside': render(1200, 1000),
+  'kit-layers': render(1200, 1000),
+  'kit-board': render(1200, 900),
+  'board-front': render(1280, 840),
+  'moment-luc': render(1000, 700),
+  'tong-hop-luc': render(1000, 700),
+  'bao-toan-co-nang': render(1000, 700),
+  'va-cham': render(1000, 700),
+  'luc-huong-tam': render(1000, 700),
+  'dinh-luat-hooke': render(1000, 700),
 };

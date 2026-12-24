@@ -1,22 +1,28 @@
 import { accountSidebar, doc } from './components.js';
 
 export const accountPages = {};
-const account = (active, content) => `${accountSidebar(active)}<section class="account-content">${content}</section>`;
-accountPages['account.html'] = doc(
-  'Thông tin tài khoản',
-  'account.html',
-  `<div class="preview-banner" hidden>Chế độ xem giao diện. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a></div><div class="account-shell">${account('profile', '<h1>Thông tin tài khoản</h1><div class="profile-grid"><div class="avatar" aria-label="Ảnh đại diện"><span>Ảnh đại<br>diện</span></div><dl><div><dt>Tên tài khoản:</dt><dd data-profile="username">—</dd></div><div><dt>Họ và tên:</dt><dd data-profile="full_name">—</dd></div><div><dt>Gmail:</dt><dd data-profile="email">—</dd></div></dl></div>')}</div>`,
-  `data-protected="profile"`,
+const page = (title, active, heading, content) =>
+  doc(
+    title,
+    'account.html',
+    `<div class="preview-banner" hidden>Đây là bản xem giao diện với dữ liệu mẫu. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a></div><div class="account">${accountSidebar(active)}<section class="account-content"><h1>${heading}</h1>${content}</section></div>`,
+    `data-protected="${active}"`,
+  );
+accountPages['account.html'] = page(
+  'Hồ sơ',
+  'profile',
+  'Hồ sơ của bạn',
+  `<div class="profile"><div class="avatar" aria-hidden="true"><span>CL</span></div><dl><div><dt>Họ và tên</dt><dd data-profile="full_name">…</dd></div><div><dt>Tên tài khoản</dt><dd data-profile="username">…</dd></div><div><dt>Email</dt><dd data-profile="email">…</dd></div></dl></div>`,
 );
-accountPages['transactions.html'] = doc(
-  'Giao dịch',
-  'account.html',
-  `<div class="preview-banner" hidden>Chế độ xem giao diện. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a></div><div class="account-shell">${account('transactions', '<h1>Giao dịch</h1><section id="transaction-content"><div class="empty-state">Đang tải giao dịch…</div></section>')}</div>`,
-  `data-protected="transactions"`,
+accountPages['transactions.html'] = page(
+  'Khoản đóng góp',
+  'transactions',
+  'Khoản đóng góp',
+  `<section id="transaction-content"><p class="empty-state">Đang tải khoản đóng góp…</p></section>`,
 );
-accountPages['history.html'] = doc(
-  'Lịch sử',
-  'account.html',
-  `<div class="preview-banner" hidden>Chế độ xem giao diện. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a></div><div class="account-shell">${account('history', '<h1>Lịch sử</h1><div class="table-scroll" tabindex="0" role="region" aria-label="Bảng lịch sử, cuộn ngang được"><table class="data-table"><thead><tr><th scope="col">Thời gian</th><th scope="col">TÊN</th><th scope="col">CHI TIẾT</th></tr></thead><tbody id="history-rows"></tbody></table></div><p class="empty-state" id="history-empty" hidden>Bạn chưa thực hiện thí nghiệm nào. <a class="underline" href="./virtual-lab.html">Khám phá Virtual Lab</a></p>')}</div>`,
-  `data-protected="history"`,
+accountPages['history.html'] = page(
+  'Phiếu đã lưu',
+  'history',
+  'Phiếu đã lưu',
+  `<div id="history-rows" class="saved-sheets"></div><p class="empty-state" id="history-empty" hidden>Bạn chưa lưu phiếu nào. <a class="text-link" href="./virtual-lab.html">Chọn một thí nghiệm để bắt đầu</a></p>`,
 );

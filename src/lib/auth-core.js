@@ -31,19 +31,21 @@ export function authError(error) {
     weak_password: 'Mật khẩu chưa đủ mạnh. Hãy dùng mật khẩu dài và khó đoán hơn.',
     over_email_send_rate_limit: 'Bạn vừa yêu cầu nhiều email. Hãy chờ một lúc rồi thử lại.',
     over_request_rate_limit: 'Có quá nhiều yêu cầu. Hãy thử lại sau.',
-    signup_disabled: 'Project hiện chưa cho phép đăng ký tài khoản mới.',
+    signup_disabled: 'CoreLab đang tạm dừng nhận tài khoản mới.',
     otp_expired: 'Liên kết đã hết hạn. Hãy yêu cầu một liên kết mới.',
     validation_failed: 'Thông tin chưa hợp lệ. Hãy kiểm tra lại các trường.',
   };
   if (messages[error?.code]) return messages[error.code];
   if (error?.message?.includes('Failed to fetch')) return 'Không thể kết nối. Kiểm tra mạng và thử lại.';
   if (error?.message?.includes('duplicate key')) return 'Tên tài khoản đã được sử dụng. Hãy chọn tên khác.';
-  return error?.message || 'Có lỗi xảy ra. Vui lòng thử lại.';
+  // Messages written in this project are Vietnamese. Anything else comes from a service in English.
+  if (error && !error.code && !error.status && /[^\x00-\x7f]/.test(error.message)) return error.message;
+  return 'Có lỗi xảy ra. Vui lòng thử lại.';
 }
 
 export function createAuthService(client, baseUrl) {
   const requireClient = () => {
-    if (!client) throw new Error('Chưa kết nối dịch vụ xác thực. Vui lòng thử lại sau khi cấu hình Supabase.');
+    if (!client) throw new Error('Chưa kết nối dịch vụ xác thực. Vui lòng quay lại sau.');
     return client;
   };
   const url = (page) => new URL(page, baseUrl).href;

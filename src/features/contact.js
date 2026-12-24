@@ -9,9 +9,9 @@ export function initContact() {
       status(form, 'Bạn cần đăng nhập để gửi thông tin.');
       const a = document.createElement('a');
       a.href = './login.html?next=contact.html';
-      a.textContent = ' Đăng nhập →';
-      a.className = 'underline';
-      $('.form-status', form).append(a);
+      a.textContent = 'Đăng nhập';
+      a.className = 'text-link';
+      $('.form-status', form).append(' ', a);
       return;
     }
     const { error } = await supabase.from('contact_messages').insert({

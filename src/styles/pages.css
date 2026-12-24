@@ -1,0 +1,854 @@
+/* Fund, donation, contact, account, sign-in, Newton, experiment standard and design system pages */
+.plain-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 1.5rem var(--gap);
+  padding-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+.plain-head h1 {
+  font-size: clamp(2.6rem, 6vw, 6.4rem);
+}
+
+/* Fund board: legible from the back of a school hall */
+.fund-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(9rem, 19vw, 19rem);
+  grid-template-rows: 1fr auto;
+  gap: 1.5rem var(--gap);
+  min-height: calc(100svh - var(--header));
+  padding: clamp(2rem, 5vw, 5rem) var(--gutter) 2rem;
+  background: var(--navy);
+  color: #dce6fa;
+  --focus-ring: #fff;
+  overflow: auto;
+}
+.fund-main {
+  align-self: center;
+  min-width: 0;
+  container-type: inline-size;
+}
+.fund-board h1 {
+  color: #fff;
+  font-size: clamp(1.4rem, 2.7vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.fund-board .money {
+  color: #fff;
+  font-size: calc(100cqw / max(5.4, var(--digits, 9) * 0.64));
+  line-height: 1.12;
+  margin: 0.06em 0 0.12em -0.04em;
+}
+.fund-note {
+  max-width: 38rem;
+  font-size: var(--lead);
+}
+.fund-board dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+}
+.fund-board dl div {
+  padding-left: 1rem;
+  border-left: 4px solid var(--orange);
+}
+.fund-board dd {
+  color: #fff;
+  font-size: clamp(1.8rem, 3.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.fund-hook {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-top: calc(clamp(2rem, 5vw, 5rem) * -1);
+}
+.fund-hook svg {
+  display: block;
+  width: 100%;
+  max-height: 58svh;
+}
+.fund-hook figcaption {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.fund-tools {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.fund-address {
+  display: none;
+}
+.fund-board:fullscreen .fund-address {
+  display: block;
+  font-size: 1.6rem;
+}
+.fund-board:fullscreen .fund-tools .button {
+  display: none;
+}
+.fund-path {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 2.5rem var(--gap);
+  padding: var(--band) var(--gutter);
+}
+.fund-path h2 {
+  font-size: clamp(2rem, 3.6vw, 3.8rem);
+}
+.fund-path ol {
+  counter-reset: path;
+}
+.fund-path li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.3rem 1.5rem;
+  padding: 0 0 2.2rem 4rem;
+  counter-increment: path;
+}
+.fund-path li::before {
+  content: counter(path);
+  position: absolute;
+  left: 0;
+  top: -0.35rem;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.fund-path li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(1.25rem - 1px);
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--grid);
+}
+.fund-path li b {
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+.fund-open {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem var(--gap);
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter);
+  background: var(--cream);
+}
+.fund-open h2 {
+  grid-column: 1 / -1;
+  color: var(--brown);
+  font-size: var(--heading);
+}
+.fund-open h3 {
+  margin-bottom: 0.4rem;
+}
+
+/* Donation */
+.give {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: calc(100svh - var(--header));
+}
+.give-text {
+  padding: clamp(2.5rem, 6vw, 6rem) var(--gutter);
+  background: var(--sky);
+}
+.give-text > * + * {
+  margin-top: 1.6rem;
+}
+.give-text h1 {
+  font-size: clamp(2.6rem, 5.4vw, 5.8rem);
+}
+.give-sheet {
+  width: 100%;
+  max-width: 47rem;
+  padding: clamp(2rem, 5vw, 5rem) var(--gutter) 4rem clamp(1.25rem, 4vw, 4.5rem);
+}
+.donate-progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 2.2rem;
+}
+.donate-progress li {
+  padding-top: 0.6rem;
+  border-top: 5px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.donate-progress li[data-done] {
+  border-color: var(--navy);
+}
+.donate-progress li[aria-current] {
+  border-color: var(--orange);
+  color: var(--navy);
+  font-weight: 800;
+}
+.give-status {
+  margin-bottom: 1.4rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.give[data-state='closed'] :is(.donate-progress, .give-status) {
+  display: none;
+}
+.give:not([data-state='closed']) .give-closed {
+  display: none;
+}
+.give-closed > * + *,
+.give-sheet fieldset > * + *,
+#live-payment > * + * {
+  margin-top: 1.3rem;
+}
+.give-sheet :is(h2, legend) {
+  color: var(--navy);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.give-warning {
+  padding: 0.9rem 1.1rem;
+  border-left: 5px solid var(--orange);
+  background: var(--cream);
+  color: #3b2503;
+  font-weight: 600;
+}
+.presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.presets button {
+  min-height: 4.2rem;
+  border: 2px solid var(--grid);
+  border-radius: 10px;
+  color: var(--navy);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.presets button:hover {
+  border-color: var(--navy);
+}
+.presets button[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+.amount-box {
+  position: relative;
+}
+.amount-box input:not([type='range'], [type='radio'], [type='checkbox']) {
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding-right: 3rem;
+  appearance: textfield;
+}
+.amount-box input::-webkit-inner-spin-button {
+  display: none;
+}
+.amount-box i {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  font-style: normal;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.amount-words {
+  min-height: 1.6em;
+  color: var(--navy);
+  font-weight: 650;
+}
+.transfer {
+  display: grid;
+  grid-template-columns: 17rem 1fr;
+  gap: 1.8rem;
+  align-items: start;
+}
+.qr {
+  padding: 0.6rem;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+}
+.qr img {
+  width: 100%;
+  height: auto;
+}
+.qr:has(img[hidden]) {
+  display: none;
+}
+.transfer dl div {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.transfer dt {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.transfer dd {
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.transfer dd.big {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.transfer dd:has(code) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.transfer code {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.give[data-state='paid'] .give-status {
+  padding: 1rem 1.2rem;
+  border-left: 5px solid #3f9a55;
+  background: var(--leaf);
+  color: #16401b;
+}
+.give[data-state='paid'] .transfer {
+  grid-template-columns: 1fr;
+}
+.give[data-state='paid'] .transfer-help {
+  display: none;
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 3rem var(--gap);
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter) var(--band);
+}
+.contact h1 {
+  font-size: clamp(2.6rem, 6vw, 6.4rem);
+}
+.contact dl {
+  max-width: 38rem;
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+.contact dl div {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--grid);
+}
+.contact dt {
+  color: var(--navy);
+  font-weight: 700;
+}
+.contact-form,
+.auth-form {
+  display: grid;
+  gap: 1.15rem;
+  align-content: start;
+}
+.contact-form {
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  background: var(--sky);
+}
+.form-status {
+  font-weight: 600;
+  color: #16401b;
+}
+.form-status[data-error='true'] {
+  color: #a82c08;
+}
+.form-status:empty {
+  display: none;
+}
+
+/* Sign-in */
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  min-height: calc(100svh - var(--header));
+}
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(2.5rem, 5vw, 5rem) 0 0 var(--gutter);
+  background: var(--sky);
+  overflow: hidden;
+}
+.auth-side p {
+  max-width: 14ch;
+  color: var(--navy);
+  font-size: clamp(2rem, 4.2vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.auth-side img {
+  width: 108%;
+  max-width: none;
+  height: auto;
+}
+.auth-main {
+  display: grid;
+  align-content: center;
+  padding: clamp(2.5rem, 5vw, 5rem) var(--gutter);
+}
+.auth-form {
+  width: 100%;
+  max-width: 28rem;
+}
+.auth-form h1 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+.password {
+  position: relative;
+}
+.password input:not([type='range'], [type='radio'], [type='checkbox']) {
+  padding-right: 4.5rem;
+}
+.password button {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.2rem;
+  min-width: 3.4rem;
+  height: 2.75rem;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* Account */
+.preview-banner a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.preview-banner {
+  padding: 0.8rem var(--gutter);
+  background: var(--cream);
+  font-weight: 600;
+}
+.account {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--gap);
+  min-height: 34rem;
+  padding: clamp(2rem, 5vw, 5rem) var(--gutter) var(--band);
+}
+.account-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+.account-sidebar > * {
+  display: flex;
+  align-items: center;
+  min-height: 3.1rem;
+  padding-left: 1rem;
+  border-left: 5px solid var(--line);
+  color: var(--ink);
+  font-weight: 650;
+  text-align: left;
+  text-decoration: none;
+}
+.account-sidebar > :hover {
+  border-color: var(--grid);
+  color: var(--blue);
+}
+.account-sidebar [aria-current] {
+  border-color: var(--orange);
+  color: var(--navy);
+  font-weight: 800;
+}
+.account-content h1 {
+  margin-bottom: 2rem;
+  font-size: clamp(2.2rem, 4.4vw, 4.4rem);
+}
+.profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+}
+.avatar {
+  display: grid;
+  place-content: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+.profile dl div {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.2rem 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.profile dt {
+  color: var(--ink-2);
+}
+.profile dd {
+  color: var(--navy);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.saved-sheets details {
+  border-bottom: 1px solid var(--grid);
+}
+.saved-sheets summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 0;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.saved-sheets time {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.saved-sheets details p {
+  max-width: 44rem;
+  padding-bottom: 1rem;
+  white-space: pre-line;
+}
+
+/* Newton lesson and experiment standard */
+.newton,
+.document,
+main > .plain-head {
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter) clamp(2rem, 4vw, 4rem);
+}
+.newton,
+.document {
+  padding-bottom: var(--band);
+}
+.newton-row,
+.clause,
+.ds {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 1rem var(--gap);
+  padding: 2.2rem 0;
+  border-top: 2px solid var(--navy);
+}
+.newton-row h2,
+.clause h2,
+.ds > h2 {
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: var(--heading);
+}
+.newton-row h2 b {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-size: 1.3rem;
+  letter-spacing: 0;
+}
+.newton-row > div > * + * {
+  margin-top: 1.2rem;
+}
+.newton-row p,
+.clause > :is(p, ul, ol) {
+  max-width: 46rem;
+}
+.clause > :not(h2) {
+  grid-column: 2;
+}
+.clause ol {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.3rem;
+  list-style: decimal;
+}
+.clause ol::marker {
+  font-weight: 700;
+}
+.newton-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--gap);
+}
+.newton-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 9rem;
+  padding: 0 0.6rem 0.4rem;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 6.1rem / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc(100% / 24)) 0 6.1rem / 100% 0.7rem no-repeat,
+    var(--sky);
+}
+.newton-track i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+#newton-cart {
+  position: absolute;
+  left: 0;
+  top: calc(6.1rem - 3.45rem);
+  width: 7.5rem;
+}
+.newton-result {
+  color: var(--navy);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Design system */
+main > .ds {
+  margin: 0 var(--gutter);
+}
+main > .ds:last-child {
+  padding-bottom: var(--band);
+}
+.ds-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 42%), 1fr));
+  gap: 1.5rem 1rem;
+}
+.ds-colors button {
+  display: grid;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.ds-colors i {
+  height: 6rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--grid);
+}
+.ds-colors b {
+  color: var(--navy);
+}
+.ds-colors span {
+  color: var(--ink-2);
+}
+.ds-type > * + * {
+  margin-top: 1rem;
+}
+.ds-type p:not([class]) {
+  max-width: 44rem;
+}
+.ds-display {
+  color: var(--navy);
+  font-size: clamp(2.2rem, 5.6vw, 5.8rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.ds-display.thin {
+  margin-top: 0;
+  font-weight: 300;
+}
+.ds-number {
+  color: var(--navy);
+  font-size: clamp(1.3rem, 2.8vw, 2.6rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.ds-parts {
+  display: grid;
+  gap: 1.6rem;
+  max-width: 44rem;
+}
+.ds-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--navy);
+  color: #fff;
+}
+.lid-icon {
+  width: 5rem;
+}
+.lid-icon .warm {
+  stroke: #ffad42;
+}
+.library-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.library-tools [role='group'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.library-tools button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.library-tools button[aria-pressed='true'] {
+  background: var(--navy);
+  color: #fff;
+}
+.page-library {
+  columns: 2;
+  column-gap: var(--gap);
+}
+.page-library a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+  text-decoration: none;
+}
+.page-library small {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+@media (max-width: 899px) {
+  .plain-head,
+  .fund-path,
+  .fund-open,
+  .give,
+  .contact,
+  .auth,
+  .account,
+  .newton-row,
+  .clause,
+  .ds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clause > :not(h2) {
+    grid-column: 1;
+  }
+  .give,
+  .auth {
+    min-height: 0;
+  }
+  .give-text {
+    padding-block: 2.25rem;
+  }
+  .give-text > * + * {
+    margin-top: 1.1rem;
+  }
+  .give-text .ticks {
+    display: none;
+  }
+  .give-sheet {
+    padding: 2rem var(--gutter) 3.5rem;
+  }
+  .auth-side {
+    display: none;
+  }
+  .account {
+    gap: 1.8rem;
+  }
+  .account-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 1.4rem;
+  }
+  .account-sidebar > * {
+    min-height: 2.9rem;
+    padding: 0;
+    border-left: 0;
+    border-bottom: 4px solid transparent;
+  }
+  .fund-board {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    min-height: 0;
+    gap: 1.5rem 1rem;
+  }
+  .fund-hook figcaption {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .transfer {
+    grid-template-columns: 1fr;
+  }
+  .qr {
+    width: min(100%, 20rem);
+    margin: auto;
+  }
+  .donate-progress li {
+    font-size: 0.82rem;
+  }
+  .fund-path li {
+    grid-template-columns: 1fr;
+  }
+  .profile {
+    grid-template-columns: 1fr;
+  }
+  .profile dl div {
+    grid-template-columns: 1fr;
+  }
+  .newton-controls {
+    grid-template-columns: 1fr;
+  }
+  .page-library {
+    columns: 1;
+  }
+  .contact-form {
+    margin: 0 calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+  #newton-cart {
+    width: 5rem;
+    top: calc(6.1rem - 2.3rem);
+  }
+}
+@media (forced-colors: active) {
+  .hang button,
+  .nut-row i,
+  .story-ruler i,
+  .big-needle {
+    forced-color-adjust: none;
+  }
+}

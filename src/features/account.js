@@ -1,34 +1,53 @@
 import { authError } from '../lib/auth-core.js';
 import { $, $$ } from '../lib/dom.js';
-import { saveStorage } from '../lib/storage.js';
+import { lessons } from '../lab/lessons.js';
 import { auth, supabase } from '../lib/supabase.js';
 import { toast } from '../ui/toast.js';
 
 const params = new URLSearchParams(location.search);
 const money = (n) => new Intl.NumberFormat('vi-VN').format(n);
 
-function cell(row, value, tag = 'td') {
-  const el = document.createElement(tag);
-  el.textContent = value;
-  row.append(el);
-  return el;
-}
-function historyRows(rows) {
-  const body = $('#history-rows');
-  if (!body) return;
-  body.replaceChildren();
-  rows.forEach((item) => {
-    const tr = document.createElement('tr');
-    cell(tr, new Date(item.created_at).toLocaleString('vi-VN'));
-    cell(tr, item.title);
-    const td = cell(tr, '');
-    const a = document.createElement('a');
-    a.textContent = 'xem';
-    a.href = './simulation.html';
-    a.addEventListener('click', () => saveStorage('corelab-problem', item.prompt || item.title));
-    td.append(a);
-    body.append(tr);
+const when = (value) =>
+  new Date(value).toLocaleString('vi-VN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
   });
+
+function cell(row, value) {
+  row.insertCell().textContent = value;
+}
+function savedSheets(rows) {
+  const list = $('#history-rows');
+  if (!list) return;
+  list.replaceChildren(
+    ...rows.map((item) => {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      const name = document.createElement('span');
+      const time = document.createElement('time');
+      const text = document.createElement('p');
+      name.textContent = item.title;
+      time.dateTime = item.created_at;
+      time.textContent = when(item.created_at);
+      text.textContent = item.prompt || '';
+      summary.append(name, time);
+      details.append(summary, text);
+      // Sheets saved by the six experiments carry their number. Older entries were free-text prompts.
+      const lesson = lessons.find((entry) => item.title.startsWith(`Thí nghiệm ${entry.no}:`));
+      if (lesson) {
+        const link = document.createElement('a');
+        link.href = `./simulation.html?bai=${lesson.id}`;
+        link.textContent = 'Mở lại thí nghiệm';
+        const line = document.createElement('p');
+        line.append(link);
+        details.append(line);
+      }
+      return details;
+    }),
+  );
   $('#history-empty').hidden = rows.length > 0;
 }
 function transactionRows(rows) {
@@ -39,11 +58,11 @@ function transactionRows(rows) {
     return;
   }
   section.innerHTML =
-    '<div class="table-scroll" tabindex="0" role="region" aria-label="Bảng giao dịch, cuộn ngang được"><table class="data-table"><thead><tr><th>Thời gian</th><th>Mã phiếu</th><th>Số tiền</th><th>Trạng thái</th></tr></thead><tbody></tbody></table></div>';
+    '<div class="table-scroll" tabindex="0" role="region" aria-label="Khoản đóng góp, cuộn ngang được"><table><thead><tr><th>Thời gian</th><th>Mã phiếu</th><th>Số tiền</th><th>Trạng thái</th></tr></thead><tbody></tbody></table></div>';
   const body = section.querySelector('tbody');
   for (const item of rows) {
     const row = body.insertRow();
-    cell(row, new Date(item.created_at).toLocaleString('vi-VN'));
+    cell(row, when(item.created_at));
     cell(row, item.code);
     cell(row, money(item.amount) + ' ₫');
     cell(row, item.paid_at ? 'Đã xác nhận' : 'Chờ đối soát');
@@ -56,13 +75,16 @@ export async function initAccount() {
   if (params.get('preview') === '1') {
     $('.preview-banner').hidden = false;
     $$('.account-sidebar a').forEach((a) => (a.href += '?preview=1'));
-    const profile = { username: 'corelab-demo', full_name: 'Học sinh CoreLab', email: 'demo@example.com' };
+    const profile = { username: 'hocsinh_mau', full_name: 'Tài khoản mẫu', email: 'mau@example.com' };
     $$('[data-profile]').forEach((el) => (el.textContent = profile[el.dataset.profile]));
     transactionRows([]);
     if (page === 'history')
-      historyRows([
-        { created_at: '2026-11-19T19:00:00+07:00', title: 'Động lực học' },
-        { created_at: '2026-11-19T19:00:00+07:00', title: 'Chuyển động con lắc' },
+      savedSheets([
+        {
+          created_at: '2026-11-19T19:00:00+07:00',
+          title: 'Thí nghiệm 6: Định luật Hooke',
+          prompt: 'Phiếu mẫu, chỉ dùng để xem giao diện.',
+        },
       ]);
     return;
   }
@@ -110,7 +132,7 @@ export async function initAccount() {
         .order('created_at', { ascending: false })
         .limit(100);
       if (error) throw error;
-      historyRows(data || []);
+      savedSheets(data || []);
     }
   } catch (e) {
     toast(authError(e));

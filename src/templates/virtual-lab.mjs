@@ -1,13 +1,37 @@
-import { description, doc } from './components.js';
+import { doc, experiments, img } from './components.js';
 
 export const labPages = {};
 labPages['virtual-lab.html'] = doc(
-  'Virtual Lab',
+  'Phòng thí nghiệm ảo',
   'virtual-lab.html',
-  `<section class="project-page"><p class="story-kicker">Bài thực hành</p><h1>Virtual Lab</h1><div class="project-card"><h2>Định luật II Newton</h2><p>Dự đoán, chạy xe động lực và so sánh số liệu.</p><a class="button" href="./newton.html">Bắt đầu bài Newton</a> <a class="underline" href="./experiment-standard.html">Quy chuẩn thí nghiệm</a></div></section><section class="lab-start"><div class="lab-input-shell"><aside class="lab-history"><h2>LỊCH SỬ</h2><ol id="lab-recent">${Array.from({ length: 5 }, () => '<li><a href="./simulation.html">Đề bài 1</a></li>').join('')}</ol></aside><div class="lab-prompt"><form id="lab-prompt"><label class="sr-only" for="problem">Đề bài Vật lý</label><input class="input" id="problem" name="problem" placeholder="Nhập đề bài" required maxlength="2000"><button class="send-button" aria-label="Mở phòng thí nghiệm" type="submit">↑</button></form></div></div></section>`,
+  `<header class="lab-cover"><h1>Phòng <br>thí nghiệm <em>ảo</em></h1><div><p class="lead">Cùng bộ kit, cùng bảng đo, cùng phiếu số liệu với sổ tay. Bạn dự đoán, lắp, đo rồi tự rút ra kết luận.</p><p>Mỗi bài khoảng 15 đến 20 phút. Không cần tài khoản, phiếu được giữ trên trình duyệt của bạn.</p></div></header>
+ <ol class="lab-index">${experiments
+   .map(
+     (e, i) =>
+       `<li><a href="./simulation.html?bai=${e.id}"><span class="lab-index-image">${img(e.id, e.alt, '', i < 2 ? '' : 'loading="lazy"')}</span><span class="lab-index-no">${i + 1}</span><span class="lab-index-text"><b>${e.name}</b><strong>${e.hook}</strong><small>${e.book}, ${e.pages}</small><em data-progress="${e.id}" hidden></em></span></a></li>`,
+   )
+   .join('')}</ol>
+ <section class="lab-more" aria-labelledby="more-title"><h2 id="more-title">Ngoài sổ tay</h2><p><a href="./newton.html">Định luật II Newton</a>Thay đổi lực và khối lượng của xe động lực lí tưởng, 15 phút.</p><p><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a>Dành cho giáo viên và người muốn soạn thêm bài.</p></section>`,
 );
 labPages['simulation.html'] = doc(
-  'Phòng thí nghiệm',
+  'Thí nghiệm',
   'virtual-lab.html',
-  `<section class="lab-screen"><aside class="lab-parameters"><h1>BẢNG THÔNG SỐ</h1><label class="field" for="experiment-type"><span>CHỌN LOẠI</span><select id="experiment-type" class="input"><option value="pendulum">Con lắc đơn</option><option value="projectile">Chuyển động ném xiên</option></select></label>${Array.from({ length: 7 }, (_, i) => `<div class="parameter"><label for="parameter-${i}">CỘT THÔNG SỐ ${i + 1}</label><input id="parameter-${i}" type="range" min="0" max="100" value="70" data-parameter="${i}" aria-describedby="parameter-help-${i}"><div class="range-markers"><span>0</span><output for="parameter-${i}">70</output><span>100</span></div><p id="parameter-help-${i}" class="sr-only">${['Chiều dài dây con lắc hoặc vận tốc ném', 'Góc lệch ban đầu hoặc góc ném', 'Gia tốc trọng trường', 'Thông số dự phòng theo bản thiết kế', 'Thông số dự phòng theo bản thiết kế', 'Thông số dự phòng theo bản thiết kế', 'Thông số dự phòng theo bản thiết kế'][i]}</p></div>`).join('')}</aside><section class="lab-stage" data-running="false"><h2>MÀN HÌNH</h2><canvas id="physics-canvas" width="900" height="650" aria-label="Mô phỏng con lắc hoặc ném xiên"></canvas><div class="simulation-controls"><button class="button" id="simulation-play">Chạy thí nghiệm</button><button class="button button-soft" id="simulation-reset">Đặt lại</button></div></section><aside class="lab-chat"><p id="lab-question">${description}</p><form id="lab-edit"><label class="sr-only" for="lab-edit-input">Nhập chỉnh sửa</label><input id="lab-edit-input" class="input" name="edit" placeholder="Nhập chỉnh sửa" required maxlength="2000"><button class="send-button" aria-label="Cập nhật đề bài">↑</button></form></aside><section class="lab-explanation"><h2>GIẢI BÀI &amp; GIẢI THÍCH</h2><p id="physics-explanation">${description}</p><p id="physics-metrics" aria-live="polite" class="mt-4 text-sm"></p><p class="mt-4 text-xs text-slate">Mô phỏng minh họa bằng mô hình Vật lý lý tưởng. Đề bài được lưu để bạn tự thực hành; tính năng giải bài bằng AI chưa được kết nối.</p></section></section>`,
+  `<section class="lab" id="lab" data-flat="true">
+  <header class="lab-banner"><span class="lab-number" data-lab="number">6</span><div><h1 data-lab="title">Thí nghiệm</h1><p data-lab="meta">SGK Vật lí 10</p></div><label class="lab-picker"><span>Đổi bài</span><select data-lab="picker"></select></label></header>
+  <nav aria-label="Các bước thí nghiệm" class="lab-steps"><ol data-lab="steps"></ol></nav>
+  <div class="lab-desk">
+   <div class="lab-scene"><div class="stage" data-lab="stage" data-labels="true"></div><div class="lab-sketch" data-lab="sketch"></div>
+    <div class="lab-views"><div data-lab="views" role="group" aria-label="Góc nhìn"><button type="button" data-view="angle" aria-pressed="true">Nghiêng</button><button type="button" data-view="front" aria-pressed="false">Chính diện</button><button type="button" data-view="near" aria-pressed="false">Gần</button><button type="button" data-lab="labels" aria-pressed="true">Chú thích</button></div><button type="button" data-lab="mode" aria-pressed="false">Hình sổ tay</button></div>
+   </div>
+   <div class="lab-panel" data-lab="panel"><p>Đang mở bài thí nghiệm…</p><noscript><p>Hãy bật JavaScript để làm thí nghiệm. Nội dung từng bài có trong sổ tay CoreLab.</p></noscript></div>
+  </div>
+  <section class="lab-sheet" aria-labelledby="sheet-title"><div class="lab-sheet-head"><h2 id="sheet-title" data-lab="sheet-name">Phiếu số liệu</h2><div><button type="button" class="button button-small button-quiet" data-lab="csv" disabled>Tải CSV</button><button type="button" class="button button-small button-quiet" data-lab="clear" disabled>Làm mới phiếu</button></div></div>
+   <div class="table-scroll" tabindex="0" role="region" aria-label="Phiếu số liệu, cuộn ngang được"><table data-lab="table"></table></div>
+   <p class="fine" data-lab="empty">Phiếu đang trống. Số liệu bạn ghi ở bước Đo đạc sẽ nằm ở đây.</p>
+   <p class="fine">Số liệu lấy từ mô phỏng. <span data-lab="model"></span> Số đo trên hộp kit thật sẽ khác đôi chút.</p>
+  </section>
+  <p class="sr-only" data-lab="live" aria-live="polite"></p>
+  <dialog data-lab="confirm" class="confirm" aria-labelledby="confirm-title"><form method="dialog"><h2 id="confirm-title">Xóa hết số liệu của bài này?</h2><p>Dự đoán, các lượt đo và nhận xét trên trình duyệt này sẽ mất. Phiếu đã lưu vào tài khoản vẫn còn.</p><div class="actions"><button class="button" value="no">Giữ lại</button><button class="button button-quiet" value="yes">Xóa và làm lại</button></div></form></dialog>
+ </section>`,
+  'class="lab-page"',
 );

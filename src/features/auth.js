@@ -56,7 +56,7 @@ async function callback() {
     if (user) {
       const a = $('.auth-form .button');
       a.href = './account.html';
-      a.textContent = 'Vào tài khoản →';
+      a.textContent = 'Vào tài khoản';
     }
   } catch (e) {
     element.textContent = authError(e);

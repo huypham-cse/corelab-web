@@ -1,21 +1,15 @@
-const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+// Donation checkout: amount, donor details, VietQR, then confirmation from the bank reconciliation.
+import { validate } from '../ui/forms.js';
+
+const currency = (n) => new Intl.NumberFormat('vi-VN').format(n) + ' ₫';
 
 export async function initLiveDonations(supabase) {
   const get = (id) => document.getElementById(id);
-  const total = get('campaign-total');
-  if (!supabase) {
-    if (total) total.textContent = 'Chưa kết nối nguồn dữ liệu của quỹ.';
-    const status = get('live-donation-status');
-    if (status) status.textContent = 'Kênh đóng góp hiện chưa sẵn sàng.';
-    return;
-  }
-  if (total) {
-    const { data, error } = await supabase.rpc('corelab_fund_total').single();
-    total.textContent = error
-      ? 'Chưa tải được tiến độ. Vui lòng thử lại sau.'
-      : currency.format(data.total) + ' đã xác nhận · ' + data.count + ' lượt đóng góp';
-  }
-  if (!get('live-donation')) return;
+  const root = get('live-donation');
+  if (!root) return;
+  // checking, closed, open, pay or paid. The stylesheet shows the matching parts.
+  const setState = (name) => (root.dataset.state = name);
+  if (!supabase) return setState('closed');
   const form = get('live-donation-form');
   const note = get('live-donation-status');
   const amount = get('live-donation-amount');
@@ -25,6 +19,8 @@ export async function initLiveDonations(supabase) {
   const checkButton = get('live-payment-check');
   const copyButton = get('live-payment-copy');
   const qr = get('live-payment-qr');
+  // The transfer details below the code are enough on their own when the image service is down.
+  qr.addEventListener('error', () => (qr.hidden = true));
   let id = sessionStorage.getItem('corelab-receipt') || crypto.randomUUID();
   let timer;
   let current;
@@ -34,6 +30,7 @@ export async function initLiveDonations(supabase) {
       section.hidden = section.disabled = Number(section.dataset.donateSection) !== number;
     });
     document.querySelectorAll('.donate-progress li').forEach((item, index) => {
+      item.toggleAttribute('data-done', index + 1 < number);
       if (index + 1 === number) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
     });
@@ -48,18 +45,21 @@ export async function initLiveDonations(supabase) {
     form.hidden = true;
     payment.hidden = false;
     step(data.paid_at ? 4 : 3);
-    heading.textContent = data.paid_at ? 'Đã nhận khoản đóng góp' : 'Chuyển khoản qua VietQR';
+    setState(data.paid_at ? 'paid' : 'pay');
+    heading.textContent = data.paid_at ? 'Đã nhận khoản đóng góp' : 'Quét mã để chuyển khoản';
     note.textContent = data.paid_at
-      ? 'Casso đã xác nhận giao dịch. Cảm ơn bạn đã đồng hành cùng CoreLab.'
-      : 'Đang chờ giao dịch khớp từ ngân hàng.';
+      ? 'Ngân hàng đã báo có. Cảm ơn bạn đã góp cho bộ kit CoreLab.'
+      : 'Đang chờ ngân hàng báo có. Trang tự kiểm tra lại sau mỗi 12 giây.';
     get('live-bank-name').textContent = data.bank.name;
     get('live-bank-account').textContent = data.bank.account;
-    get('live-pay-amount').textContent = currency.format(data.amount);
+    get('live-pay-amount').textContent = currency(data.amount);
     get('live-pay-code').textContent = data.code;
     const params = new URLSearchParams({ amount: String(data.amount), addInfo: data.code });
-    if (!data.paid_at && !qr.getAttribute('src'))
+    const first = !qr.getAttribute('src');
+    if (!data.paid_at && first)
       qr.src = 'https://img.vietqr.io/image/' + data.bank.bin + '-' + data.bank.account + '-compact2.png?' + params;
-    qr.hidden = checkButton.hidden = copyButton.hidden = Boolean(data.paid_at);
+    if (data.paid_at || first) qr.hidden = Boolean(data.paid_at);
+    checkButton.hidden = copyButton.hidden = Boolean(data.paid_at);
     if (data.paid_at) clearTimeout(timer);
   }
   async function poll() {
@@ -77,22 +77,34 @@ export async function initLiveDonations(supabase) {
   try {
     const data = await request({ action: 'ready' });
     if (!data.enabled) {
-      note.textContent = 'Quỹ chưa mở nhận chuyển khoản.';
+      setState('closed');
       return;
     }
   } catch {
-    note.textContent = 'Kênh đóng góp hiện chưa sẵn sàng. Vui lòng quay lại sau.';
+    // An unconfigured service and a network failure look the same from the browser, so the text claims neither.
+    get('live-closed-title').textContent = 'Kênh đóng góp chưa sẵn sàng';
+    get('live-closed-text').textContent =
+      'Trang chưa kết nối được với kênh đóng góp. Bạn có thể tải lại trang sau ít phút, hoặc giúp bằng những cách này:';
+    setState('closed');
     return;
   }
+  setState('open');
   form.hidden = false;
   note.hidden = true;
-  form.querySelectorAll('[data-preset]').forEach((button) =>
+  const presets = [...form.querySelectorAll('[data-preset]')];
+  const describe = () => {
+    presets.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.preset === amount.value)));
+    get('live-amount-text').textContent = amount.validity.valid ? `Bạn góp ${currency(Number(amount.value))}` : '';
+  };
+  amount.addEventListener('input', describe);
+  presets.forEach((button) =>
     button.addEventListener('click', () => {
       amount.value = button.dataset.preset;
+      amount.dispatchEvent(new Event('input', { bubbles: true }));
     }),
   );
   get('live-donation-next').addEventListener('click', () => {
-    if (!amount.reportValidity()) return;
+    if (!validate(form.querySelector('[data-donate-section="1"]'))) return;
     step(2);
     get('live-donation-name').focus();
   });
@@ -103,7 +115,7 @@ export async function initLiveDonations(supabase) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (form.querySelector('[data-donate-section="2"]').disabled) return get('live-donation-next').click();
-    if (!amount.validity.valid || submit.disabled) return;
+    if (submit.disabled || !amount.validity.valid || !validate(form)) return;
     submit.disabled = true;
     const body = {
       action: 'create',
@@ -146,6 +158,8 @@ export async function initLiveDonations(supabase) {
     sessionStorage.removeItem('corelab-receipt');
     qr.removeAttribute('src');
     form.reset();
+    describe();
+    setState('open');
     step(1);
     payment.hidden = note.hidden = true;
     form.hidden = false;

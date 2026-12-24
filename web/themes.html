@@ -3,324 +3,297 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0B1F5C" />
-    <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Thư viện theme | CoreLab</title>
+    <meta name="theme-color" content="#0b2c7d" />
+    <meta
+      name="description"
+      content="CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa Vật lí."
+    />
+    <title>Hệ thống thiết kế | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
-      <div class="nav-inner">
-        <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
-          ><img src="./assets/web/logo.webp" width="707" height="353" alt="CoreLab" class="" /></a
-        ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
-        <nav id="main-nav" aria-label="Điều hướng chính">
-          <a href="./index.html"
-            ><img src="./assets/web/home.webp" width="509" height="491" alt="" class="" /><span>Trang chủ</span></a
-          ><a href="./virtual-lab.html"
-            ><img src="./assets/web/lab.webp" width="500" height="500" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html"
-            ><img src="./assets/web/bank.webp" width="500" height="500" alt="" class="" /><span>Quỹ CoreLab</span></a
-          ><a href="./contact.html"
-            ><img src="./assets/web/phone.webp" width="500" height="500" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./themes.html" aria-current="page"
-            ><img src="./assets/web/code.webp" width="481" height="519" alt="" class="" /><span>Thư viện UI</span></a
-          ><a href="./account.html"
-            ><img src="./assets/web/settings.webp" width="324" height="324" alt="" class="" /><span>Tài khoản</span></a
-          >
-        </nav>
-      </div>
+      <a class="brand" href="./index.html" aria-label="CoreLab, trang chủ"
+        ><img src="./assets/web/emblem.webp" width="160" height="160" alt="" /><span>CoreLab</span></a
+      ><button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">
+        <i></i><i></i>
+      </button>
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Bộ kit</a><a href="./virtual-lab.html">Phòng thí nghiệm ảo</a
+        ><a href="./fund.html">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a><a href="./account.html">Tài khoản</a
+        ><a class="nav-give" href="./donate.html">Ủng hộ</a>
+      </nav>
     </header>
     <main id="main">
-      <div class="theme-page">
-        <header class="theme-header">
-          <div>
-            <p class="eyebrow">CORELAB DESIGN LIBRARY · 01</p>
-            <h1>Khoa học có<br />màu sắc riêng.</h1>
-            <p>
-              Thư viện giao diện cho hành trình thực nghiệm. Khám phá theme, bảng màu và những thành phần tạo nên
-              CoreLab.
-            </p>
+      <header class="plain-head">
+        <h1>Hệ thống <br />thiết kế</h1>
+        <p class="lead">
+          Màu, chữ và chi tiết của trang này lấy từ sổ tay thí nghiệm bản 3 và mô hình 3D hộp kit. Khi làm trang mới,
+          bắt đầu từ đây.
+        </p>
+      </header>
+      <section class="ds" aria-labelledby="ds-color">
+        <h2 id="ds-color">Màu</h2>
+        <div class="ds-colors">
+          <button type="button" data-copy="#0b2c7d" aria-label="Sao chép mã màu #0b2c7d, Navy bìa hộp">
+            <i style="background: #0b2c7d"></i><b>Navy bìa hộp</b><code>#0b2c7d</code
+            ><span>Tiêu đề, nút chính, dải bìa</span></button
+          ><button type="button" data-copy="#14284b" aria-label="Sao chép mã màu #14284b, Mực">
+            <i style="background: #14284b"></i><b>Mực</b><code>#14284b</code
+            ><span>Chữ thường, đường kĩ thuật</span></button
+          ><button type="button" data-copy="#1e5aa8" aria-label="Sao chép mã màu #1e5aa8, Xanh nắp chai">
+            <i style="background: #1e5aa8"></i><b>Xanh nắp chai</b><code>#1e5aa8</code
+            ><span>Liên kết, đường đo</span></button
+          ><button type="button" data-copy="#e8751a" aria-label="Sao chép mã màu #e8751a, Cam số bước">
+            <i style="background: #e8751a"></i><b>Cam số bước</b><code>#e8751a</code
+            ><span>Vạch đầu mục, số bước</span></button
+          ><button type="button" data-copy="#c8380f" aria-label="Sao chép mã màu #c8380f, Đỏ vạch đọc">
+            <i style="background: #c8380f"></i><b>Đỏ vạch đọc</b><code>#c8380f</code
+            ><span>Vạch Xuất phát, chỗ cần chú ý</span></button
+          ><button type="button" data-copy="#ffc845" aria-label="Sao chép mã màu #ffc845, Vàng nhãn">
+            <i style="background: #ffc845"></i><b>Vàng nhãn</b><code>#ffc845</code
+            ><span>Nút ủng hộ, nhãn trên nền navy</span></button
+          ><button type="button" data-copy="#d8b283" aria-label="Sao chép mã màu #d8b283, Bìa carton">
+            <i style="background: #d8b283"></i><b>Bìa carton</b><code>#d8b283</code
+            ><span>Vật liệu hộp, không dùng làm nền chữ</span></button
+          ><button type="button" data-copy="#c3d2e6" aria-label="Sao chép mã màu #c3d2e6, Xanh lưới">
+            <i style="background: #c3d2e6"></i><b>Xanh lưới</b><code>#c3d2e6</code><span>Lưới 1 × 1 cm</span></button
+          ><button type="button" data-copy="#eaf2fb" aria-label="Sao chép mã màu #eaf2fb, Nền trời">
+            <i style="background: #eaf2fb"></i><b>Nền trời</b><code>#eaf2fb</code
+            ><span>Nền hình, đầu bảng</span></button
+          ><button type="button" data-copy="#fff6e5" aria-label="Sao chép mã màu #fff6e5, Kem câu hỏi">
+            <i style="background: #fff6e5"></i><b>Kem câu hỏi</b><code>#fff6e5</code><span>Vấn đề, lưu ý</span></button
+          ><button type="button" data-copy="#f1f7ec" aria-label="Sao chép mã màu #f1f7ec, Xanh lá lý thuyết">
+            <i style="background: #f1f7ec"></i><b>Xanh lá lý thuyết</b><code>#f1f7ec</code
+            ><span>Lý thuyết, trạng thái đúng</span>
+          </button>
+        </div>
+      </section>
+      <section class="ds" aria-labelledby="ds-type">
+        <h2 id="ds-type">Chữ</h2>
+        <div class="ds-type">
+          <p class="ds-display">Ổn định, chuyển động, va chạm</p>
+          <p class="ds-display thin">Đo đến nửa milimét</p>
+          <p>
+            Montserrat cho mọi thứ, như sổ tay. Tiêu đề lớn đậm 800, câu nhấn dùng nét mảnh 300 để đối lập. Chữ thường
+            17 px, dòng không quá 65 ký tự.
+          </p>
+          <p class="ds-number">7,60 cm · 0,039 N · 1.250.000 ₫</p>
+          <p>
+            Số đo dùng chữ số đều cột, dấu phẩy thập phân, đơn vị cách một khoảng trắng. Kí hiệu α, Δ, π lấy từ Manrope.
+          </p>
+        </div>
+      </section>
+      <section class="ds" aria-labelledby="ds-parts">
+        <h2 id="ds-parts">Thành phần</h2>
+        <div class="ds-parts">
+          <div class="actions">
+            <button class="button" type="button" data-demo-toast>Nút chính</button
+            ><button class="button button-quiet" type="button" data-demo-toast>Nút phụ</button
+            ><button class="button button-warm" type="button" data-demo-toast>Nút ủng hộ</button
+            ><button class="button" type="button" disabled>Chưa dùng được</button>
           </div>
-          <a class="button button-quiet" href="./index.html">Xem website ↗</a>
-        </header>
-        <section class="theme-section">
-          <h2>Chọn không gian của bạn</h2>
-          <div class="theme-grid">
-            <article class="theme-card" data-theme-card="original">
-              <div class="theme-card-image">
-                <img
-                  src="./assets/web/hero.webp"
-                  width="960"
-                  height="537"
-                  alt="CoreLab Original"
-                  class=""
-                  loading="lazy"
-                /><span>Nguyên bản</span>
-              </div>
-              <div class="theme-card-content">
-                <h3>CoreLab Original</h3>
-                <p>Xanh navy, trắng và sắc xanh của sự khám phá.</p>
-                <div class="theme-swatches">
-                  <i style="--swatch: #0b1f5c" role="img" aria-label="#0B1F5C"></i
-                  ><i style="--swatch: #2563eb" role="img" aria-label="#2563EB"></i
-                  ><i style="--swatch: #dce6f8" role="img" aria-label="#DCE6F8"></i
-                  ><i style="--swatch: #f1f6ff" role="img" aria-label="#F1F6FF"></i>
-                </div>
-                <button class="button" data-apply-theme="original">Áp dụng theme</button>
-              </div>
-            </article>
-            <article class="theme-card" data-theme-card="midnight">
-              <div class="theme-card-image">
-                <img
-                  src="./assets/web/room.webp"
-                  width="1280"
-                  height="956"
-                  alt="Ocean Lab"
-                  class=""
-                  loading="lazy"
-                /><span>Biến thể</span>
-              </div>
-              <div class="theme-card-content">
-                <h3>Ocean Lab</h3>
-                <p>Một không gian xanh đại dương, tập trung vào sự tĩnh lặng và chiều sâu.</p>
-                <div class="theme-swatches">
-                  <i style="--swatch: #14213d" role="img" aria-label="#14213D"></i
-                  ><i style="--swatch: #0891b2" role="img" aria-label="#0891B2"></i
-                  ><i style="--swatch: #d5edf4" role="img" aria-label="#D5EDF4"></i
-                  ><i style="--swatch: #eef8fb" role="img" aria-label="#EEF8FB"></i>
-                </div>
-                <button class="button" data-apply-theme="midnight">Áp dụng theme</button>
-              </div>
-            </article>
-            <article class="theme-card" data-theme-card="warm">
-              <div class="theme-card-image">
-                <img
-                  src="./assets/web/kit.webp"
-                  width="1280"
-                  height="714"
-                  alt="Paper & Copper"
-                  class=""
-                  loading="lazy"
-                /><span>Biến thể</span>
-              </div>
-              <div class="theme-card-content">
-                <h3>Paper & Copper</h3>
-                <p>Màu giấy và đồng ấm áp, lấy cảm hứng từ sổ tay thực nghiệm.</p>
-                <div class="theme-swatches">
-                  <i style="--swatch: #483629" role="img" aria-label="#483629"></i
-                  ><i style="--swatch: #b85c2b" role="img" aria-label="#B85C2B"></i
-                  ><i style="--swatch: #f0e2cf" role="img" aria-label="#F0E2CF"></i
-                  ><i style="--swatch: #fcf8f1" role="img" aria-label="#FCF8F1"></i>
-                </div>
-                <button class="button" data-apply-theme="warm">Áp dụng theme</button>
-              </div>
-            </article>
-          </div>
-          <p class="mt-4 text-sm" id="theme-status" role="status">Theme gốc được chọn mặc định.</p>
-        </section>
-        <section class="theme-section">
-          <h2>Bảng màu gốc</h2>
-          <div class="color-grid">
-            <article class="color-chip">
-              <button style="--swatch: #0b1f5c; --ink: white" data-copy="#0B1F5C" aria-label="Sao chép mã màu #0B1F5C">
-                ⧉
-              </button>
-              <p>Navy<code>#0B1F5C</code></p>
-            </article>
-            <article class="color-chip">
-              <button style="--swatch: #2563eb; --ink: white" data-copy="#2563EB" aria-label="Sao chép mã màu #2563EB">
-                ⧉
-              </button>
-              <p>Primary<code>#2563EB</code></p>
-            </article>
-            <article class="color-chip">
-              <button
-                style="--swatch: #dce6f8; --ink: #0b1f5c"
-                data-copy="#DCE6F8"
-                aria-label="Sao chép mã màu #DCE6F8"
-              >
-                ⧉
-              </button>
-              <p>Soft<code>#DCE6F8</code></p>
-            </article>
-            <article class="color-chip">
-              <button
-                style="--swatch: #f1f6ff; --ink: #0b1f5c"
-                data-copy="#F1F6FF"
-                aria-label="Sao chép mã màu #F1F6FF"
-              >
-                ⧉
-              </button>
-              <p>Surface<code>#F1F6FF</code></p>
-            </article>
-            <article class="color-chip">
-              <button style="--swatch: #334066; --ink: white" data-copy="#334066" aria-label="Sao chép mã màu #334066">
-                ⧉
-              </button>
-              <p>Slate<code>#334066</code></p>
-            </article>
-          </div>
-        </section>
-        <section class="theme-section">
-          <h2>Chữ &amp; thành phần giao diện</h2>
-          <div class="component-grid">
-            <article class="component-panel">
-              <h3>01 / Typography</h3>
-              <p class="type-large">Montserrat<br />Aa Bb Cc 0123</p>
-              <p class="type-body">Be Vietnam Pro — Khoa học bắt đầu từ những câu hỏi. Học đi đôi với hành.</p>
-            </article>
-            <article class="component-panel">
-              <h3>02 / Buttons &amp; States</h3>
-              <div class="flex flex-wrap gap-3">
-                <button class="button" data-demo-toast>Bắt đầu khám phá ↗</button
-                ><button class="button button-soft" data-demo-toast>Tìm hiểu thêm</button
-                ><button class="button button-quiet" data-demo-toast>Quay lại</button
-                ><button class="button" disabled>Đang xử lý…</button>
-              </div>
-              <div
-                class="progress mt-8"
-                role="progressbar"
-                aria-label="Tiến độ mẫu"
-                aria-valuenow="50"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-                <span></span>
-              </div>
-            </article>
-            <article class="component-panel">
-              <h3>03 / Form</h3>
-              <label class="field" for="theme-email"
-                ><span>Email</span
-                ><input id="theme-email" name="theme-email" type="email" placeholder="ban@example.com" /></label
-              ><label class="checkbox mt-5"><input type="checkbox" checked />Nhận tin từ cộng đồng CoreLab</label>
-            </article>
-            <article class="component-panel">
-              <h3>04 / Card</h3>
-              <article class="stat-card bg-surface border border-soft">
-                <img src="./assets/web/hand.webp" width="500" height="500" alt="" class="" /><strong>100</strong>
-                <h3>Bộ kit đã được trao tận tay</h3>
-                <p>Bộ kit thực nghiệm từ đồ tái chế và quyên góp</p>
-              </article>
-            </article>
-          </div>
-        </section>
-        <section class="theme-section" id="screens">
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <h2 class="text-2xl font-bold">Thư viện các trang</h2>
-            <div class="theme-toolbar" role="group" aria-label="Lọc trang">
-              <button data-filter="all" aria-pressed="true">Tất cả</button
-              ><button data-filter="website" aria-pressed="false">Website</button
-              ><button data-filter="lab" aria-pressed="false">Virtual Lab</button
-              ><button data-filter="account" aria-pressed="false">Tài khoản</button
-              ><button data-filter="fund" aria-pressed="false">Đóng góp</button
-              ><button data-filter="auth" aria-pressed="false">Xác thực</button>
+          <label class="field" for="ds-email"
+            ><span>Email</span><input id="ds-email" name="ds-email" type="email" autocomplete="off"
+          /></label>
+          <div class="control slide">
+            <label for="ds-range"><span class="control-label">Thanh trượt là một cây thước</span></label>
+            <div class="ruler-input" style="--ticks: 20">
+              <input id="ds-range" type="range" min="0" max="10" step="0.5" value="4" />
             </div>
           </div>
-          <label class="sr-only" for="library-search">Tìm trang</label
-          ><input
-            class="input library-filter"
-            id="library-search"
-            type="search"
-            placeholder="Tìm trang trong thư viện…"
-          />
-          <div class="page-library">
-            <a href="./newton.html" data-category="lab"
-              ><span><b>Thí nghiệm Newton</b><small>Lực, khối lượng và gia tốc</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./experiment-standard.html" data-category="lab"
-              ><span><b>Quy chuẩn thí nghiệm</b><small>Biên soạn và kiểm định</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./index.html" data-category="website"
-              ><span><b>Trang chủ</b><small>Trang giới thiệu dự án</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./virtual-lab.html" data-category="lab"
-              ><span><b>Virtual Lab</b><small>Nhập đề bài & lịch sử</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./simulation.html" data-category="lab"
-              ><span><b>Phòng thí nghiệm</b><small>Thông số & mô phỏng</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./fund.html" data-category="website"
-              ><span><b>Quỹ CoreLab</b><small>Bảng sao kê gây quỹ</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./contact.html" data-category="website"
-              ><span><b>Liên hệ</b><small>Thông tin & biểu mẫu</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./account.html?preview=1" data-category="account"
-              ><span><b>Thông tin tài khoản</b><small>Xem giao diện</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./transactions.html?preview=1" data-category="account"
-              ><span><b>Giao dịch</b><small>Xem giao diện</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./history.html?preview=1" data-category="account"
-              ><span><b>Lịch sử học tập</b><small>Xem giao diện</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./donate.html" data-category="fund"
-              ><span><b>Đóng góp · Số tiền</b><small>Bước 1 / 4</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./donate-information.html" data-category="fund"
-              ><span><b>Đóng góp · Thông tin</b><small>Bước 2 / 4</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./donate-payment.html" data-category="fund"
-              ><span><b>Đóng góp · Thanh toán</b><small>Bước 3 / 4</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./donate-confirm.html" data-category="fund"
-              ><span><b>Đóng góp · Xác nhận</b><small>Bước 4 / 4</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./login.html" data-category="auth"
-              ><span><b>Đăng nhập</b><small>Supabase Auth</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./register.html" data-category="auth"
-              ><span><b>Đăng ký</b><small>Supabase Auth</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./forgot-password.html" data-category="auth"
-              ><span><b>Quên mật khẩu</b><small>Khôi phục qua email</small></span
-              ><span aria-hidden="true">↗</span></a
-            ><a href="./reset-password.html" data-category="auth"
-              ><span><b>Đặt lại mật khẩu</b><small>Đổi mật khẩu an toàn</small></span
-              ><span aria-hidden="true">↗</span></a
+          <p class="lab-status" data-good="true">Trạng thái đúng: thước đã nằm ngang.</p>
+          <p class="lab-warning">Trạng thái cần sửa: phiếu chưa có số liệu.</p>
+          <div class="ds-icons">
+            <svg
+              class="lid-icon"
+              viewBox="0 0 64 48"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             >
+              <circle cx="32" cy="5" r="2.5" />
+              <path d="M32 8v9M8 17h48v9H8zM18 26v-4M26 26v-4M40 26v-4" />
+              <g class="warm">
+                <circle cx="20" cy="34" r="4" />
+                <circle cx="20" cy="42" r="4" />
+                <circle cx="48" cy="34" r="4" />
+              </g></svg
+            ><svg
+              class="lid-icon"
+              viewBox="0 0 64 48"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M32 44L12 20M32 44L52 20M12 28v-8h8M52 28v-8h-8" />
+              <path d="M12 20L32 6L52 20" stroke-dasharray="4 5" />
+              <g class="warm"><path d="M32 44V10M26 16l6-7l6 7" /></g></svg
+            ><svg
+              class="lid-icon"
+              viewBox="0 0 64 48"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 8v34h50z" />
+              <g class="warm">
+                <path d="M22 8l18 10l-5 9l-18-10z" />
+                <circle cx="20" cy="20" r="2.6" />
+                <circle cx="32" cy="27" r="2.6" />
+              </g></svg
+            ><svg
+              class="lid-icon"
+              viewBox="0 0 64 48"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 42h56M6 24h18v11H6zM32 4v8M22 7l4 7M42 7l-4 7" />
+              <circle cx="11" cy="38" r="3" />
+              <circle cx="20" cy="38" r="3" />
+              <g class="warm">
+                <path d="M40 24h18v11H40z" />
+                <circle cx="45" cy="38" r="3" />
+                <circle cx="54" cy="38" r="3" />
+              </g></svg
+            ><svg
+              class="lid-icon"
+              viewBox="0 0 64 48"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <ellipse cx="30" cy="24" rx="26" ry="17" stroke-dasharray="5 5" />
+              <circle cx="28" cy="24" r="3" fill="currentColor" />
+              <path d="M31 24h17" />
+              <g class="warm"><path d="M49 16h11v16H49z" /></g></svg
+            ><svg
+              class="lid-icon"
+              viewBox="0 0 64 48"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 4h40M50 10v34M50 10h-6M50 21h-6M50 32h-6M50 44h-6" />
+              <circle cx="30" cy="36" r="4" />
+              <circle cx="30" cy="44" r="3.4" />
+              <g class="warm"><path d="M30 4c-6 9-6 18 0 27c6-9 6-18 0-27" /></g>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section class="ds" aria-labelledby="screens">
+        <h2 id="screens">Các trang</h2>
+        <div>
+          <div class="library-tools">
+            <label class="field" for="library-search"
+              ><span>Tìm trang</span><input id="library-search" type="search"
+            /></label>
+            <div role="group" aria-label="Lọc trang">
+              <button type="button" data-filter="all" aria-pressed="true">Tất cả</button
+              ><button type="button" data-filter="website" aria-pressed="false">Dự án</button
+              ><button type="button" data-filter="lab" aria-pressed="false">Thí nghiệm</button
+              ><button type="button" data-filter="account" aria-pressed="false">Tài khoản</button>
+            </div>
+          </div>
+          <div class="page-library">
+            <a href="./index.html" data-category="website"><b>Bộ kit</b><small>Trang chủ</small></a
+            ><a href="./fund.html" data-category="website"><b>Quỹ bộ kit</b><small>Số liệu đối soát</small></a
+            ><a href="./contact.html" data-category="website"><b>Liên hệ</b><small>Biểu mẫu</small></a
+            ><a href="./virtual-lab.html" data-category="lab"
+              ><b>Phòng thí nghiệm ảo</b><small>Mục lục sáu bài</small></a
+            ><a href="./simulation.html?bai=moment-luc" data-category="lab"><b>Moment lực</b><small>Bài 21</small></a
+            ><a href="./simulation.html?bai=tong-hop-luc" data-category="lab"
+              ><b>Tổng hợp lực</b><small>Bài 22</small></a
+            ><a href="./simulation.html?bai=bao-toan-co-nang" data-category="lab"
+              ><b>Bảo toàn cơ năng</b><small>Bài 26</small></a
+            ><a href="./simulation.html?bai=va-cham" data-category="lab"
+              ><b>Va chạm mềm và đàn hồi</b><small>Bài 29, 30</small></a
+            ><a href="./simulation.html?bai=luc-huong-tam" data-category="lab"
+              ><b>Lực hướng tâm</b><small>Bài 32</small></a
+            ><a href="./simulation.html?bai=dinh-luat-hooke" data-category="lab"
+              ><b>Định luật Hooke</b><small>Bài 33</small></a
+            ><a href="./newton.html" data-category="lab"><b>Định luật II Newton</b><small>Bài mở rộng</small></a
+            ><a href="./experiment-standard.html" data-category="lab"
+              ><b>Quy chuẩn thí nghiệm</b><small>Soạn và duyệt bài</small></a
+            ><a href="./donate.html" data-category="website"><b>Ủng hộ bộ kit</b><small>Bốn bước</small></a
+            ><a href="./account.html?preview=1" data-category="account"><b>Hồ sơ</b><small>Dữ liệu mẫu</small></a
+            ><a href="./history.html?preview=1" data-category="account"><b>Phiếu đã lưu</b><small>Dữ liệu mẫu</small></a
+            ><a href="./transactions.html?preview=1" data-category="account"
+              ><b>Khoản đóng góp</b><small>Dữ liệu mẫu</small></a
+            ><a href="./login.html" data-category="account"><b>Đăng nhập</b><small></small></a
+            ><a href="./register.html" data-category="account"><b>Đăng ký</b><small></small></a
+            ><a href="./forgot-password.html" data-category="account"><b>Quên mật khẩu</b><small></small></a
+            ><a href="./reset-password.html" data-category="account"><b>Đặt lại mật khẩu</b><small></small></a>
           </div>
           <p id="library-empty" class="empty-state" hidden>Không tìm thấy trang phù hợp.</p>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-grid">
-        <section class="footer-brand">
-          <a href="./index.html" class="footer-logo"
-            ><img src="./assets/web/white.webp" width="1254" height="1254" alt="" class="" loading="lazy" /><strong
-              >CoreLab</strong
-            ></a
-          >
-          <p class="tagline">"Bring Physics Experiment to Everyone"</p>
-          <p class="footer-description">
-            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
-            đồng đam mê khoa học thực nghiệm.
-          </p>
-        </section>
-        <section>
-          <h2>KHÁM PHÁ TÀI LIỆU</h2>
-          <a href="./virtual-lab.html">Cơ học &amp; Động học 10</a
-          ><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a
-          ><a href="./themes.html" class="theme-link">Thư viện theme ↗</a>
-        </section>
-        <section>
-          <h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2>
-          <a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a
-          ><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a>
-        </section>
+      <div class="footer-top">
+        <img
+          src="./assets/web/wordmark.webp"
+          width="900"
+          height="450"
+          alt="CoreLab, Bring Physics Experiment to Everyone"
+          class="footer-mark"
+          loading="lazy"
+        />
+        <nav aria-label="Các bài thí nghiệm">
+          <h2>Sáu thí nghiệm</h2>
+          <a href="./simulation.html?bai=moment-luc">Moment lực</a
+          ><a href="./simulation.html?bai=tong-hop-luc">Tổng hợp lực</a
+          ><a href="./simulation.html?bai=bao-toan-co-nang">Bảo toàn cơ năng</a
+          ><a href="./simulation.html?bai=va-cham">Va chạm mềm và đàn hồi</a
+          ><a href="./simulation.html?bai=luc-huong-tam">Lực hướng tâm</a
+          ><a href="./simulation.html?bai=dinh-luat-hooke">Định luật Hooke</a>
+        </nav>
+        <nav aria-label="Dự án">
+          <h2>Dự án</h2>
+          <a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a
+          ><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a>
+        </nav>
+        <nav aria-label="Dành cho giáo viên và người đóng góp">
+          <h2>Tài liệu</h2>
+          <a href="./newton.html">Bài mở rộng: định luật II Newton</a
+          ><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a><a href="./themes.html">Hệ thống thiết kế</a>
+        </nav>
       </div>
-      <div class="footer-bottom">
-        <button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button
-        ><span>⌄</span>
+      <div class="page-foot">
+        <p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiment to Everyone</span></p>
+        <p>
+          <button type="button" data-policy="terms">Điều khoản</button>
+          <button type="button" data-policy="privacy">Bảo mật</button>
+        </p>
       </div>
     </footer>
     <div class="toast" role="status" aria-live="polite" hidden></div>
     <dialog id="policy-dialog" aria-labelledby="policy-title">
-      <button class="dialog-close" aria-label="Đóng">×</button>
+      <button class="dialog-close" type="button" aria-label="Đóng">×</button>
       <h2 id="policy-title"></h2>
       <p></p>
     </dialog>
