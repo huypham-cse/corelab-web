@@ -3,143 +3,180 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0B1F5C" />
-    <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Thí nghiệm Newton | CoreLab</title>
-    <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
-    <script type="module" crossorigin src="./assets/main-BXekbH2g.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-CWhUNM1x.css">
+    <meta name="theme-color" content="#0b2c7d" />
+    <meta
+      name="description"
+      content="CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa Vật lí."
+    />
+    <title>Định luật II Newton | CoreLab</title>
+    <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" crossorigin src="./assets/main-3kAaH36t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-DOYROPm3.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
-      <div class="nav-inner">
-        <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
-          ><img src="./assets/figma-521a5c2ad9a9.png" alt="CoreLab" class="" /></a
-        ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
-        <nav id="main-nav" aria-label="Điều hướng chính">
-          <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
-          ><a href="./virtual-lab.html" aria-current="page"
-            ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html"
-            ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
-          ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./themes.html"
-            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
-          ><a href="./account.html"
-            ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
-          >
-        </nav>
-      </div>
+      <a class="brand" href="./index.html" aria-label="CoreLab, trang chủ"
+        ><img src="./assets/web/emblem.webp" width="160" height="160" alt="" /><span>CoreLab</span></a
+      ><button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">
+        <i></i><i></i>
+      </button>
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Bộ kit</a><a href="./virtual-lab.html" aria-current="page">Phòng thí nghiệm ảo</a
+        ><a href="./fund.html">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a><a href="./account.html">Tài khoản</a
+        ><a class="nav-give" href="./donate.html">Ủng hộ</a>
+      </nav>
     </header>
     <main id="main">
-      <section class="project-page newton" id="newton-lab">
-        <p class="story-kicker">Virtual Lab · Vật lý 10 · 15 phút</p>
-        <h1>Lực, khối lượng và gia tốc</h1>
-        <p>
-          Khảo sát định luật II Newton bằng xe động lực. Sau bài này, bạn có thể dùng số liệu để giải thích vì sao tăng
-          lực làm tăng gia tốc và tăng khối lượng làm giảm gia tốc.
-        </p>
-        <div class="project-card">
-          <h2>1. Dự đoán</h2>
-          <p>Nếu giữ lực không đổi và tăng gấp đôi khối lượng, gia tốc sẽ thế nào?</p>
-          <label class="field mt-4"
-            >Dự đoán của bạn<select id="newton-prediction">
-              <option value="">Chọn một dự đoán</option>
-              <option value="double">Tăng gấp đôi</option>
-              <option value="same">Giữ nguyên</option>
-              <option value="half">Giảm một nửa</option>
-            </select></label
-          >
-        </div>
-        <div class="project-card">
-          <h2>2. Chạy và đo</h2>
-          <p>
-            Xe bắt đầu đứng yên, lực tổng hợp không đổi, bỏ qua ma sát. Mỗi lượt đo kéo dài 2 giây. Chỉ đổi một biến
-            giữa hai lượt.
+      <section class="newton" id="newton-lab">
+        <header class="plain-head">
+          <h1>Lực, khối lượng <br />và gia tốc</h1>
+          <p class="lead">
+            Bài mở rộng ngoài sổ tay, về định luật II Newton. Sau khoảng 15 phút, bạn dùng được số liệu để giải thích vì
+            sao tăng lực thì gia tốc tăng, còn tăng khối lượng thì gia tốc giảm.
           </p>
-          <div class="newton-controls">
-            <label class="field"
-              >Lực tổng hợp <output id="force-value" for="newton-force">4 N</output
-              ><input type="range" id="newton-force" min="0" max="12" step="1" value="4" /></label
-            ><label class="field"
-              >Khối lượng <output id="mass-value" for="newton-mass">2 kg</output
-              ><input type="range" id="newton-mass" min="1" max="6" step="1" value="2"
-            /></label>
-          </div>
-          <div class="newton-track" aria-hidden="true"><span id="newton-cart"></span></div>
-          <p class="newton-result" id="newton-result" role="status">Chọn dự đoán rồi ghi lượt đo đầu tiên.</p>
-          <div class="story-actions">
-            <button class="button" id="newton-run">Chạy và ghi số liệu</button
-            ><button class="button button-quiet" id="newton-reset">Đặt lại</button
-            ><button class="button button-quiet" id="newton-export" disabled>Tải CSV</button>
-          </div>
-          <div class="table-scroll">
-            <table class="data-table">
-              <caption>
-                Lịch sử lượt đo trong bài này
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Lượt</th>
-                  <th scope="col">Lực (N)</th>
-                  <th scope="col">Khối lượng (kg)</th>
-                  <th scope="col">Gia tốc (m/s²)</th>
-                  <th scope="col">Quãng đường (m)</th>
-                </tr>
-              </thead>
-              <tbody id="newton-rows"></tbody>
-            </table>
+        </header>
+        <div class="newton-row">
+          <h2><b>1</b>Dự đoán</h2>
+          <div>
+            <p>Nếu giữ lực không đổi và tăng gấp đôi khối lượng, gia tốc sẽ thế nào?</p>
+            <label class="field" for="newton-prediction"
+              ><span>Dự đoán của bạn</span
+              ><select id="newton-prediction">
+                <option value="">Chọn một dự đoán</option>
+                <option value="double">Tăng gấp đôi</option>
+                <option value="same">Giữ nguyên</option>
+                <option value="half">Giảm một nửa</option>
+              </select></label
+            >
           </div>
         </div>
-        <div class="project-card">
-          <h2>3. Giải thích bằng số liệu</h2>
-          <p id="newton-coach" role="status">Hãy thử 4 N với 2 kg, sau đó giữ 4 N và đổi thành 4 kg.</p>
-          <p>
-            Số liệu do mô hình tính theo a = F/m và s = ½at². Khi kiểm chứng với xe thật, hãy đo khoảng cách và thời
-            gian, lặp lại ít nhất ba lần và ghi nguồn sai số.
-          </p>
-          <div class="story-actions">
-            <button class="button button-quiet" id="newton-ai" hidden>Hỏi trợ lý AI</button
-            ><a href="./experiment-standard.html" class="underline">Quy chuẩn xây dựng thí nghiệm ↗</a>
+        <div class="newton-row">
+          <h2><b>2</b>Chạy và đo</h2>
+          <div>
+            <p>
+              Xe bắt đầu đứng yên, lực tổng hợp không đổi, bỏ qua ma sát. Mỗi lượt đo kéo dài 2 giây. Chỉ đổi một biến
+              giữa hai lượt.
+            </p>
+            <div class="newton-controls">
+              <div class="control slide">
+                <label for="newton-force"
+                  ><span class="control-label">Lực tổng hợp</span
+                  ><output id="force-value" for="newton-force">4 N</output></label
+                >
+                <div class="ruler-input" style="--ticks: 12">
+                  <input type="range" id="newton-force" min="0" max="12" step="1" value="4" />
+                </div>
+              </div>
+              <div class="control slide">
+                <label for="newton-mass"
+                  ><span class="control-label">Khối lượng</span
+                  ><output id="mass-value" for="newton-mass">2 kg</output></label
+                >
+                <div class="ruler-input" style="--ticks: 5">
+                  <input type="range" id="newton-mass" min="1" max="6" step="1" value="2" />
+                </div>
+              </div>
+            </div>
+            <div class="newton-track" aria-hidden="true">
+              <span id="newton-cart"
+                ><svg viewBox="0 0 100 46">
+                  <rect x="1" y="2" width="98" height="30" fill="#d8a066" stroke="#8a5a22" stroke-width="2" />
+                  <path d="M50 2v30" stroke="#c8380f" stroke-width="2.5" />
+                  <circle cx="22" cy="31" r="14" fill="#1e5aa8" />
+                  <circle cx="78" cy="31" r="14" fill="#1e5aa8" />
+                  <circle cx="22" cy="31" r="3" fill="#fff" />
+                  <circle cx="78" cy="31" r="3" fill="#fff" /></svg></span
+              ><i>0</i><i>6</i><i>12</i><i>18</i><i>24 m</i>
+            </div>
+            <p class="newton-result" id="newton-result" role="status">Chọn dự đoán rồi ghi lượt đo đầu tiên.</p>
+            <div class="actions">
+              <button class="button" type="button" id="newton-run">Chạy và ghi số liệu</button
+              ><button class="button button-quiet" type="button" id="newton-reset">Đặt lại</button
+              ><button class="button button-quiet" type="button" id="newton-export" disabled>Tải CSV</button>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng số liệu, cuộn ngang được">
+              <table>
+                <caption class="sr-only">
+                  Các lượt đo trong bài này
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Lượt</th>
+                    <th scope="col">Lực (N)</th>
+                    <th scope="col">Khối lượng (kg)</th>
+                    <th scope="col">Gia tốc (m/s²)</th>
+                    <th scope="col">Quãng đường (m)</th>
+                  </tr>
+                </thead>
+                <tbody id="newton-rows"></tbody>
+              </table>
+            </div>
           </div>
-          <p id="newton-ai-result" role="status"></p>
+        </div>
+        <div class="newton-row">
+          <h2><b>3</b>Giải thích</h2>
+          <div>
+            <p id="newton-coach" class="lab-status" role="status">
+              Hãy thử 4 N với 2 kg, sau đó giữ 4 N và đổi thành 4 kg.
+            </p>
+            <p>
+              Số liệu do mô hình tính theo a = F/m và s = ½·a·t². Khi kiểm chứng với xe thật, hãy đo khoảng cách và thời
+              gian, lặp lại ít nhất ba lần và ghi nguồn sai số.
+            </p>
+            <div class="actions">
+              <button class="button button-quiet" type="button" id="newton-ai" hidden>Hỏi trợ lý AI</button>
+            </div>
+            <p id="newton-ai-result" role="status"></p>
+          </div>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-grid">
-        <section class="footer-brand">
-          <a href="./index.html" class="footer-logo"
-            ><img src="./assets/figma-fc6c752b269b.png" alt="" class="" /><strong>CoreLab</strong></a
-          >
-          <p class="tagline">"Bring Physics Experiment to Everyone"</p>
-          <p class="footer-description">
-            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
-            đồng đam mê khoa học thực nghiệm.
-          </p>
-        </section>
-        <section>
-          <h2>KHÁM PHÁ TÀI LIỆU</h2>
-          <a href="./virtual-lab.html">Cơ học &amp; Động học 10</a
-          ><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a
-          ><a href="./themes.html" class="theme-link">Thư viện theme ↗</a>
-        </section>
-        <section>
-          <h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2>
-          <a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a
-          ><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a>
-        </section>
+      <div class="footer-top">
+        <img
+          src="./assets/web/wordmark.webp"
+          width="900"
+          height="450"
+          alt="CoreLab, Bring Physics Experiment to Everyone"
+          class="footer-mark"
+          loading="lazy"
+        />
+        <nav aria-label="Các bài thí nghiệm">
+          <h2>Sáu thí nghiệm</h2>
+          <a href="./simulation.html?bai=moment-luc">Moment lực</a
+          ><a href="./simulation.html?bai=tong-hop-luc">Tổng hợp lực</a
+          ><a href="./simulation.html?bai=bao-toan-co-nang">Bảo toàn cơ năng</a
+          ><a href="./simulation.html?bai=va-cham">Va chạm mềm và đàn hồi</a
+          ><a href="./simulation.html?bai=luc-huong-tam">Lực hướng tâm</a
+          ><a href="./simulation.html?bai=dinh-luat-hooke">Định luật Hooke</a>
+        </nav>
+        <nav aria-label="Dự án">
+          <h2>Dự án</h2>
+          <a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a
+          ><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a>
+        </nav>
+        <nav aria-label="Dành cho giáo viên và người đóng góp">
+          <h2>Tài liệu</h2>
+          <a href="./newton.html">Bài mở rộng: định luật II Newton</a
+          ><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a><a href="./themes.html">Hệ thống thiết kế</a>
+        </nav>
       </div>
-      <div class="footer-bottom">
-        <button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button
-        ><span>⌄</span>
+      <div class="page-foot">
+        <p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiment to Everyone</span></p>
+        <p>
+          <button type="button" data-policy="terms">Điều khoản</button>
+          <button type="button" data-policy="privacy">Bảo mật</button>
+        </p>
       </div>
     </footer>
     <div class="toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="policy-dialog">
-      <button class="dialog-close" aria-label="Đóng">×</button>
-      <h2></h2>
+    <dialog id="policy-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" aria-label="Đóng">×</button>
+      <h2 id="policy-title"></h2>
       <p></p>
     </dialog>
   </body>

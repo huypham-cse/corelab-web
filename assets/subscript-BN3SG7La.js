@@ -1,0 +1,1 @@
+var e=`₀₁₂`,t=(t,n,r)=>t.replace(/[₀₁₂]/g,t=>n+e.indexOf(t)+r),n=e=>t(e,`<sub>`,`</sub>`),r=e=>t(e,`<tspan baseline-shift="sub" font-size="70%">`,`</tspan>`);function i(t,n){let r=String(n).split(/([₀₁₂])/);t.replaceChildren(...r.filter(Boolean).map(t=>{if(!/^[₀₁₂]$/.test(t))return t;let n=document.createElement(`sub`);return n.textContent=e.indexOf(t),n}))}export{n,r,i as t};

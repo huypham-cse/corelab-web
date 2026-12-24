@@ -3,107 +3,185 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0B1F5C" />
-    <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Virtual Lab | CoreLab</title>
-    <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
-    <script type="module" crossorigin src="./assets/main-BXekbH2g.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-CWhUNM1x.css">
+    <meta name="theme-color" content="#0b2c7d" />
+    <meta
+      name="description"
+      content="CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa Vật lí."
+    />
+    <title>Phòng thí nghiệm ảo | CoreLab</title>
+    <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" crossorigin src="./assets/main-3kAaH36t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-DOYROPm3.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
-      <div class="nav-inner">
-        <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
-          ><img src="./assets/figma-521a5c2ad9a9.png" alt="CoreLab" class="" /></a
-        ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
-        <nav id="main-nav" aria-label="Điều hướng chính">
-          <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
-          ><a href="./virtual-lab.html" aria-current="page"
-            ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html"
-            ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
-          ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./themes.html"
-            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
-          ><a href="./account.html"
-            ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
-          >
-        </nav>
-      </div>
+      <a class="brand" href="./index.html" aria-label="CoreLab, trang chủ"
+        ><img src="./assets/web/emblem.webp" width="160" height="160" alt="" /><span>CoreLab</span></a
+      ><button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">
+        <i></i><i></i>
+      </button>
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Bộ kit</a><a href="./virtual-lab.html" aria-current="page">Phòng thí nghiệm ảo</a
+        ><a href="./fund.html">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a><a href="./account.html">Tài khoản</a
+        ><a class="nav-give" href="./donate.html">Ủng hộ</a>
+      </nav>
     </header>
     <main id="main">
-      <section class="project-page">
-        <p class="story-kicker">Bài thực hành</p>
-        <h1>Virtual Lab</h1>
-        <div class="project-card">
-          <h2>Định luật II Newton</h2>
-          <p>Dự đoán, chạy xe động lực và so sánh số liệu.</p>
-          <a class="button" href="./newton.html">Bắt đầu bài Newton</a>
-          <a class="underline" href="./experiment-standard.html">Quy chuẩn thí nghiệm</a>
+      <header class="lab-cover">
+        <h1>Phòng <br />thí nghiệm <em>ảo</em></h1>
+        <div>
+          <p class="lead">
+            Cùng bộ kit, cùng bảng đo, cùng phiếu số liệu với sổ tay. Bạn dự đoán, lắp, đo rồi tự rút ra kết luận.
+          </p>
+          <p>Mỗi bài khoảng 15 đến 20 phút. Không cần tài khoản, phiếu được giữ trên trình duyệt của bạn.</p>
         </div>
-      </section>
-      <section class="lab-start">
-        <div class="lab-input-shell">
-          <aside class="lab-history">
-            <h2>LỊCH SỬ</h2>
-            <ol id="lab-recent">
-              <li><a href="./simulation.html">Đề bài 1</a></li>
-              <li><a href="./simulation.html">Đề bài 1</a></li>
-              <li><a href="./simulation.html">Đề bài 1</a></li>
-              <li><a href="./simulation.html">Đề bài 1</a></li>
-              <li><a href="./simulation.html">Đề bài 1</a></li>
-            </ol>
-          </aside>
-          <div class="lab-prompt">
-            <form id="lab-prompt">
-              <label class="sr-only" for="problem">Đề bài Vật lý</label
-              ><input
-                class="input"
-                id="problem"
-                name="problem"
-                placeholder="Nhập đề bài"
-                required
-                maxlength="2000"
-              /><button class="send-button" aria-label="Mở phòng thí nghiệm" type="submit">↑</button>
-            </form>
-          </div>
-        </div>
+      </header>
+      <ol class="lab-index">
+        <li>
+          <a href="./simulation.html?bai=moment-luc"
+            ><span class="lab-index-image"
+              ><img
+                src="./assets/web/moment-luc.webp"
+                width="1000"
+                height="700"
+                alt="Thước nhựa treo ở điểm C trên bảng đo, hai đai ốc bên trái và một đai ốc bên phải" /></span
+            ><span class="lab-index-no">1</span
+            ><span class="lab-index-text"
+              ><b>Moment lực</b><strong>Vì sao một đai ốc cân được hai đai ốc?</strong><small>Bài 21, tr. 83–85</small
+              ><em data-progress="moment-luc" hidden></em></span
+          ></a>
+        </li>
+        <li>
+          <a href="./simulation.html?bai=tong-hop-luc"
+            ><span class="lab-index-image"
+              ><img
+                src="./assets/web/tong-hop-luc.webp"
+                width="1000"
+                height="700"
+                alt="Hai sợi thun ghim trên bảng đo cùng giữ một chuỗi tám đai ốc, có thước đo độ ở nút O" /></span
+            ><span class="lab-index-no">2</span
+            ><span class="lab-index-text"
+              ><b>Tổng hợp lực</b><strong>Hai sợi thun cùng kéo. Cộng lại được bao nhiêu?</strong
+              ><small>Bài 22, tr. 86–89</small><em data-progress="tong-hop-luc" hidden></em></span
+          ></a>
+        </li>
+        <li>
+          <a href="./simulation.html?bai=bao-toan-co-nang"
+            ><span class="lab-index-image"
+              ><img
+                src="./assets/web/bao-toan-co-nang.webp"
+                width="1000"
+                height="700"
+                alt="Xe lăn bằng bìa carton trên tấm nền in thước kê lên chồng sách"
+                loading="lazy" /></span
+            ><span class="lab-index-no">3</span
+            ><span class="lab-index-text"
+              ><b>Bảo toàn cơ năng</b><strong>Thêm đai ốc lên xe, xe có xuống dốc nhanh hơn?</strong
+              ><small>Bài 26, tr. 102–105</small><em data-progress="bao-toan-co-nang" hidden></em></span
+          ></a>
+        </li>
+        <li>
+          <a href="./simulation.html?bai=va-cham"
+            ><span class="lab-index-image"
+              ><img
+                src="./assets/web/va-cham.webp"
+                width="1000"
+                height="700"
+                alt="Hai xe lăn đánh số 1 và 2 trước tấm nền dựng đứng làm thước"
+                loading="lazy" /></span
+            ><span class="lab-index-no">4</span
+            ><span class="lab-index-text"
+              ><b>Va chạm mềm và đàn hồi</b><strong>Hai xe dính vào nhau. Tốc độ còn lại bao nhiêu?</strong
+              ><small>Bài 29, 30, tr. 113–118</small><em data-progress="va-cham" hidden></em></span
+          ></a>
+        </li>
+        <li>
+          <a href="./simulation.html?bai=luc-huong-tam"
+            ><span class="lab-index-image"
+              ><img
+                src="./assets/web/luc-huong-tam.webp"
+                width="1000"
+                height="700"
+                alt="Xe lăn nối với tâm quay bằng que gỗ, chạy trên vòng tròn bán kính 15 xentimét"
+                loading="lazy" /></span
+            ><span class="lab-index-no">5</span
+            ><span class="lab-index-text"
+              ><b>Lực hướng tâm</b><strong>Tháo que nối ra, xe sẽ đi đường nào?</strong
+              ><small>Bài 32, tr. 123–126</small><em data-progress="luc-huong-tam" hidden></em></span
+          ></a>
+        </li>
+        <li>
+          <a href="./simulation.html?bai=dinh-luat-hooke"
+            ><span class="lab-index-image"
+              ><img
+                src="./assets/web/dinh-luat-hooke.webp"
+                width="1000"
+                height="700"
+                alt="Sợi thun treo sáu đai ốc ở điểm C, kim chỉ nằm cạnh thước dọc"
+                loading="lazy" /></span
+            ><span class="lab-index-no">6</span
+            ><span class="lab-index-text"
+              ><b>Định luật Hooke</b><strong>Mỗi đai ốc kéo sợi thun dài thêm bao nhiêu?</strong
+              ><small>Bài 33, tr. 128–130</small><em data-progress="dinh-luat-hooke" hidden></em></span
+          ></a>
+        </li>
+      </ol>
+      <section class="lab-more" aria-labelledby="more-title">
+        <h2 id="more-title">Ngoài sổ tay</h2>
+        <p>
+          <a href="./newton.html">Định luật II Newton</a>Thay đổi lực và khối lượng của xe động lực lí tưởng, 15 phút.
+        </p>
+        <p>
+          <a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a>Dành cho giáo viên và người muốn soạn thêm bài.
+        </p>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-grid">
-        <section class="footer-brand">
-          <a href="./index.html" class="footer-logo"
-            ><img src="./assets/figma-fc6c752b269b.png" alt="" class="" /><strong>CoreLab</strong></a
-          >
-          <p class="tagline">"Bring Physics Experiment to Everyone"</p>
-          <p class="footer-description">
-            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
-            đồng đam mê khoa học thực nghiệm.
-          </p>
-        </section>
-        <section>
-          <h2>KHÁM PHÁ TÀI LIỆU</h2>
-          <a href="./virtual-lab.html">Cơ học &amp; Động học 10</a
-          ><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a
-          ><a href="./themes.html" class="theme-link">Thư viện theme ↗</a>
-        </section>
-        <section>
-          <h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2>
-          <a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a
-          ><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a>
-        </section>
+      <div class="footer-top">
+        <img
+          src="./assets/web/wordmark.webp"
+          width="900"
+          height="450"
+          alt="CoreLab, Bring Physics Experiment to Everyone"
+          class="footer-mark"
+          loading="lazy"
+        />
+        <nav aria-label="Các bài thí nghiệm">
+          <h2>Sáu thí nghiệm</h2>
+          <a href="./simulation.html?bai=moment-luc">Moment lực</a
+          ><a href="./simulation.html?bai=tong-hop-luc">Tổng hợp lực</a
+          ><a href="./simulation.html?bai=bao-toan-co-nang">Bảo toàn cơ năng</a
+          ><a href="./simulation.html?bai=va-cham">Va chạm mềm và đàn hồi</a
+          ><a href="./simulation.html?bai=luc-huong-tam">Lực hướng tâm</a
+          ><a href="./simulation.html?bai=dinh-luat-hooke">Định luật Hooke</a>
+        </nav>
+        <nav aria-label="Dự án">
+          <h2>Dự án</h2>
+          <a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a
+          ><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a>
+        </nav>
+        <nav aria-label="Dành cho giáo viên và người đóng góp">
+          <h2>Tài liệu</h2>
+          <a href="./newton.html">Bài mở rộng: định luật II Newton</a
+          ><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a><a href="./themes.html">Hệ thống thiết kế</a>
+        </nav>
       </div>
-      <div class="footer-bottom">
-        <button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button
-        ><span>⌄</span>
+      <div class="page-foot">
+        <p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiment to Everyone</span></p>
+        <p>
+          <button type="button" data-policy="terms">Điều khoản</button>
+          <button type="button" data-policy="privacy">Bảo mật</button>
+        </p>
       </div>
     </footer>
     <div class="toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="policy-dialog">
-      <button class="dialog-close" aria-label="Đóng">×</button>
-      <h2></h2>
+    <dialog id="policy-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" aria-label="Đóng">×</button>
+      <h2 id="policy-title"></h2>
       <p></p>
     </dialog>
   </body>

@@ -3,54 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0B1F5C" />
-    <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
+    <meta name="theme-color" content="#0b2c7d" />
+    <meta
+      name="description"
+      content="CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa Vật lí."
+    />
     <title>Quy chuẩn thí nghiệm | CoreLab</title>
-    <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
-    <script type="module" crossorigin src="./assets/main-BXekbH2g.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-CWhUNM1x.css">
+    <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" crossorigin src="./assets/main-3kAaH36t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-DOYROPm3.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
-      <div class="nav-inner">
-        <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
-          ><img src="./assets/figma-521a5c2ad9a9.png" alt="CoreLab" class="" /></a
-        ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
-        <nav id="main-nav" aria-label="Điều hướng chính">
-          <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
-          ><a href="./virtual-lab.html" aria-current="page"
-            ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html"
-            ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
-          ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./themes.html"
-            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
-          ><a href="./account.html"
-            ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
-          >
-        </nav>
-      </div>
+      <a class="brand" href="./index.html" aria-label="CoreLab, trang chủ"
+        ><img src="./assets/web/emblem.webp" width="160" height="160" alt="" /><span>CoreLab</span></a
+      ><button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">
+        <i></i><i></i>
+      </button>
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Bộ kit</a><a href="./virtual-lab.html" aria-current="page">Phòng thí nghiệm ảo</a
+        ><a href="./fund.html">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a><a href="./account.html">Tài khoản</a
+        ><a class="nav-give" href="./donate.html">Ủng hộ</a>
+      </nav>
     </header>
     <main id="main">
-      <section class="project-page">
-        <p class="story-kicker">Thiết kế bài học · Phiên bản 1.0</p>
-        <h1>Quy chuẩn thí nghiệm CoreLab</h1>
-        <p>
-          Dùng trang này để biên soạn, kiểm tra và duyệt từng thí nghiệm.
-          <a href="./newton.html" class="underline">Xem bài Newton mẫu ↗</a>
-        </p>
-        <div class="project-card">
+      <section class="document">
+        <header class="plain-head">
+          <h1>Quy chuẩn <br />thí nghiệm</h1>
+          <p class="lead">
+            Phiên bản 1.0, dành cho người soạn bài và giáo viên. Dùng trang này để biên soạn, kiểm tra và duyệt từng thí
+            nghiệm. <a href="./newton.html" class="text-link">Xem bài Newton mẫu</a>
+          </p>
+        </header>
+        <section class="clause">
           <h2>Hồ sơ và trình tự học</h2>
-          <ol class="list-decimal pl-5">
+          <ol>
             <li>Ghi ID, phiên bản, lớp, chủ đề, thời lượng, kiến thức nền, tác giả, người duyệt và ngày cập nhật.</li>
             <li>Viết mục tiêu đo được, câu hỏi dẫn nhập và dự đoán có lý do trước lần chạy đầu tiên.</li>
             <li>Mỗi bước nêu việc cần làm, giá trị mặc định, đơn vị SI, khoảng điều chỉnh và điều kiện hoàn thành.</li>
             <li>Đặt lại được, có bảng số liệu, so sánh một biến mỗi lần và xuất CSV có đơn vị.</li>
             <li>Học sinh nộp kết luận có số liệu, giải thích sai số và liên hệ một tình huống thật.</li>
           </ol>
-        </div>
-        <div class="project-card">
+        </section>
+        <section class="clause">
           <h2>Mô hình và dữ liệu</h2>
           <p>
             Công bố phương trình, giả thiết, chiều dương, điều kiện đầu, biến độc lập/phụ thuộc/kiểm soát và giới hạn.
@@ -58,8 +57,8 @@
             Đồ thị phải có trục, đơn vị và bảng tương đương. Thời gian mô phỏng và tốc độ hoạt ảnh cần phân biệt. Mỗi
             biến có ca mặc định, ca biên, ca bằng 0 nếu có nghĩa và ca nhập không hợp lệ.
           </p>
-        </div>
-        <div class="project-card">
+        </section>
+        <section class="clause">
           <h2>Trợ lý học tập và AI</h2>
           <p>
             Trợ lý nhận mục tiêu, giả thiết và lượt đo đã kiểm tra. Mỗi lượt phản hồi phải nêu một quan sát có căn cứ
@@ -67,10 +66,10 @@
             Vật lý. Gắn nhãn khi có mô hình AI và luôn có gợi ý cố định nếu mất mạng. Không gửi tên, email hay hồ sơ học
             sinh vào yêu cầu trợ lý.
           </p>
-        </div>
-        <div class="project-card">
+        </section>
+        <section class="clause">
           <h2>Giao diện, lỗi và dữ liệu xuất</h2>
-          <ul class="list-disc pl-5">
+          <ul class="dots">
             <li>
               Mỗi điều khiển có nhãn, giá trị hiện tại và đơn vị. Thông báo chỉ rõ bước tiếp theo khi thiếu dự đoán,
               lượt đo hoặc kết nối.
@@ -85,8 +84,8 @@
             </li>
             <li>Ghi rõ lưu kết quả ở đâu, có giữ khi tải trang lại hay không, và dữ liệu nào được gửi đến trợ lý.</li>
           </ul>
-        </div>
-        <div class="project-card">
+        </section>
+        <section class="clause">
           <h2>Đánh giá kết luận học sinh</h2>
           <p>
             Chấm 0–2 điểm cho mỗi tiêu chí: dự đoán có lý do, kiểm soát biến, trích dẫn số liệu, giải thích bằng mô hình
@@ -97,60 +96,69 @@
             Bài Newton mẫu đạt phần kiểm soát biến khi học sinh giữ 4 N và đổi từ 2 kg sang 4 kg. Minh chứng phần lập
             luận là so sánh 2 m/s² với 1 m/s² rồi giải thích theo a = F/m.
           </p>
-        </div>
-        <div class="project-card">
+        </section>
+        <section class="clause">
           <h2>Duyệt trước khi phát hành</h2>
-          <ul class="list-disc pl-5">
+          <ul class="dots">
             <li>Người duyệt Vật lý đối chiếu công thức, ít nhất ba kết quả tính tay, đơn vị và diễn giải.</li>
             <li>
-              Người duyệt UX thực hiện từ đầu bằng bàn phím, màn hình 320 px, tablet và desktop. Kiểm tra focus, nhãn,
-              thông báo, giảm chuyển động và thao tác đặt lại/mất mạng.
+              Người duyệt UX thực hiện từ đầu bằng bàn phím, màn hình 320 px, máy tính bảng và máy tính. Kiểm tra tiêu
+              điểm, nhãn, thông báo, giảm chuyển động và thao tác đặt lại/mất mạng.
             </li>
             <li>
-              Giáo viên xác nhận bài phù hợp lớp, có rubric cho dự đoán, cách thử, lập luận và sai số. Kiểm tra trước
-              mọi hoạt động có dụng cụ thật.
+              Giáo viên xác nhận bài phù hợp lớp, có tiêu chí chấm cho dự đoán, cách thử, lập luận và sai số. Kiểm tra
+              trước mọi hoạt động có dụng cụ thật.
             </li>
             <li>
               Lưu kết quả kiểm thử cùng phiên bản. Khi thay mô hình hoặc lời giải, chạy lại các ca chuẩn và duyệt lại
               nội dung liên quan.
             </li>
           </ul>
-        </div>
+        </section>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-grid">
-        <section class="footer-brand">
-          <a href="./index.html" class="footer-logo"
-            ><img src="./assets/figma-fc6c752b269b.png" alt="" class="" /><strong>CoreLab</strong></a
-          >
-          <p class="tagline">"Bring Physics Experiment to Everyone"</p>
-          <p class="footer-description">
-            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
-            đồng đam mê khoa học thực nghiệm.
-          </p>
-        </section>
-        <section>
-          <h2>KHÁM PHÁ TÀI LIỆU</h2>
-          <a href="./virtual-lab.html">Cơ học &amp; Động học 10</a
-          ><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a
-          ><a href="./themes.html" class="theme-link">Thư viện theme ↗</a>
-        </section>
-        <section>
-          <h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2>
-          <a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a
-          ><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a>
-        </section>
+      <div class="footer-top">
+        <img
+          src="./assets/web/wordmark.webp"
+          width="900"
+          height="450"
+          alt="CoreLab, Bring Physics Experiment to Everyone"
+          class="footer-mark"
+          loading="lazy"
+        />
+        <nav aria-label="Các bài thí nghiệm">
+          <h2>Sáu thí nghiệm</h2>
+          <a href="./simulation.html?bai=moment-luc">Moment lực</a
+          ><a href="./simulation.html?bai=tong-hop-luc">Tổng hợp lực</a
+          ><a href="./simulation.html?bai=bao-toan-co-nang">Bảo toàn cơ năng</a
+          ><a href="./simulation.html?bai=va-cham">Va chạm mềm và đàn hồi</a
+          ><a href="./simulation.html?bai=luc-huong-tam">Lực hướng tâm</a
+          ><a href="./simulation.html?bai=dinh-luat-hooke">Định luật Hooke</a>
+        </nav>
+        <nav aria-label="Dự án">
+          <h2>Dự án</h2>
+          <a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a
+          ><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a>
+        </nav>
+        <nav aria-label="Dành cho giáo viên và người đóng góp">
+          <h2>Tài liệu</h2>
+          <a href="./newton.html">Bài mở rộng: định luật II Newton</a
+          ><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a><a href="./themes.html">Hệ thống thiết kế</a>
+        </nav>
       </div>
-      <div class="footer-bottom">
-        <button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button
-        ><span>⌄</span>
+      <div class="page-foot">
+        <p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiment to Everyone</span></p>
+        <p>
+          <button type="button" data-policy="terms">Điều khoản</button>
+          <button type="button" data-policy="privacy">Bảo mật</button>
+        </p>
       </div>
     </footer>
     <div class="toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="policy-dialog">
-      <button class="dialog-close" aria-label="Đóng">×</button>
-      <h2></h2>
+    <dialog id="policy-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" aria-label="Đóng">×</button>
+      <h2 id="policy-title"></h2>
       <p></p>
     </dialog>
   </body>

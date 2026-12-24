@@ -3,68 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0B1F5C" />
-    <meta name="description" content="CoreLab — Phòng thí nghiệm Vật lý ảo, bộ kit thực nghiệm và cộng đồng học tập." />
-    <title>Thông tin tài khoản | CoreLab</title>
-    <link rel="icon" type="image/png" href="./assets/figma-b9be72523926.png" />
-    <script type="module" crossorigin src="./assets/main-BXekbH2g.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-CWhUNM1x.css">
+    <meta name="theme-color" content="#0b2c7d" />
+    <meta
+      name="description"
+      content="CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa Vật lí."
+    />
+    <title>Hồ sơ | CoreLab</title>
+    <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" crossorigin src="./assets/main-3kAaH36t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-DOYROPm3.css">
   </head>
   <body data-protected="profile">
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
-      <div class="nav-inner">
-        <a class="brand" href="./index.html" aria-label="CoreLab — Trang chủ"
-          ><img src="./assets/figma-521a5c2ad9a9.png" alt="CoreLab" class="" /></a
-        ><button class="mobile-menu" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">☰</button>
-        <nav id="main-nav" aria-label="Điều hướng chính">
-          <a href="./index.html"><img src="./assets/figma-b4e6b75a3e00.png" alt="" class="" /><span>Trang chủ</span></a
-          ><a href="./virtual-lab.html"
-            ><img src="./assets/figma-b9be72523926.png" alt="" class="" /><span>Virtual Lab</span></a
-          ><a href="./fund.html"
-            ><img src="./assets/figma-1385faca7fac.png" alt="" class="" /><span>Quỹ CoreLab</span></a
-          ><a href="./contact.html"><img src="./assets/figma-a4f2e5085e7a.png" alt="" class="" /><span>Liên hệ</span></a
-          ><a href="./themes.html"
-            ><img src="./assets/figma-2c894ec7168e.png" alt="" class="" /><span>Thư viện UI</span></a
-          ><a href="./account.html" aria-current="page"
-            ><img src="./assets/figma-5051a6e5c652.png" alt="" class="" /><span>Tài khoản</span></a
-          >
-        </nav>
-      </div>
+      <a class="brand" href="./index.html" aria-label="CoreLab, trang chủ"
+        ><img src="./assets/web/emblem.webp" width="160" height="160" alt="" /><span>CoreLab</span></a
+      ><button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">
+        <i></i><i></i>
+      </button>
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Bộ kit</a><a href="./virtual-lab.html">Phòng thí nghiệm ảo</a
+        ><a href="./fund.html">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a
+        ><a href="./account.html" aria-current="page">Tài khoản</a><a class="nav-give" href="./donate.html">Ủng hộ</a>
+      </nav>
     </header>
     <main id="main">
       <div class="preview-banner" hidden>
-        Chế độ xem giao diện. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a>
+        Đây là bản xem giao diện với dữ liệu mẫu. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a>
       </div>
-      <div class="account-shell">
-        <aside class="account-sidebar">
-          <h2>QUẢN LÍ</h2>
-          <p>Tài khoản</p>
-          <a href="./account.html" aria-current="page"
-            ><img src="./assets/figma-1242e54bf6c7.png" alt="" class="" />Thông tin tài khoản</a
-          ><a href="./transactions.html"><img src="./assets/figma-3bb040647d91.png" alt="" class="" />Giao dịch</a>
-          <p>Học tập</p>
-          <a href="./history.html"><img src="./assets/figma-2a95ce01f360.png" alt="" class="" />Lịch sử</a
-          ><button class="signout" data-signout>Đăng xuất ↗</button>
+      <div class="account">
+        <aside class="account-sidebar" aria-label="Quản lí tài khoản">
+          <a href="./account.html" aria-current="page">Hồ sơ</a><a href="./history.html">Phiếu đã lưu</a
+          ><a href="./transactions.html">Khoản đóng góp</a
+          ><button class="signout" type="button" data-signout>Đăng xuất</button>
         </aside>
         <section class="account-content">
-          <h1>Thông tin tài khoản</h1>
-          <div class="profile-grid">
-            <div class="avatar" aria-label="Ảnh đại diện">
-              <span>Ảnh đại<br />diện</span>
-            </div>
+          <h1>Hồ sơ của bạn</h1>
+          <div class="profile">
+            <div class="avatar" aria-hidden="true"><span>CL</span></div>
             <dl>
               <div>
-                <dt>Tên tài khoản:</dt>
-                <dd data-profile="username">—</dd>
+                <dt>Họ và tên</dt>
+                <dd data-profile="full_name">…</dd>
               </div>
               <div>
-                <dt>Họ và tên:</dt>
-                <dd data-profile="full_name">—</dd>
+                <dt>Tên tài khoản</dt>
+                <dd data-profile="username">…</dd>
               </div>
               <div>
-                <dt>Gmail:</dt>
-                <dd data-profile="email">—</dd>
+                <dt>Email</dt>
+                <dd data-profile="email">…</dd>
               </div>
             </dl>
           </div>
@@ -72,38 +63,47 @@
       </div>
     </main>
     <footer class="site-footer">
-      <div class="footer-grid">
-        <section class="footer-brand">
-          <a href="./index.html" class="footer-logo"
-            ><img src="./assets/figma-fc6c752b269b.png" alt="" class="" /><strong>CoreLab</strong></a
-          >
-          <p class="tagline">"Bring Physics Experiment to Everyone"</p>
-          <p class="footer-description">
-            Hệ thống phòng thí nghiệm Vật lý ảo và giáo trình tương tác chuẩn hóa dành cho học sinh, giáo viên và cộng
-            đồng đam mê khoa học thực nghiệm.
-          </p>
-        </section>
-        <section>
-          <h2>KHÁM PHÁ TÀI LIỆU</h2>
-          <a href="./virtual-lab.html">Cơ học &amp; Động học 10</a
-          ><a href="./virtual-lab.html">Phòng thí nghiệm vật lí</a
-          ><a href="./themes.html" class="theme-link">Thư viện theme ↗</a>
-        </section>
-        <section>
-          <h2>DỰ ÁN VÀ CỘNG ĐỒNG</h2>
-          <a href="./index.html#about">Thông tin dự án</a><a href="./donate.html">Đóng góp thiết bị &amp; Tài trợ</a
-          ><a href="./fund.html">Bảng thống kê quỹ</a><a href="./contact.html">Liên hệ</a>
-        </section>
+      <div class="footer-top">
+        <img
+          src="./assets/web/wordmark.webp"
+          width="900"
+          height="450"
+          alt="CoreLab, Bring Physics Experiment to Everyone"
+          class="footer-mark"
+          loading="lazy"
+        />
+        <nav aria-label="Các bài thí nghiệm">
+          <h2>Sáu thí nghiệm</h2>
+          <a href="./simulation.html?bai=moment-luc">Moment lực</a
+          ><a href="./simulation.html?bai=tong-hop-luc">Tổng hợp lực</a
+          ><a href="./simulation.html?bai=bao-toan-co-nang">Bảo toàn cơ năng</a
+          ><a href="./simulation.html?bai=va-cham">Va chạm mềm và đàn hồi</a
+          ><a href="./simulation.html?bai=luc-huong-tam">Lực hướng tâm</a
+          ><a href="./simulation.html?bai=dinh-luat-hooke">Định luật Hooke</a>
+        </nav>
+        <nav aria-label="Dự án">
+          <h2>Dự án</h2>
+          <a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a
+          ><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a>
+        </nav>
+        <nav aria-label="Dành cho giáo viên và người đóng góp">
+          <h2>Tài liệu</h2>
+          <a href="./newton.html">Bài mở rộng: định luật II Newton</a
+          ><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a><a href="./themes.html">Hệ thống thiết kế</a>
+        </nav>
       </div>
-      <div class="footer-bottom">
-        <button data-policy="terms">Điều khoản</button><span>•</span><button data-policy="privacy">Bảo mật</button
-        ><span>⌄</span>
+      <div class="page-foot">
+        <p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiment to Everyone</span></p>
+        <p>
+          <button type="button" data-policy="terms">Điều khoản</button>
+          <button type="button" data-policy="privacy">Bảo mật</button>
+        </p>
       </div>
     </footer>
     <div class="toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="policy-dialog">
-      <button class="dialog-close" aria-label="Đóng">×</button>
-      <h2></h2>
+    <dialog id="policy-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" aria-label="Đóng">×</button>
+      <h2 id="policy-title"></h2>
       <p></p>
     </dialog>
   </body>
