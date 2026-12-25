@@ -29,13 +29,13 @@ const opening = `
    <button class="o-touch" type="button" data-touch><span>Chạm vào đây</span></button>
   </div>
   <div class="o-beat" data-beat="0" data-on>
-   <h1><span>Vật lí không chỉ</span> <span>nằm trên trang</span> <span>sách giáo khoa.</span> <span><em>Hãy thử.</em></span></h1>
+   <h1><span>Có những điều</span> <span>không thể học</span> <span>chỉ bằng cách</span> <span><em>nhìn.</em></span></h1>
    <p class="o-cue"><a href="#nho-va-hieu">Cuộn để khám phá</a></p>
   </div>
   <div class="o-beat" data-beat="1" id="nho-va-hieu">
    <p class="o-formula" aria-label="F bằng k nhân delta l"><span aria-hidden="true">F = k·|Δℓ|</span></p>
-   <p class="o-say">Học thuộc công thức là bước đầu. <br>Thử nghiệm giúp ta hiểu vì sao công thức đúng.</p>
-   <p class="o-say strong">Khi tự đo và so sánh kết quả, học sinh có cơ hội đặt câu hỏi về điều mình quan sát được.</p>
+   <p class="o-say">Một công thức có thể ghi nhớ. <br>Một định luật có thể học thuộc.</p>
+   <p class="o-say strong">Nhưng để thật sự hiểu, ta cần được tự tay đặt câu hỏi, thử nghiệm và tìm ra câu trả lời.</p>
   </div>
  </div>
 </section>`;
@@ -64,8 +64,8 @@ const data = `
  </figure>
  <div class="o-number"><p class="o-big"><span class="sr-only">38,73%</span><span aria-hidden="true" data-count="${share}">${percent(share)}</span><i aria-hidden="true">%</i></p><p>Tỷ lệ đáp ứng nhu cầu thiết bị dạy học tối thiểu ở cấp THPT.</p></div>
  <div class="o-why">
-  <p>Đọc về một hiện tượng trong sách khác với việc tự bố trí dụng cụ, đo đạc và giải thích kết quả.</p>
-  <p>Khi trường thiếu thiết bị, cơ hội thực hành của học sinh cũng bị hạn chế.</p>
+  <p>Những bài học thực hành cần nhiều hơn một cuốn sách giáo khoa. Với một môn thực nghiệm như Vật lí, đọc về một hiện tượng và tự mình quan sát hiện tượng ấy là hai việc cách nhau rất xa.</p>
+  <p>Khoảng trống này không nằm ở sự tò mò hay khả năng của học sinh. Nó nằm ở chỗ các bạn có gì trong tay để thử.</p>
  </div>
  <div class="o-levels" data-watch>
   <h3>Cùng báo cáo, theo từng cấp học</h3>
@@ -90,7 +90,7 @@ const press = `
   ${clip('giaoduc')}
   ${clip('vov')}
  </div>
- <h2 class="o-turn">Những cách làm <br><em>từ thực tế.</em></h2>
+ <h2 class="o-turn">Và những người <br><em>không ngồi chờ.</em></h2>
  <div class="o-wall o-makers" data-watch>
   ${clip('dantri')}
   ${clip('thoidai')}
@@ -119,7 +119,7 @@ const question = `
    ${still('room-kit', 'Hộp kit CoreLab mở nắp, đặt đúng vị trí của căn phòng trong bản vẽ')}
   </div>
   <div class="o-beat o-things" data-beat="3 4 5 6">
-   <h3>CoreLab bắt đầu với <br>những vật liệu dễ tìm.</h3>
+   <h3>CoreLab ra đời từ một câu hỏi, <br>và từ những thứ thế này.</h3>
    <ul>${things.map((thing, i) => `<li data-thing="${i + 3}">${thing}</li>`).join('')}</ul>
    <p>Quan trọng nhất là cơ hội được tự tay thử.</p>
   </div>
@@ -129,7 +129,7 @@ const question = `
 const mission = `
 <section class="o-mission" id="uoc-mo" aria-labelledby="mission-title">
  <h2 id="mission-title">Mọi học sinh đều xứng đáng có cơ hội <em>tự tay khám phá khoa học.</em></h2>
- <p class="o-dream">Một câu hỏi, vài dụng cụ và thời gian để thử: đó là những gì chúng mình muốn nhiều học sinh hơn có được.</p>
+ <p class="o-dream">Ước mơ khám phá không bắt đầu từ phòng thí nghiệm hiện đại. Nó bắt đầu từ một câu hỏi, và từ khoảnh khắc một học sinh tự tìm ra câu trả lời.</p>
  <dl>
   <div><dt>Đã có</dt><dd>Thiết kế bộ kit, sổ tay 12 trang và phòng thí nghiệm ảo với đủ sáu bài. Mở ra là dùng được, không cần tài khoản.</dd></div>
   <div><dt>Đang hướng tới</dt><dd>Những hộp kit thật đến được các lớp học còn thiếu điều kiện thực hành.</dd></div>
@@ -144,7 +144,7 @@ const ending = `
   <div class="o-slot" data-slot>${still('kit-hero', 'Hộp kit thí nghiệm Vật Lí 10 của CoreLab đã đóng nắp')}</div>
   <div class="o-beat" data-on>
    <h2 id="end-title"><span>Một chiếc hộp nhỏ.</span> <span><em>Một cơ hội</em></span> <span><em>để bắt đầu.</em></span></h2>
-   <p>CoreLab chưa thể thay thế một phòng thí nghiệm đầy đủ. Chúng mình bắt đầu bằng sáu bài cơ học để học sinh có thêm cơ hội thực hành.</p>
+   <p>CoreLab không thể giải quyết mọi khoảng cách trong giáo dục. Nhưng mỗi lần được tự tay khám phá đều có ý nghĩa, và đôi khi hành trình ấy bắt đầu từ những điều rất đơn giản.</p>
    <p class="actions"><a class="button" href="./index.html">Khám phá bộ kit CoreLab</a><a class="button button-quiet" href="./virtual-lab.html">Làm thử thí nghiệm</a></p>
    <p class="o-give"><a class="text-link" href="./donate.html">Đồng hành cùng CoreLab</a></p>
   </div>

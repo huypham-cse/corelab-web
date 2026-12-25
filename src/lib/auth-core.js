@@ -37,9 +37,6 @@ export function authError(error) {
     signup_disabled: 'CoreLab đang tạm dừng nhận tài khoản mới.',
     otp_expired: 'Liên kết đã hết hạn. Hãy yêu cầu một liên kết mới.',
     validation_failed: 'Thông tin chưa hợp lệ. Hãy kiểm tra lại các trường.',
-    23505: 'Tên tài khoản này đã có người dùng. Hãy chọn tên khác.',
-    refresh_token_not_found: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
-    refresh_token_already_used: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
   };
   if (messages[error?.code]) return messages[error.code];
   if (error?.message?.includes('Failed to fetch')) return 'Không thể kết nối. Kiểm tra mạng và thử lại.';
@@ -78,9 +75,7 @@ export function createAuthService(client, baseUrl) {
       );
       // For a confirmed address Supabase reports success with no identities, and sends no email.
       if (data.user?.identities?.length === 0)
-        throw Object.assign(new Error('User already registered'), {
-          code: 'user_already_exists',
-        });
+        throw Object.assign(new Error('User already registered'), { code: 'user_already_exists' });
       return data;
     },
     async resendConfirmation(email) {
@@ -93,21 +88,14 @@ export function createAuthService(client, baseUrl) {
       );
     },
     async login(email, password) {
-      return check(
-        await requireClient().auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        }),
-      );
+      return check(await requireClient().auth.signInWithPassword({ email: email.trim(), password }));
     },
     async logout() {
       check(await requireClient().auth.signOut());
     },
     async reset(email) {
       return check(
-        await requireClient().auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: url('reset-password.html'),
-        }),
+        await requireClient().auth.resetPasswordForEmail(email.trim(), { redirectTo: url('reset-password.html') }),
       );
     },
     async updatePassword(password, confirmation) {
@@ -118,13 +106,7 @@ export function createAuthService(client, baseUrl) {
     async user() {
       if (!client) return null;
       const { data, error } = await client.auth.getUser();
-      if (
-        error &&
-        !['AuthSessionMissingError'].includes(error.name) &&
-        !['refresh_token_not_found', 'refresh_token_already_used', 'session_not_found'].includes(error.code)
-      )
-        throw error;
-      if (error) return null;
+      if (error && error.name !== 'AuthSessionMissingError') throw error;
       return data?.user || null;
     },
   };

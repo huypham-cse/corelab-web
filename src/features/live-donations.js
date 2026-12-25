@@ -21,25 +21,7 @@ export async function initLiveDonations(supabase) {
   const qr = get('live-payment-qr');
   // The transfer details below the code are enough on their own when the image service is down.
   qr.addEventListener('error', () => (qr.hidden = true));
-  // The random receipt ID is the only persisted value. Never store donor details or passwords.
-  const receiptKey = 'corelab-receipt';
-  const receipt = () => {
-    try {
-      return localStorage.getItem(receiptKey) || sessionStorage.getItem(receiptKey);
-    } catch {
-      return null;
-    }
-  };
-  const remember = (value) => {
-    for (const storage of [() => localStorage, () => sessionStorage]) {
-      try {
-        value ? storage().setItem(receiptKey, value) : storage().removeItem(receiptKey);
-      } catch {
-        /* Checkout still works when browser storage is blocked. */
-      }
-    }
-  };
-  let id = receipt() || crypto.randomUUID();
+  let id = sessionStorage.getItem('corelab-receipt') || crypto.randomUUID();
   let timer;
   let current;
   let sequence = 0;
@@ -54,9 +36,7 @@ export async function initLiveDonations(supabase) {
     });
   }
   async function request(body) {
-    const { data, error } = await supabase.functions.invoke('corelab-donate', {
-      body,
-    });
+    const { data, error } = await supabase.functions.invoke('corelab-donate', { body });
     if (error) throw error;
     return data;
   }
@@ -74,10 +54,7 @@ export async function initLiveDonations(supabase) {
     get('live-bank-account').textContent = data.bank.account;
     get('live-pay-amount').textContent = currency(data.amount);
     get('live-pay-code').textContent = data.code;
-    const params = new URLSearchParams({
-      amount: String(data.amount),
-      addInfo: data.code,
-    });
+    const params = new URLSearchParams({ amount: String(data.amount), addInfo: data.code });
     const first = !qr.getAttribute('src');
     if (!data.paid_at && first)
       qr.src = 'https://img.vietqr.io/image/' + data.bank.bin + '-' + data.bank.account + '-compact2.png?' + params;
@@ -114,19 +91,6 @@ export async function initLiveDonations(supabase) {
   setState('open');
   form.hidden = false;
   note.hidden = true;
-  // Prefill from the authenticated user's profile, without overwriting typed input.
-  supabase.auth
-    .getUser()
-    .then(async ({ data }) => {
-      const user = data?.user;
-      if (!user) return;
-      const { data: profile } = await supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle();
-      const nameInput = get('live-donation-name');
-      const emailInput = get('live-donation-email');
-      if (!nameInput.value) nameInput.value = profile?.full_name || user.user_metadata?.full_name || '';
-      if (!emailInput.value) emailInput.value = user.email || '';
-    })
-    .catch(() => {});
   const presets = [...form.querySelectorAll('[data-preset]')];
   const describe = () => {
     presets.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.preset === amount.value)));
@@ -142,7 +106,6 @@ export async function initLiveDonations(supabase) {
   get('live-donation-next').addEventListener('click', () => {
     if (!validate(form.querySelector('[data-donate-section="1"]'))) return;
     step(2);
-    get('live-step-amount').textContent = currency(Number(amount.value));
     get('live-donation-name').focus();
   });
   get('live-donation-back').addEventListener('click', () => {
@@ -163,7 +126,7 @@ export async function initLiveDonations(supabase) {
       anonymous: get('live-donation-anon').checked,
     };
     // Keep this id for retries if the request arrives but the response gets lost.
-    remember(id);
+    sessionStorage.setItem('corelab-receipt', id);
     try {
       const data = await request(body);
       note.hidden = false;
@@ -182,7 +145,7 @@ export async function initLiveDonations(supabase) {
   copyButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(current.code);
-      note.textContent = 'Đã sao chép mã chuyển khoản. Hãy giữ nguyên mã khi chuyển tiền.';
+      note.textContent = 'Đã sao chép nội dung chuyển khoản.';
     } catch {
       note.textContent = 'Hãy sao chép thủ công mã hiển thị ở mục Nội dung chuyển khoản.';
     }
@@ -192,13 +155,9 @@ export async function initLiveDonations(supabase) {
     clearTimeout(timer);
     current = undefined;
     id = crypto.randomUUID();
-    remember(null);
+    sessionStorage.removeItem('corelab-receipt');
     qr.removeAttribute('src');
-    const name = get('live-donation-name').value;
-    const email = get('live-donation-email').value;
     form.reset();
-    get('live-donation-name').value = name;
-    get('live-donation-email').value = email;
     describe();
     setState('open');
     step(1);
@@ -206,7 +165,7 @@ export async function initLiveDonations(supabase) {
     form.hidden = false;
     amount.focus();
   });
-  if (receipt()) {
+  if (sessionStorage.getItem('corelab-receipt')) {
     try {
       const data = await request({ action: 'status', id });
       note.hidden = false;

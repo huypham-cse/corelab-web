@@ -25,8 +25,7 @@
       <nav id="main-nav" aria-label="Điều hướng chính">
         <a href="./index.html">Bộ kit</a><a href="./virtual-lab.html">Phòng thí nghiệm ảo</a
         ><a href="./fund.html">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a
-        ><a href="./account.html" data-account-nav aria-current="page">Tài khoản</a
-        ><a class="nav-give" href="./donate.html">Ủng hộ</a>
+        ><a href="./account.html" aria-current="page">Tài khoản</a><a class="nav-give" href="./donate.html">Ủng hộ</a>
       </nav>
     </header>
     <main id="main">
@@ -58,33 +57,6 @@
               </div>
             </dl>
           </div>
-          <form id="profile-edit" class="auth-form" hidden>
-            <h2>Chỉnh sửa hồ sơ</h2>
-            <label class="field" for="profile-name"
-              ><span>Họ và tên</span
-              ><input
-                id="profile-name"
-                name="profile-name"
-                type="text"
-                required
-                autocomplete="name"
-                minlength="2"
-                maxlength="120" /></label
-            ><label class="field" for="profile-username"
-              ><span>Tên tài khoản</span
-              ><input
-                id="profile-username"
-                name="profile-username"
-                type="text"
-                required
-                autocomplete="username"
-                pattern="[a-zA-Z0-9_]{3,30}"
-                maxlength="30"
-            /></label>
-            <p class="fine">Email dùng để đăng nhập không thay đổi tại đây.</p>
-            <p class="form-status" role="status" aria-live="polite"></p>
-            <button class="button" type="submit">Lưu thay đổi</button>
-          </form>
         </section>
       </div>
     </main>
