@@ -13,30 +13,35 @@ const inRange = (value, min, max, name) => {
     throw new RangeError(`${name} ngoài phạm vi ${min}–${max}.`);
 };
 
-// 1. Torque. Distances in cm, forces counted in nuts.
+// 1. Torque. Distances in cm from the string at mark 10 of a 20 cm ruler, forces counted in nuts.
+export const REACH = 9.5; // The farthest a hook may slide from the string.
+const LEVEL = 0.11; // Torque a hand cannot tell from balance: a hook 1 mm away from the exact place.
 export function lever({ n1, d1, n2, d2 }) {
   inRange(n1, 0, 4, 'n₁');
   inRange(n2, 0, 4, 'n₂');
-  inRange(d1, 0, 7.4, 'd₁');
-  inRange(d2, 0, 7.4, 'd₂');
+  inRange(d1, 0, REACH, 'd₁');
+  inRange(d2, 0, REACH, 'd₂');
   const left = n1 ? (n1 + HOOK_NUTS) * d1 : 0;
   const right = n2 ? (n2 + HOOK_NUTS) * d2 : 0;
-  // The plastic ruler (about two nuts) hangs from its top edge, so its own weight rights it.
-  const tilt = Math.atan((right - left) / (2 * 1.3));
-  return { left, right, tilt: Math.max(-0.28, Math.min(0.28, tilt)), balanced: Math.abs(tilt) < 0.02 };
+  // Every step of a hook changes the angle: quickly near balance, gently far away, never past 0.3 rad.
+  // A real ruler would swing almost upright, so the angle shows the direction and the size, not degrees.
+  const excess = Math.max(0, Math.abs(right - left) - LEVEL);
+  const tilt = (Math.sign(right - left) * 0.3 * excess) / (excess + 2.5);
+  return { left, right, tilt, balanced: excess === 0 };
 }
+/** How far the left hook may slide so that n2 nuts can still balance it within reach. */
+export const leftLimit = ({ n1, n2 }) => Math.min(REACH, (REACH * (n2 + HOOK_NUTS)) / (n1 + HOOK_NUTS));
 export const balanceArm = ({ n1, d1, n2 }) => ((n1 + HOOK_NUTS) * d1) / (n2 + HOOK_NUTS);
 
-// 2 and 6. A 7 cm rubber band. Each nut stretches it about 1 mm; rubber stiffens very slightly.
-export const BANDS = [
-  { a: 7.6, b: 8.2 },
-  { a: 7.5, b: 8.1 },
+// 2. Whole round bands (assumed): 6 cm long when pulled flat. Both strands share the load, so a loop
+// stretches about 0.5 mm per nut, half as much as the single cut band of experiment 6.
+// a and b are the lengths with 2 and 8 nuts, from the pin to knot O.
+export const LOOPS = [
+  { a: 6.1, b: 6.4 },
+  { a: 6, b: 6.3 },
 ];
-export function bandLength(nuts, band = BANDS[0]) {
-  inRange(nuts, 0, 12, 'Số đai ốc');
-  return band.a + ((nuts - 2) * (band.b - band.a)) / 6;
-}
 export const bandNuts = (length, band) => Math.max(0, 2 + (6 * (length - band.a)) / (band.b - band.a));
+// 6. One cut, straight 7 cm band. Each nut stretches it about 1 mm; rubber stiffens very slightly.
 export function hookeLength(nuts) {
   inRange(nuts, 2, 10, 'Số đai ốc');
   const extra = nuts - 2;
@@ -45,7 +50,7 @@ export function hookeLength(nuts) {
 
 // Knot O settles where both bands and the load balance. Pins at (-p, 0) and (p, -drop), y up, in cm.
 export function concurrent({ spread, drop = 0, nuts = 8 }) {
-  inRange(spread, 3, 6, 'Khoảng cách đinh');
+  inRange(spread, 2.5, 5, 'Khoảng cách đinh');
   inRange(drop, 0, 3, 'Độ lệch cao');
   const pins = [
     [-spread, 0],
@@ -56,14 +61,14 @@ export function concurrent({ spread, drop = 0, nuts = 8 }) {
     let fy = -nuts;
     pins.forEach(([px, py], i) => {
       const length = Math.hypot(px - x, py - y);
-      const force = bandNuts(length, BANDS[i]);
+      const force = bandNuts(length, LOOPS[i]);
       fx += (force * (px - x)) / length;
       fy += (force * (py - y)) / length;
     });
     return [fx, fy];
   };
   let x = 0;
-  let y = -Math.sqrt(8.1 * 8.1 - spread * spread) - drop / 2; // Start with both bands stretched.
+  let y = -Math.sqrt(6.3 * 6.3 - spread * spread) - drop / 2; // Start with both loops stretched.
   for (let i = 0; i < 60; i++) {
     const [fx, fy] = pull(x, y);
     if (Math.hypot(fx, fy) < 1e-10) break;
@@ -87,7 +92,7 @@ export function concurrent({ spread, drop = 0, nuts = 8 }) {
     y,
     pins,
     lengths,
-    forces: lengths.map((l, i) => bandNuts(l, BANDS[i])),
+    forces: lengths.map((l, i) => bandNuts(l, LOOPS[i])),
     alpha: Math.abs(angles[0] - angles[1]),
   };
 }
@@ -97,13 +102,15 @@ export function resultant(f1, f2, alphaDegrees) {
 
 // 3. Cart released at mark 24 on the 28.5 cm base board, rolling towards mark 0.
 export const BOARD_CM = 28.5;
-export function ramp({ height, nuts = 0 }) {
+/** vary, from -1 to 1, is the luck of one release: dust on the axles, a hand that lets go unevenly. */
+export function ramp({ height, nuts = 0, vary }) {
   inRange(height, 3, 10, 'Độ cao chồng sách');
   const sin = height / BOARD_CM;
   const cos = Math.sqrt(1 - sin * sin);
   const mass = CART_KG + nuts * NUT_KG;
   const wheels = 1 + (0.08 * CART_KG) / mass; // Spinning wheels hold a little kinetic energy.
-  const acceleration = (G * (sin - FRICTION * cos)) / wheels;
+  const luck = vary === undefined ? 1 : 0.965 + 0.065 * vary; // Assumed. Never enough to gain energy.
+  const acceleration = (luck * G * (sin - FRICTION * cos)) / wheels;
   return {
     sin,
     mass,
@@ -151,9 +158,10 @@ export function collision({ type, speed, nuts2 = 0 }) {
   };
 }
 
-// 5. Cart on a 15 cm rod. Friction slows it, so the motion is only nearly uniform.
+// 5. Cart on a rod: 15 cm in the kit, r cm in the lab. Friction slows it, so the motion is only nearly uniform.
 export const RADIUS_M = 0.15;
-export function orbit({ speed, nuts = 0 }) {
+export function orbit({ speed, nuts = 0, r = 15 }) {
+  inRange(r, 10, 20, 'Bán kính');
   inRange(speed, 0.45, 1, 'Tốc độ đẩy');
   const decel = FRICTION * G;
   const mass = CART_KG + nuts * NUT_KG;
@@ -162,16 +170,18 @@ export function orbit({ speed, nuts = 0 }) {
     const time = Math.min(t, stop);
     return speed * time - (decel * time * time) / 2;
   };
-  const lap = 2 * Math.PI * RADIUS_M;
+  const lap = (2 * Math.PI * r) / 100;
+  const timeOver = (metres) => (speed - Math.sqrt(speed * speed - 2 * decel * metres)) / decel;
   return {
     mass,
     stop,
     distance,
     laps: (t) => distance(t) / lap,
-    timeFor: (laps) => (speed - Math.sqrt(speed * speed - 2 * decel * laps * lap)) / decel,
+    timeOver,
+    timeFor: (laps) => timeOver(laps * lap),
   };
 }
-export const centripetal = (mass, speed) => (mass * speed * speed) / RADIUS_M;
+export const centripetal = (mass, speed, radius = RADIUS_M) => (mass * speed * speed) / radius;
 
 // Best line through the origin: slope of y against x.
 export function slopeThroughOrigin(points) {
@@ -179,3 +189,32 @@ export function slopeThroughOrigin(points) {
   return xx ? points.reduce((sum, [x, y]) => sum + x * y, 0) / xx : NaN;
 }
 export const differencePercent = (a, b) => (a || b ? (Math.abs(a - b) / ((Math.abs(a) + Math.abs(b)) / 2)) * 100 : 0);
+
+// The two carts on the homepage: any speed, either direction, a hand may hold one. Positions in cm.
+const PLAY = { reach: 11.6, bounce: 0.92, edge: 0.45 }; // reach: centre to centre when the bumper touches cart 2
+/** Moves carts { x, v, m, held } by dt seconds between two soft edges at ±wall. */
+export function rollCarts([one, two], dt, wall) {
+  const decel = 100 * FRICTION * G;
+  for (const c of [one, two]) {
+    if (c.held) continue;
+    c.x += c.v * dt;
+    c.v = Math.sign(c.v) * Math.max(0, Math.abs(c.v) - decel * dt);
+    if (Math.abs(c.x) > wall && c.x * c.v > 0) c.v *= -PLAY.edge;
+  }
+  const overlap = one.x + PLAY.reach - two.x;
+  if (overlap <= 0) return;
+  // A held cart does not give way.
+  const m1 = one.held ? 1e9 : one.m;
+  const m2 = two.held ? 1e9 : two.m;
+  const closing = one.v - two.v;
+  if (closing > 0) {
+    const impulse = ((1 + PLAY.bounce) * closing * m1 * m2) / (m1 + m2);
+    one.v -= impulse / m1;
+    two.v += impulse / m2;
+  }
+  one.x -= (overlap * m2) / (m1 + m2);
+  two.x += (overlap * m1) / (m1 + m2);
+  // Neither can be pushed out of reach.
+  two.x = Math.min(two.x, wall);
+  one.x = Math.max(Math.min(one.x, two.x - PLAY.reach), Math.min(-wall, one.x));
+}

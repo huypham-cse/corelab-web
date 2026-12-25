@@ -22,58 +22,69 @@ export async function createLabScene(host, id, { initial, onGrip }) {
     enablePan: false,
     maxPolarAngle: 1.54,
     rotateSpeed: 0.6,
+    zoomSpeed: 2,
   });
-  // The page keeps wheel scrolling; zoom needs Ctrl or a pinch, as in maps.
-  controls.enableZoom = false;
-  renderer.domElement.addEventListener(
-    'wheel',
-    (event) => {
-      controls.enableZoom = event.ctrlKey;
-    },
-    { capture: true, passive: true },
-  );
+  // The wheel zooms over the picture. One finger scrolls or turns; two fingers zoom.
   const touches = new Set();
   const track = (event) => {
     if (event.pointerType !== 'touch') return;
     if (event.type === 'pointerdown') touches.add(event.pointerId);
     else touches.delete(event.pointerId);
-    controls.enableZoom = touches.size > 1;
+    controls.enableZoom = touches.size !== 1;
   };
   for (const type of ['pointerdown', 'pointerup', 'pointercancel'])
     renderer.domElement.addEventListener(type, track, true);
 
+  // A long lens stands far away: keep it inside the clipping range, and keep depth precise.
+  Object.assign(camera, { near: 4, far: 2000 });
   let preset = 'angle';
   let flight = null;
+  const LENS = camera.fov;
   const probe = new THREE.PerspectiveCamera();
   function aim(name) {
     const view = rig.views[name];
     probe.copy(camera);
+    probe.fov = view.fov || LENS;
     probe.aspect = camera.aspect;
     frameView(
       { camera: probe, size: stage.size },
       view,
       stage.size.width < 700 ? { cy: 0.46, rw: 0.92, rh: 0.72 } : { cy: 0.48, rw: 0.92, rh: 0.8 },
     );
-    return { position: probe.position.clone(), target: new THREE.Vector3(...view.at) };
+    return { position: probe.position.clone(), target: new THREE.Vector3(...view.at), fov: probe.fov };
+  }
+  /** What the picture is wide, whatever the lens: used to change lens without a jump in size. */
+  const spread = (fov) => Math.tan((fov * Math.PI) / 360);
+  function setLens(fov) {
+    camera.fov = fov;
+    camera.updateProjectionMatrix();
+  }
+  /** Puts the camera exactly at the end of its flight, and lets the visitor zoom from there. */
+  function land() {
+    const { position, target, fov } = flight;
+    const distance = position.distanceTo(target);
+    controls.minDistance = distance * 0.35;
+    controls.maxDistance = distance * 1.9;
+    setLens(fov);
+    camera.position.copy(position);
+    controls.target.copy(target);
+    flight = null;
   }
   function view(name, instant) {
     preset = name;
     flight = aim(name);
-    const distance = flight.position.distanceTo(flight.target);
-    controls.minDistance = distance * 0.35;
-    controls.maxDistance = distance * 1.9;
-    if (instant || reducedMotion.matches) {
-      camera.position.copy(flight.position);
-      controls.target.copy(flight.target);
-      flight = null;
-    }
+    controls.minDistance = 0;
+    controls.maxDistance = Infinity;
+    if (instant || reducedMotion.matches) land();
     host
       .closest('#lab')
       ?.querySelectorAll('[data-view]')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
     stage.request();
   }
-  controls.addEventListener('start', () => (flight = null));
+  controls.addEventListener('start', () => {
+    if (flight) land();
+  });
   controls.addEventListener('change', () => stage.request());
   stage.onResize = () => view(preset, true);
 
@@ -136,9 +147,19 @@ export async function createLabScene(host, id, { initial, onGrip }) {
     if (rig.animate(dt)) moving = true;
     if (flight) {
       const k = 1 - Math.exp(-dt * 6);
-      camera.position.lerp(flight.position, k);
+      const from = camera.position.clone().sub(controls.target);
+      const to = flight.position.clone().sub(flight.target);
+      const size = from.length() * spread(camera.fov);
+      const wanted = to.length() * spread(flight.fov);
+      setLens(camera.fov + (flight.fov - camera.fov) * k);
       controls.target.lerp(flight.target, k);
-      if (camera.position.distanceTo(flight.position) < 0.02) flight = null;
+      const direction = from.normalize().lerp(to.normalize(), k).normalize();
+      camera.position
+        .copy(controls.target)
+        .addScaledVector(direction, (size + (wanted - size) * k) / spread(camera.fov));
+      const done =
+        Math.abs(size - wanted) < 0.01 && Math.abs(camera.fov - flight.fov) < 0.02 && direction.distanceTo(to) < 1e-3;
+      if (done) land();
       else moving = true;
     }
     if (controls.update()) moving = true;
@@ -153,7 +174,9 @@ export async function createLabScene(host, id, { initial, onGrip }) {
     stage,
     view,
     set(state, instant) {
+      const before = rig.frame?.();
       rig.set(state, instant);
+      if (rig.frame && rig.frame() !== before) view(preset, instant);
       stage.request();
     },
     assemble(to, instant = false) {

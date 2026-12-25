@@ -6,7 +6,34 @@ export const img = (name, alt = '', cls = '', extra = '') => {
   return `<img src="./assets/web/${name}.${type}" width="${size[0]}" height="${size[1]}" alt="${alt}"${cls ? ` class="${cls}"` : ''} ${extra}>`;
 };
 export const description =
-  'CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa Vật lí.';
+  'CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học.';
+
+// One sentence for search results and link previews, by page title.
+const descriptions = {
+  'Bộ kit thí nghiệm Vật lí 10':
+    'Mở thử hộp kit 30 × 20 × 5 cm của CoreLab: hai xe lăn bìa, đai ốc, dây thun, bảng đo và sổ tay cho sáu thí nghiệm cơ học lớp 10.',
+  'Phòng thí nghiệm ảo':
+    'Sáu thí nghiệm cơ học lớp 10 trên mô hình 3D. Bạn tự dự đoán, lắp, đo và rút ra kết luận, không cần tài khoản.',
+  'Thí nghiệm':
+    'Làm thí nghiệm theo bảy bước trên mô hình 3D, tự đọc số đo và điền phiếu số liệu như trong sổ tay CoreLab.',
+  'Định luật II Newton':
+    'Bài mở rộng: đổi lực kéo và khối lượng của xe để xem gia tốc thay đổi thế nào, khoảng 15 phút.',
+  'Quy chuẩn thí nghiệm': 'Cách CoreLab soạn một bài thí nghiệm, dành cho giáo viên và người muốn viết thêm bài.',
+  'Quỹ bộ kit': 'Tổng số tiền quỹ bộ kit CoreLab đã nhận và cách mỗi khoản góp được xác nhận với ngân hàng.',
+  'Ủng hộ bộ kit': 'Góp tiền làm bộ kit thí nghiệm Vật lí 10 cho lớp học bằng mã QR điền sẵn số tiền và ghi chú.',
+  'Liên hệ': 'Hỏi về bộ kit, báo thiếu món, dùng CoreLab trong lớp hoặc nhờ kiểm tra khoản góp.',
+  'Đăng nhập': 'Đăng nhập CoreLab để xem lại phiếu số liệu đã lưu.',
+  'Đăng ký': 'Tạo tài khoản CoreLab để lưu phiếu số liệu và xem lại trên máy khác.',
+  'Quên mật khẩu': 'Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu CoreLab.',
+  'Đặt lại mật khẩu': 'Đặt mật khẩu mới cho tài khoản CoreLab từ liên kết trong email.',
+  'Xác nhận tài khoản': 'Xác nhận email để hoàn tất tài khoản CoreLab.',
+  'Hồ sơ': 'Xem và sửa thông tin tài khoản CoreLab của bạn.',
+  'Phiếu đã lưu': 'Các phiếu số liệu bạn đã lưu vào tài khoản CoreLab.',
+  'Khoản đóng góp': 'Các khoản bạn đã góp cho quỹ bộ kit CoreLab và trạng thái của từng khoản.',
+  'Không tìm thấy trang này': 'Địa chỉ này không có trên trang CoreLab.',
+  'Hệ thống thiết kế': 'Màu, chữ và thành phần giao diện của trang CoreLab, dành cho người làm web.',
+};
+const site = 'https://huypham-cse.github.io/corelab-web/'; // Link previews need an absolute image address.
 
 const links = [
   ['index.html', 'Bộ kit'],
@@ -21,7 +48,7 @@ export const nav = (active = '') =>
     .join('')}<a class="nav-give" href="./donate.html">Ủng hộ</a></nav></header>`;
 
 export const footer = () =>
-  `<footer class="site-footer"><div class="footer-top">${img('wordmark', 'CoreLab, Bring Physics Experiment to Everyone', 'footer-mark', 'loading="lazy"')}<nav aria-label="Các bài thí nghiệm"><h2>Sáu thí nghiệm</h2>${experiments.map((e) => `<a href="./simulation.html?bai=${e.id}">${e.name}</a>`).join('')}</nav><nav aria-label="Dự án"><h2>Dự án</h2><a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a></nav><nav aria-label="Dành cho giáo viên và người đóng góp"><h2>Tài liệu</h2><a href="./newton.html">Bài mở rộng: định luật II Newton</a><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a><a href="./themes.html">Hệ thống thiết kế</a></nav></div><div class="page-foot"><p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiment to Everyone</span></p><p><button type="button" data-policy="terms">Điều khoản</button> <button type="button" data-policy="privacy">Bảo mật</button></p></div></footer>`;
+  `<footer class="site-footer"><div class="footer-top">${img('wordmark', 'CoreLab, Bring Physics Experiments to Everyone', 'footer-mark', 'loading="lazy"')}<nav aria-label="Các bài thí nghiệm"><h2>Sáu thí nghiệm</h2>${experiments.map((e) => `<a href="./simulation.html?bai=${e.id}">${e.name}</a>`).join('')}</nav><nav aria-label="Dự án"><h2>Dự án</h2><a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a></nav><nav aria-label="Học thêm"><h2>Học thêm</h2><a href="./virtual-lab.html">Phòng thí nghiệm ảo</a><a href="./newton.html">Bài mở rộng: định luật II Newton</a></nav></div><div class="page-foot"><p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiments to Everyone</span></p><p><button type="button" data-policy="terms">Điều khoản</button> <button type="button" data-policy="privacy">Bảo mật</button></p></div></footer>`;
 
 export const accountSidebar = (active) =>
   `<aside class="account-sidebar" aria-label="Quản lí tài khoản">${[
@@ -40,9 +67,9 @@ export const doc = (
   active,
   content,
   body = '',
-  { head = '', foot = true, header = nav(active), about = description } = {},
+  { head = '', foot = true, header = nav(active), about = descriptions[title] || description } = {},
 ) =>
-  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2c7d"><meta name="description" content="${about}"><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/web/favicon.png">${head}<script>document.documentElement.classList.add('js')</script></head><body ${body}>${header}<main id="main">${content}</main>${foot ? footer() : ''}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog" aria-labelledby="policy-title"><button class="dialog-close" type="button" aria-label="Đóng">×</button><h2 id="policy-title"></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;
+  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2c7d"><meta name="description" content="${about}"><meta property="og:type" content="website"><meta property="og:site_name" content="CoreLab"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:image" content="${site}assets/web/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hộp kit thí nghiệm Vật lí 10 của CoreLab"><meta name="twitter:card" content="summary_large_image"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/web/favicon.png">${head}<script>document.documentElement.classList.add('js')</script></head><body ${body}>${header}<main id="main">${content}</main>${foot ? footer() : ''}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog" aria-labelledby="policy-title"><button class="dialog-close" type="button" aria-label="Đóng">×</button><h2 id="policy-title"></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;
 
 // Line icons redrawn from the lid of the box.
 const icon = (body) =>
@@ -54,8 +81,8 @@ export const experiments = [
     name: 'Moment lực',
     book: 'Bài 21',
     pages: 'tr. 83–85',
-    hook: 'Vì sao một đai ốc cân được hai đai ốc?',
-    idea: 'Trượt móc chữ S dọc theo thước cho tới khi thước nằm ngang, rồi so sánh hai tích n·d.',
+    hook: 'Vì sao một đai ốc giữ thăng bằng được với hai đai ốc?',
+    idea: 'Trượt móc dọc theo thước cho tới khi thước nằm ngang, rồi so sánh hai tích n·d.',
     alt: 'Thước nhựa treo ở điểm C trên bảng đo, hai đai ốc bên trái và một đai ốc bên phải',
     icon: icon(
       `<circle cx="32" cy="5" r="2.5"/><path d="M32 8v9M8 17h48v9H8zM18 26v-4M26 26v-4M40 26v-4"/>${warm('<circle cx="20" cy="34" r="4"/><circle cx="20" cy="42" r="4"/><circle cx="48" cy="34" r="4"/>')}`,
@@ -66,9 +93,9 @@ export const experiments = [
     name: 'Tổng hợp lực',
     book: 'Bài 22',
     pages: 'tr. 86–89',
-    hook: 'Hai sợi thun cùng kéo. Cộng lại được bao nhiêu?',
-    idea: 'Dùng hai sợi thun làm lực kế, đo góc giữa chúng rồi dựng hình bình hành.',
-    alt: 'Hai sợi thun ghim trên bảng đo cùng giữ một chuỗi tám đai ốc, có thước đo độ ở nút O',
+    hook: 'Hai vòng thun cùng kéo một vật. Lực tổng hợp lớn bao nhiêu?',
+    idea: 'Dùng hai vòng thun làm lực kế, đo góc giữa chúng rồi dựng hình bình hành.',
+    alt: 'Hai vòng thun ghim trên bảng đo cùng giữ một chuỗi tám đai ốc, có thước đo độ ở nút O',
     icon: icon(
       `<path d="M32 44L12 20M32 44L52 20M12 28v-8h8M52 28v-8h-8"/><path d="M12 20L32 6L52 20" stroke-dasharray="4 5"/>${warm('<path d="M32 44V10M26 16l6-7l6 7"/>')}`,
     ),

@@ -10,7 +10,7 @@ src/templates/*.mjs --npm run generate--> web/*.html --vite build--> dist/ --> c
                       Supabase: Auth, tables with row-level security, Edge Functions
 ```
 
-Each page is a complete HTML document. There is no client-side router or framework. `src/main.js` runs on all 21 pages and starts every module; a module returns early when its markup is absent.
+Each page is a complete HTML document. There is no client-side router or framework. `src/main.js` runs on all 21 pages and on `404.html`, which GitHub Pages shows for an unknown address, and starts every module; a module returns early when its markup is absent.
 
 ## Where each feature lives
 
@@ -42,6 +42,8 @@ Each page is a complete HTML document. There is no client-side router or framewo
 | `kit/story.js`                 | Homepage scroll sequence                                                                         |
 | `kit/origin.js`, `kit/room.js` | Scenes of the origin story, and its drawing of a school lab                                      |
 | `kit/stills.js`                | Poses for the still images, rendered by `npm run assets:render`                                  |
+| `kit/reading.js`               | The live measuring board beside the homepage ruler                                               |
+| `kit/carts.js`                 | The two carts of the mission band                                                                |
 | `lab/models.js`                | Physics, with no drawing code                                                                    |
 | `lab/lessons.js`               | Content, controls, tables and checks of each lesson                                              |
 | `lab/lab.js`, `lab/scene.js`   | Workspace, and its 3D view                                                                       |
@@ -58,7 +60,7 @@ The homepage, origin story, lab and stills use the same parts, so a change to th
 
 **Accounts.** Auth uses the PKCE flow, so an email link must open in the browser that requested it. Account pages redirect signed-out visitors to `login.html?next=…`; `safeNext()` allows only known pages. A database trigger creates the profile at registration. Adding `?preview=1` to an account page shows its layout with sample data and no queries.
 
-**Donations.** The checkout asks `corelab-donate` whether giving is enabled and stays closed when it is not. See the [donation runbook](DONATIONS.md).
+**Donations.** The checkout asks `corelab-donate` whether giving is enabled. When it is not, donors get a trial QR code that holds no account, and the donation waits unpaid. See the [donation runbook](DONATIONS.md).
 
 ## Data and authorization
 
@@ -70,7 +72,7 @@ The homepage, origin story, lab and stills use the same parts, so a change to th
 | `donation_intents`                                   | Signed-in donor reads id, code, amount and dates of their own. Edge Functions write |
 | `corelab_edge_limits`                                | Edge Functions only                                                                 |
 | `corelab_fund_total()`                               | Everyone; returns the verified total and count only                                 |
-| `confirm_corelab_donation()`, `take_corelab_quota()` | Edge Functions only                                                                 |
+| `confirm_corelab_transfer()`, `take_corelab_quota()` | Edge Functions only                                                                 |
 
 Row-level security and column grants enforce this in the database. Hiding something in the browser is not access control.
 

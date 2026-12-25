@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/corelab-web/" />
+    <script>
+      if (!location.pathname.startsWith("/corelab-web/")) document.querySelector("base").href = "/";
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b2c7d" />
+    <meta name="description" content="Địa chỉ này không có trên trang CoreLab." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CoreLab" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="Không tìm thấy trang này" />
+    <meta property="og:description" content="Địa chỉ này không có trên trang CoreLab." />
+    <meta property="og:image" content="https://huypham-cse.github.io/corelab-web/assets/web/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hộp kit thí nghiệm Vật lí 10 của CoreLab" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <title>Không tìm thấy trang này | CoreLab</title>
+    <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="CoreLab, trang chủ"
+        ><img src="./assets/web/emblem.webp" width="160" height="160" alt="" /><span>CoreLab</span></a
+      ><button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav">
+        <i></i><i></i>
+      </button>
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <a href="./index.html">Bộ kit</a><a href="./virtual-lab.html">Phòng thí nghiệm ảo</a
+        ><a href="./fund.html">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a><a href="./account.html">Tài khoản</a
+        ><a class="nav-give" href="./donate.html">Ủng hộ</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="not-found">
+        <div>
+          <h1>Không tìm thấy trang này</h1>
+          <p class="lead">Địa chỉ có thể bị gõ nhầm hoặc trang đã đổi tên.</p>
+          <p class="actions">
+            <a class="button" href="./index.html">Về trang chủ</a
+            ><a class="button button-quiet" href="./virtual-lab.html">Vào phòng thí nghiệm ảo</a>
+          </p>
+        </div>
+        <img src="./assets/web/kit-open.webp" width="1200" height="1000" alt="" />
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <img
+          src="./assets/web/wordmark.webp"
+          width="900"
+          height="450"
+          alt="CoreLab, Bring Physics Experiments to Everyone"
+          class="footer-mark"
+          loading="lazy"
+        />
+        <nav aria-label="Các bài thí nghiệm">
+          <h2>Sáu thí nghiệm</h2>
+          <a href="./simulation.html?bai=moment-luc">Moment lực</a
+          ><a href="./simulation.html?bai=tong-hop-luc">Tổng hợp lực</a
+          ><a href="./simulation.html?bai=bao-toan-co-nang">Bảo toàn cơ năng</a
+          ><a href="./simulation.html?bai=va-cham">Va chạm mềm và đàn hồi</a
+          ><a href="./simulation.html?bai=luc-huong-tam">Lực hướng tâm</a
+          ><a href="./simulation.html?bai=dinh-luat-hooke">Định luật Hooke</a>
+        </nav>
+        <nav aria-label="Dự án">
+          <h2>Dự án</h2>
+          <a href="./index.html#su-menh">Vì sao có CoreLab</a><a href="./fund.html">Quỹ bộ kit</a
+          ><a href="./donate.html">Ủng hộ</a><a href="./contact.html">Liên hệ</a>
+        </nav>
+        <nav aria-label="Học thêm">
+          <h2>Học thêm</h2>
+          <a href="./virtual-lab.html">Phòng thí nghiệm ảo</a
+          ><a href="./newton.html">Bài mở rộng: định luật II Newton</a>
+        </nav>
+      </div>
+      <div class="page-foot">
+        <p>OPC 2026 · Dự án cộng đồng · <span lang="en">Bring Physics Experiments to Everyone</span></p>
+        <p>
+          <button type="button" data-policy="terms">Điều khoản</button>
+          <button type="button" data-policy="privacy">Bảo mật</button>
+        </p>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="policy-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" aria-label="Đóng">×</button>
+      <h2 id="policy-title"></h2>
+      <p></p>
+    </dialog>
+    <script type="module" src="../src/main.js"></script>
+  </body>
+</html>

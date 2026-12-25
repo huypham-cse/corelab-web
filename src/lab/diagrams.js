@@ -1,7 +1,7 @@
 // Flat drawings in the handbook's style, driven by the same state as the 3D scene. They are the light
 // mode for phones without WebGL, and the "Hình sổ tay" view for everyone else.
 import { subSvg } from '../lib/subscript.js';
-import { hookeLength, lever, concurrent, ramp } from './models.js';
+import { hookeLength, lever, LOOPS, concurrent, ramp } from './models.js';
 
 const NAVY = '#0b2c7d';
 const INK = '#14284b';
@@ -45,6 +45,12 @@ function load(x, y, count) {
     s += `<rect x="${x - 14}" y="${y + 30 + i * 12}" width="28" height="12" rx="1.5" fill="#aeb9c8" stroke="#55627a" stroke-width="1.5"/>`;
   return s;
 }
+/** A round band left whole: two strands between its ends. */
+function loop([x1, y1], [x2, y2]) {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  return `<rect x="-5" y="-5" width="${length + 10}" height="10" rx="5" transform="translate(${x1} ${y1}) rotate(${angle})" stroke="#e08e00" stroke-width="3"/>`;
+}
 function cartAt(x, y, label = '') {
   return `<g transform="translate(${x} ${y})"><rect x="-50" y="-42" width="100" height="32" fill="${KRAFT}" stroke="${KRAFT_EDGE}" stroke-width="2"/>${line(0, -42, 0, -10, RED, 2.5)}${[-28, 28].map((c) => `<circle cx="${c}" cy="-15" r="15" fill="${BLUE}" stroke="#12467f" stroke-width="2"/><circle cx="${c}" cy="-15" r="3" fill="#fff"/>`).join('')}${label ? text(-14, -22, label, { size: 15, fill: '#fff' }) : ''}</g>`;
 }
@@ -62,12 +68,17 @@ const drawings = {
     const { tilt } = lever(s);
     const y = CY + 10 * U;
     const degrees = (tilt * 180) / Math.PI;
-    let ruler = `<rect x="-150" y="0" width="300" height="40" fill="#fdf0b8" stroke="#a8842c" stroke-width="1.5"/>`;
-    for (let i = 0; i <= 150; i++)
-      ruler += line(-150 + i * 2, 0, -150 + i * 2, i % 10 ? (i % 5 ? 4 : 7) : 11, INK, i % 10 ? 0.5 : 1.2);
-    for (let i = 0; i <= 15; i += 5)
-      ruler += text(-150 + i * 20 + (i === 0 ? 8 : i === 15 ? -9 : 0), 26, i, { size: 13 });
-    const hang = (d, n) => (n ? load(CX + d * U * Math.cos(tilt), y + d * U * Math.sin(tilt) - 4, n) : '');
+    let ruler = `<rect x="-206" y="0" width="412" height="46" fill="#fdf0b8" fill-opacity=".55" stroke="#a8842c" stroke-width="1.5"/>`;
+    for (let i = 0; i <= 200; i++)
+      ruler += line(-200 + i * 2, 0, -200 + i * 2, i % 10 ? (i % 5 ? 4 : 7) : 11, INK, i % 10 ? 0.5 : 1.2);
+    // The ruler's own numbers sit below those printed on the box.
+    for (let i = 0; i <= 20; i += 5) ruler += text(-200 + i * 20, 38, i, { size: 13 });
+    // The red line marks the middle of the hook on both scales.
+    const hang = (d, n) => {
+      const x = CX + d * U * Math.cos(tilt);
+      const at = y + d * U * Math.sin(tilt);
+      return n ? load(x, at - 4, n) + line(x, at - 9, x, at + 30, RED, 1.6) : '';
+    };
     return (
       board() +
       line(CX, CY, CX, y, '#7a5230', 3) +
@@ -80,6 +91,11 @@ const drawings = {
     );
   },
   'tong-hop-luc'(s) {
+    if (s.calibrate) {
+      const { a, b } = LOOPS[s.calibrate.band];
+      const y = CY + (s.calibrate.nuts === 2 ? a : b) * U;
+      return board() + loop([CX, CY], [CX, y]) + load(CX, y, s.calibrate.nuts) + pin(CX, CY);
+    }
     const c = concurrent(s);
     const top = CY + U;
     const at = c.pins.map(([x, y]) => [CX + x * U, top - y * U]);
@@ -87,14 +103,14 @@ const drawings = {
     const angle = Math.round((c.alpha * 180) / Math.PI);
     return (
       board() +
-      at.map(([x, y]) => line(x, y, o[0], o[1], '#e08e00', 5)).join('') +
+      at.map((p) => loop(p, o)).join('') +
       load(o[0], o[1], 8) +
       at.map(([x, y]) => pin(x, y)).join('') +
       `<circle cx="${o[0]}" cy="${o[1]}" r="6" fill="${INK}"/>` +
       text(o[0] + 24, o[1] + 6, 'O') +
       text(o[0], o[1] - 44, 'α', { fill: RED, size: 20 }) +
-      text((at[0][0] + o[0]) / 2 - 30, (at[0][1] + o[1]) / 2, 'F₁', { fill: '#1e5aa8', size: 17 }) +
-      text((at[1][0] + o[0]) / 2 + 30, (at[1][1] + o[1]) / 2, 'F₂', { fill: '#1e5aa8', size: 17 }) +
+      text((at[0][0] + o[0]) / 2 - 26, (at[0][1] + o[1]) / 2 + 12, 'F₁', { fill: '#1e5aa8', size: 17 }) +
+      text((at[1][0] + o[0]) / 2 + 26, (at[1][1] + o[1]) / 2 + 12, 'F₂', { fill: '#1e5aa8', size: 17 }) +
       `<desc>${angle}</desc>`
     );
   },
@@ -155,22 +171,27 @@ const drawings = {
     );
   },
   'luc-huong-tam'(s) {
-    const r = 140;
-    const angle = s.rod ? s.distance / 15 : 0;
-    const x = s.rod ? 320 + r * Math.sin(angle) : 320 + (s.distance / 15) * r;
+    // Smaller for a wide circle, and for cart 2, whose path leaves the circle.
+    const scale = s.rod ? Math.min(1, 15 / s.r) : 0.82;
+    const r = (140 / 15) * s.r;
+    const angle = s.rod ? s.distance / s.r : 0;
+    const x = 320 + (s.rod ? r * Math.sin(angle) : (s.distance / 15) * 140);
     const y = s.rod ? 205 + r * Math.cos(angle) : 205 + r;
     const top = `<g transform="translate(${x} ${y}) rotate(${(-angle * 180) / Math.PI})">${[-26, 26].map((c) => `<rect x="${c - 14}" y="-42" width="28" height="11" rx="2" fill="${BLUE}" transform="rotate(${s.rod ? Math.sign(c) * -9 : 0} ${c} 0)"/><rect x="${c - 14}" y="31" width="28" height="11" rx="2" fill="${BLUE}" transform="rotate(${s.rod ? Math.sign(c) * -9 : 0} ${c} 0)"/>`).join('')}<rect x="-46" y="-28" width="92" height="56" fill="#e6c6a2" stroke="${KRAFT_EDGE}" stroke-width="2"/>${line(0, -28, 0, 28, RED, 2)}${line(-20, 0, 26, 0, NAVY, 3)}<path d="M26 -7L40 0L26 7Z" fill="${NAVY}"/></g>`;
     return (
-      `<circle cx="320" cy="205" r="${r}" stroke="#1e5aa8" stroke-width="2" stroke-dasharray="7 6"/>${line(320, 312, 320, 398, RED, 3)}<rect x="283" y="168" width="74" height="74" fill="${KRAFT}" stroke="${KRAFT_EDGE}" stroke-width="2"/>` +
+      `<g transform="translate(${s.rod ? 320 : 215} 205) scale(${scale}) translate(-320 -205)"><circle cx="320" cy="205" r="${r}" stroke="#1e5aa8" stroke-width="2" stroke-dasharray="7 6"/>` +
+      (s.rod ? '' : line(320, 205 + r, 620, 205 + r, RED, 2.5, 'stroke-dasharray="8 7"')) +
+      `${line(320, 205 + r - 33, 320, 205 + r + 53, RED, 3)}<rect x="283" y="168" width="74" height="74" fill="${KRAFT}" stroke="${KRAFT_EDGE}" stroke-width="2"/>` +
       (s.rod ? line(320, 205, x, y, '#b48a4a', 6) : '') +
       `<circle cx="320" cy="205" r="15" fill="${BLUE}" stroke="#12467f" stroke-width="2"/>` +
-      top
+      top +
+      '</g>'
     );
   },
 };
 const names = {
-  'moment-luc': 'Thước treo ở vạch 7,5 với đai ốc hai bên',
-  'tong-hop-luc': 'Hai sợi thun cùng giữ 8 đai ốc tại nút O',
+  'moment-luc': 'Thước treo ở vạch 10 với đai ốc hai bên',
+  'tong-hop-luc': 'Hai vòng thun cùng giữ 8 đai ốc tại nút O',
   'dinh-luat-hooke': 'Sợi thun treo đai ốc cạnh thước dọc',
   'bao-toan-co-nang': 'Xe lăn trên tấm nền kê nghiêng',
   'va-cham': 'Hai xe lăn trước tấm nền làm thước',

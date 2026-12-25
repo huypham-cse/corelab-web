@@ -10,7 +10,7 @@ One idea runs through it: a real measuring board answers a question that a page 
 | ------------ | ------------ | ----------------------------------------------------------------------------------------------------------------- |
 | 0 Opening    | `#mo-dau`    | The Hooke drawing from the handbook lifts off the page and becomes the 3D board. Touching the nuts pulls the band |
 | 1 Conditions | `#dieu-kien` | 100 squares, 38.73 of them filled, the five figures of the report on one axis, scope and source                   |
-| 2 Class      | `#tiet-hoc`  | Three reports of shortage, then two about people who built their own equipment                                    |
+| 2 Press      | `#tiet-hoc`  | Three reports of shortage, then two about people who built their own equipment                                    |
 | 3 Question   | `#cau-hoi`   | A blueprint of a school lab turns into the CoreLab box in the same view, then close-ups                           |
 | 4 Hope       | `#uoc-mo`    | The mission: what exists, what is aimed at, what is not done                                                      |
 | 5 Start      | `#bat-dau`   | The box closes in the first frame of the homepage                                                                 |

@@ -1,17 +1,24 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.120.1';
+import { transferNote } from './note.mjs';
 
 const env = (key: string) => Deno.env.get(key) ?? '';
 const allowed = env('CORELAB_SITE_ORIGINS')
   .split(',')
   .map((item) => item.trim());
-const bank = { bin: env('CORELAB_BANK_BIN'), account: env('CORELAB_BANK_ACCOUNT'), name: env('CORELAB_BANK_NAME') };
+const account = {
+  bin: env('CORELAB_BANK_BIN'),
+  account: env('CORELAB_BANK_ACCOUNT'),
+  name: env('CORELAB_BANK_NAME'),
+  // Without Casso the code still moves money, and a person confirms each transfer from the bank statement.
+  auto: !!env('CASSO_WEBHOOK_KEY') && !!env('CORELAB_CASSO_BANK_ABBREVIATION'),
+};
 const enabled =
   env('CORELAB_DONATIONS_ENABLED') === 'true' &&
-  !!env('CASSO_WEBHOOK_KEY') &&
-  !!env('CORELAB_CASSO_BANK_ABBREVIATION') &&
-  /^\d{6}$/.test(bank.bin) &&
-  /^\d{5,24}$/.test(bank.account) &&
-  !!bank.name;
+  /^\d{6}$/.test(account.bin) &&
+  /^[A-Z0-9]{5,19}$/.test(account.account) &&
+  !!account.name;
+// Until the account is set and donations are enabled, donations wait and the checkout shows a trial code.
+const bank = enabled ? account : null;
 const url = env('SUPABASE_URL');
 const admin = createClient(url, env('SUPABASE_SERVICE_ROLE_KEY'));
 const fields = 'id,code,amount,paid_at';
@@ -38,7 +45,6 @@ Deno.serve(async (req) => {
     return reply({}, 400);
   }
   if (input?.action === 'ready') return reply({ enabled });
-  if (!enabled) return reply({ error: 'Quỹ chưa mở nhận chuyển khoản.' }, 503);
   if (!/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(String(input?.id ?? ''))) return reply({}, 400);
   if (input.action === 'status') {
     const { data, error } = await admin.from('donation_intents').select(fields).eq('id', input.id).maybeSingle();
@@ -48,12 +54,14 @@ Deno.serve(async (req) => {
   if (input.action !== 'create') return reply({}, 400);
   const name = typeof input.name === 'string' ? input.name.trim() : '';
   const email = typeof input.email === 'string' ? input.email.trim() : '';
+  const message = typeof input.message === 'string' ? input.message.trim() : '';
   if (
     !Number.isInteger(input.amount) ||
     input.amount < 1000 ||
     input.amount > 1000000000 ||
     name.length < 2 ||
     name.length > 120 ||
+    message.length > 100 ||
     email.length > 254 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   )
@@ -65,25 +73,27 @@ Deno.serve(async (req) => {
   if (quota.error || !quota.data) return reply({}, quota.error ? 503 : 429);
   const bearer = req.headers.get('authorization')?.replace(/^Bearer /i, '');
   const auth = bearer?.split('.').length === 3 ? await admin.auth.getUser(bearer) : null;
-  const code = 'CL' + crypto.randomUUID().replaceAll('-', '').slice(0, 16).toUpperCase();
-  const { data, error } = await admin
-    .from('donation_intents')
-    .upsert(
-      {
+  const now = Date.now();
+  // Another donation may hold the same second; the note then takes the next free one.
+  for (let i = 0; i < 10; i++) {
+    const { data, error } = await admin
+      .from('donation_intents')
+      .insert({
         id: input.id,
-        code,
+        code: transferNote({ name, message, time: now + i * 1000 }),
         amount: input.amount,
         donor_name: name,
         email,
+        message: message || null,
         anonymous: input.anonymous === true,
         user_id: auth?.data.user?.id ?? null,
-      },
-      { onConflict: 'id', ignoreDuplicates: true },
-    )
-    .select(fields)
-    .maybeSingle();
-  if (error) return reply({}, 500);
-  if (data) return reply({ ...data, bank });
-  const previous = await admin.from('donation_intents').select(fields).eq('id', input.id).single();
-  return previous.error ? reply({}, 500) : reply({ ...previous.data, bank });
+      })
+      .select(fields)
+      .single();
+    if (data) return reply({ ...data, bank });
+    if (error?.code !== '23505') return reply({}, 500);
+    const previous = await admin.from('donation_intents').select(fields).eq('id', input.id).maybeSingle();
+    if (previous.data) return reply({ ...previous.data, bank });
+  }
+  return reply({}, 503);
 });

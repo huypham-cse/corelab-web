@@ -58,14 +58,14 @@ function transactionRows(rows) {
     return;
   }
   section.innerHTML =
-    '<div class="table-scroll" tabindex="0" role="region" aria-label="Khoản đóng góp, cuộn ngang được"><table><thead><tr><th>Thời gian</th><th>Mã phiếu</th><th>Số tiền</th><th>Trạng thái</th></tr></thead><tbody></tbody></table></div>';
+    '<div class="table-scroll" tabindex="0" role="region" aria-label="Khoản đóng góp, cuộn ngang được"><table><thead><tr><th>Thời gian</th><th>Ghi chú</th><th>Số tiền</th><th>Trạng thái</th></tr></thead><tbody></tbody></table></div>';
   const body = section.querySelector('tbody');
   for (const item of rows) {
     const row = body.insertRow();
     cell(row, when(item.created_at));
     cell(row, item.code);
     cell(row, money(item.amount) + ' ₫');
-    cell(row, item.paid_at ? 'Đã xác nhận' : 'Chờ đối soát');
+    cell(row, item.paid_at ? 'Đã xác nhận' : 'Chờ xác nhận với ngân hàng');
   }
 }
 

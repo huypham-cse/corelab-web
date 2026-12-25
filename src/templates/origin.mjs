@@ -12,10 +12,10 @@ const still = (name, alt) => `<div class="o-still">${img(name, alt, '', 'loading
 const chapters = [
   ['mo-dau', 'Chạm vào khoa học'],
   ['dieu-kien', 'Khi điều kiện chưa đồng đều'],
-  ['tiet-hoc', 'Đằng sau những con số'],
+  ['tiet-hoc', 'Báo chí nói gì'],
   ['cau-hoi', 'Một câu hỏi'],
   ['uoc-mo', 'Điều chúng mình hướng tới'],
-  ['bat-dau', 'Một cơ hội để bắt đầu'],
+  ['bat-dau', 'Bắt đầu thử'],
 ];
 const header = `<a class="skip-link" href="#main">Đến nội dung chính</a><header class="o-header"><a class="brand" href="./index.html" aria-label="CoreLab, trang chủ">${img('emblem', '')}<span>CoreLab</span></a><p>Chạm vào khoa học</p><a class="o-skip" href="./index.html">Bỏ qua giới thiệu</a></header>`;
 const plumb = `<nav class="plumb" aria-label="Các phần của câu chuyện"><i class="plumb-line" aria-hidden="true"></i><i class="plumb-nut" aria-hidden="true"></i>${chapters.map(([id, name], i) => `<a href="#${id}"${i ? '' : ' aria-current="step"'}><b>${i}</b><span>${name}</span></a>`).join('')}</nav>`;
@@ -27,6 +27,7 @@ const opening = `
    <div class="sheet" aria-hidden="true"><p><b>6</b>Thí nghiệm định luật Hooke</p><small>9 / 12</small></div>
    <div class="o-figure" data-figure>${diagram('dinh-luat-hooke', { n: 6 })}</div>
    <button class="o-touch" type="button" data-touch><span>Chạm vào đây</span></button>
+   <button class="o-turn" type="button" data-turn aria-label="Kéo để xoay hộp, hoặc dùng phím mũi tên"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 9c4 11 36 11 40 0M4 9l-1 8M4 9l7 3M44 9l1 8M44 9l-7 3"/></svg>Kéo để xoay hộp</button>
   </div>
   <div class="o-beat" data-beat="0" data-on>
    <h1><span>Có những điều</span> <span>không thể học</span> <span>chỉ bằng cách</span> <span><em>nhìn.</em></span></h1>
@@ -34,8 +35,8 @@ const opening = `
   </div>
   <div class="o-beat" data-beat="1" id="nho-va-hieu">
    <p class="o-formula" aria-label="F bằng k nhân delta l"><span aria-hidden="true">F = k·|Δℓ|</span></p>
-   <p class="o-say">Một công thức có thể ghi nhớ. <br>Một định luật có thể học thuộc.</p>
-   <p class="o-say strong">Nhưng để thật sự hiểu, ta cần được tự tay đặt câu hỏi, thử nghiệm và tìm ra câu trả lời.</p>
+   <p class="o-say">Công thức và định luật <br>đều có thể học thuộc.</p>
+   <p class="o-say strong">Muốn hiểu thật, bạn cần tự đặt câu hỏi và tự tay thử.</p>
   </div>
  </div>
 </section>`;
@@ -65,13 +66,13 @@ const data = `
  <div class="o-number"><p class="o-big"><span class="sr-only">38,73%</span><span aria-hidden="true" data-count="${share}">${percent(share)}</span><i aria-hidden="true">%</i></p><p>Tỷ lệ đáp ứng nhu cầu thiết bị dạy học tối thiểu ở cấp THPT.</p></div>
  <div class="o-why">
   <p>Những bài học thực hành cần nhiều hơn một cuốn sách giáo khoa. Với một môn thực nghiệm như Vật lí, đọc về một hiện tượng và tự mình quan sát hiện tượng ấy là hai việc cách nhau rất xa.</p>
-  <p>Khoảng trống này không nằm ở sự tò mò hay khả năng của học sinh. Nó nằm ở chỗ các bạn có gì trong tay để thử.</p>
+  <p>Học sinh không thiếu tò mò hay khả năng. Các bạn thiếu dụng cụ để thử.</p>
  </div>
  <div class="o-levels" data-watch>
   <h3>Cùng báo cáo, theo từng cấp học</h3>
   <dl>${[...report.levels, ['Trung bình cả nước', report.average]].map(([name, value], i) => `<div${name === 'THPT' ? ' class="here"' : i === 4 ? ' class="all"' : ''}><dt>${name}</dt><dd><i style="--v:${value}" aria-hidden="true"></i><b>${percent(value)}%</b></dd></div>`).join('')}</dl>
   <div class="o-axis" aria-hidden="true">${[0, 25, 50, 75, 100].map((v) => `<span style="--v:${v}">${v}</span>`).join('')}</div>
-  <p class="fine">50,63% là tỷ lệ đáp ứng nhu cầu thiết bị dạy học tối thiểu trung bình cả nước. Con số này trùng với số báo chí đã dẫn khi tổng kết năm học 2023–2024, nên đừng dùng nó để so sánh hai năm học. ${out(report.averageBefore, 'Xem bài đối chiếu', 'Pháp Luật TP.HCM, 19/8/2024')}</p>
+  <p class="fine">50,63% là tỷ lệ đáp ứng nhu cầu thiết bị dạy học tối thiểu trung bình cả nước. Báo chí cũng dẫn con số này cho năm học 2023–2024, nên chưa thể so sánh hai năm. ${out(report.averageBefore, 'Xem bài đối chiếu', 'Pháp Luật TP.HCM, 19/8/2024')}</p>
  </div>
  <div class="o-source"><p><b>Nguồn.</b> ${report.publisher}, <cite>${report.title}</cite>, ngày ${day(report.date)}, ${report.where}. ${out(report.url, 'Mở báo cáo gốc', 'PDF, trang 33')}</p><p>Số liệu tính chung thiết bị của mọi môn học. Đây không phải tỷ lệ phòng thí nghiệm Vật lí, tỷ lệ trường học hay tỷ lệ học sinh, và không phải khảo sát của CoreLab.</p></div>
 </section>`;
@@ -83,14 +84,14 @@ const clip = (id) => {
 };
 const press = `
 <section class="o-press" id="tiet-hoc" aria-labelledby="press-title">
- <div class="o-press-head"><h2 id="press-title">Đằng sau những con số là <em>những tiết học.</em></h2>
+ <div class="o-press-head"><h2 id="press-title">Báo chí nói gì về chuyện <em>dạy chay, học chay</em></h2>
  <p>Năm bài báo dưới đây do các tòa soạn thực hiện độc lập và không viết về CoreLab. Tiêu đề giữ nguyên văn, phần tóm tắt là của chúng mình. Ảnh chụp trang báo ngày 25/12/2026, đã ẩn quảng cáo và cắt gọn.</p></div>
  <div class="o-wall" data-watch>
   ${clip('nld')}
   ${clip('giaoduc')}
   ${clip('vov')}
  </div>
- <h2 class="o-turn">Và những người <br><em>không ngồi chờ.</em></h2>
+ <h2 class="o-turn">Những thầy cô và học sinh <br><em>tự làm dụng cụ</em></h2>
  <div class="o-wall o-makers" data-watch>
   ${clip('dantri')}
   ${clip('thoidai')}
@@ -108,10 +109,10 @@ const question = `
 <section class="o-scene o-room" id="cau-hoi" data-scene="room" style="--beats:7" aria-labelledby="question">
  <div class="o-frame">
   <div class="o-slot" data-slot></div>
-  <div class="o-beat" data-beat="0"><h2 id="question">Nếu một phòng thí nghiệm <em>không nhất thiết phải là một căn phòng?</em></h2></div>
+  <div class="o-beat" data-beat="0"><h2 id="question">Phòng thí nghiệm <em>có cần là một căn phòng không?</em></h2></div>
   <div class="o-beat" data-beat="1">
    <p class="o-say">Ta vẫn quen hình dung nó như thế này. Có bảng, có bàn dài, có tủ dụng cụ.</p>
-   ${still('room-lines', 'Bản vẽ nét một phòng thí nghiệm nhìn từ trên cao: bảng, năm bàn thí nghiệm và tủ dụng cụ')}
+   ${still('room-lines', 'Bản vẽ nét một phòng thí nghiệm nhìn từ trên cao: bảng có hình vẽ, năm bàn đặt dụng cụ, ghế tròn và tủ kính')}
   </div>
   <div class="o-beat" data-beat="2">
    <p class="o-say strong">Nếu những món đồ quen thuộc cũng ghép được thành một bộ thí nghiệm?</p>
@@ -119,7 +120,7 @@ const question = `
    ${still('room-kit', 'Hộp kit CoreLab mở nắp, đặt đúng vị trí của căn phòng trong bản vẽ')}
   </div>
   <div class="o-beat o-things" data-beat="3 4 5 6">
-   <h3>CoreLab ra đời từ một câu hỏi, <br>và từ những thứ thế này.</h3>
+   <h3>CoreLab bắt đầu <br>từ những món đồ này.</h3>
    <ul>${things.map((thing, i) => `<li data-thing="${i + 3}">${thing}</li>`).join('')}</ul>
    <p>Quan trọng nhất là cơ hội được tự tay thử.</p>
   </div>
@@ -129,11 +130,11 @@ const question = `
 const mission = `
 <section class="o-mission" id="uoc-mo" aria-labelledby="mission-title">
  <h2 id="mission-title">Mọi học sinh đều xứng đáng có cơ hội <em>tự tay khám phá khoa học.</em></h2>
- <p class="o-dream">Ước mơ khám phá không bắt đầu từ phòng thí nghiệm hiện đại. Nó bắt đầu từ một câu hỏi, và từ khoảnh khắc một học sinh tự tìm ra câu trả lời.</p>
+ <p class="o-dream">Không cần phòng thí nghiệm hiện đại mới làm được khoa học. Có câu hỏi và vài món đồ là bắt đầu được.</p>
  <dl>
   <div><dt>Đã có</dt><dd>Thiết kế bộ kit, sổ tay 12 trang và phòng thí nghiệm ảo với đủ sáu bài. Mở ra là dùng được, không cần tài khoản.</dd></div>
   <div><dt>Đang hướng tới</dt><dd>Những hộp kit thật đến được các lớp học còn thiếu điều kiện thực hành.</dd></div>
-  <div><dt>Chưa có</dt><dd>Số liệu về lớp học đã nhận kit. Khi nào có số thật, chúng mình sẽ công bố. Trước đó, trang này không ghi con số nào.</dd></div>
+  <div><dt>Chưa có</dt><dd>Khi có lớp nhận kit, chúng mình sẽ công bố số liệu ở đây.</dd></div>
  </dl>
  <p class="o-help">Bạn có thể góp sức bằng cách làm thử một bài rồi <a href="./contact.html">gửi nhận xét</a>, giới thiệu CoreLab với thầy cô dạy Vật lí, hoặc xem <a href="./fund.html">quỹ bộ kit</a> được ghi nhận thế nào.</p>
 </section>`;
@@ -143,8 +144,8 @@ const ending = `
  <div class="o-frame">
   <div class="o-slot" data-slot>${still('kit-hero', 'Hộp kit thí nghiệm Vật Lí 10 của CoreLab đã đóng nắp')}</div>
   <div class="o-beat" data-on>
-   <h2 id="end-title"><span>Một chiếc hộp nhỏ.</span> <span><em>Một cơ hội</em></span> <span><em>để bắt đầu.</em></span></h2>
-   <p>CoreLab không thể giải quyết mọi khoảng cách trong giáo dục. Nhưng mỗi lần được tự tay khám phá đều có ý nghĩa, và đôi khi hành trình ấy bắt đầu từ những điều rất đơn giản.</p>
+   <h2 id="end-title"><span>Mở hộp ra</span> <span><em>là bắt đầu được.</em></span></h2>
+   <p>CoreLab chưa giúp được mọi lớp học, nhưng mỗi hộp kit là thêm một nhóm học sinh được tự làm thí nghiệm.</p>
    <p class="actions"><a class="button" href="./index.html">Khám phá bộ kit CoreLab</a><a class="button button-quiet" href="./virtual-lab.html">Làm thử thí nghiệm</a></p>
    <p class="o-give"><a class="text-link" href="./donate.html">Đồng hành cùng CoreLab</a></p>
   </div>

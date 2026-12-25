@@ -16,6 +16,7 @@ import {
   materials,
   measuringStrip,
   needle,
+  PIN_FLUSH,
   plasticRuler,
   protractor,
   pushPin,
@@ -24,10 +25,14 @@ import {
   strand,
   THREE,
 } from './parts.js';
-import { BANDS, BOARD_CM, concurrent, hookeLength, lever, ramp } from '../lab/models.js';
+import { BOARD_CM, concurrent, hookeLength, lever, LOOPS, ramp } from '../lab/models.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const FRONT = 0.85; // Hanging parts stay clear of the box, as the handbook asks.
+const FRONT = 0.85; // Nuts hang this far out, so they do not cut into the box.
+const FLAT = 0.16; // The ruler and the bands lie almost on the printed scale.
+// Seen from far away through a long lens, a part in front of the scale covers the mark it stands at.
+const LONG_LENS = 5;
+const redMark = new THREE.MeshBasicMaterial({ color: '#d81e05', depthTest: false, transparent: true });
 
 /** Wraps parts so that they can drop in one stage at a time. */
 function assembly() {
@@ -95,25 +100,53 @@ function bandParts(parent) {
   };
 }
 
+/** Two round bands left whole: each is a flat loop, two strands with a bend around the pin and the hook. */
+function loopParts(parent) {
+  const r = 0.17;
+  const strands = [0, 1].map(() => strand(materials.rubber, 0.075));
+  const bends = [0, 1].map(() => new THREE.Mesh(new THREE.TorusGeometry(r, 0.075, 8, 18, Math.PI), materials.rubber));
+  const group = new THREE.Group();
+  group.add(...strands, ...bends);
+  parent.add(group);
+  const place = (from, to) => {
+    const along = V(0, 0, 0).subVectors(to, from).normalize();
+    const side = V(-along.y, along.x, 0).normalize().multiplyScalar(r);
+    strands.forEach((mesh, i) => {
+      const offset = side.clone().multiplyScalar(i ? -1 : 1);
+      mesh.userData.stretch(from.clone().add(offset), to.clone().add(offset));
+    });
+    bends[0].position.copy(from);
+    bends[1].position.copy(to);
+    const angle = Math.atan2(along.y, along.x);
+    bends[0].rotation.z = angle + Math.PI / 2;
+    bends[1].rotation.z = angle - Math.PI / 2;
+  };
+  return { group, place };
+}
+
 export function leverRig() {
   const a = assembly();
   const board = a.piece(0);
   board.add(standingBox());
   const pinHolder = a.piece(1);
   const pin = pushPin();
-  pin.position.set(0, C_POINT, 0);
+  pin.position.set(0, C_POINT, PIN_FLUSH);
   pinHolder.add(pin);
   const rulerHolder = a.piece(2);
   const string = [strand(materials.thread, 0.06), strand(materials.thread, 0.06)];
   const pivot = new THREE.Group();
-  pivot.position.set(0, C_POINT - 10, FRONT);
+  pivot.position.set(0, C_POINT - 10, FLAT);
   rulerHolder.add(pivot, ...string);
-  string[0].userData.stretch(V(-0.05, C_POINT, FRONT), V(-0.05, C_POINT - 10, FRONT + 0.12));
-  string[1].userData.stretch(V(0.05, C_POINT, FRONT), V(0.05, C_POINT - 10, FRONT - 0.12));
+  string[0].userData.stretch(V(-0.05, C_POINT, FLAT), V(-0.05, C_POINT - 10, FLAT + 0.12));
+  string[1].userData.stretch(V(0.05, C_POINT, FLAT), V(0.05, C_POINT - 10, FLAT - 0.1));
   pivot.add(plasticRuler());
   add(pivot, box(0.14, 2.75, 0.26), materials.thread, 0, -1.3, 0);
   const loads = [a.piece(3), a.piece(4)].map((holder) => {
     const load = hangingLoad(4);
+    // The mark to read at: a thin red line through the middle of the hook, across both scales.
+    const mark = add(load, box(0.05, 2.1, 0.02), redMark, 0, -0.72, FLAT + 0.1 - FRONT);
+    mark.renderOrder = 5;
+    mark.castShadow = false;
     holder.add(load);
     return load;
   });
@@ -126,7 +159,7 @@ export function leverRig() {
     loads.forEach((load, i) => {
       const side = i ? 1 : -1;
       const d = side * (i ? state.d2 : state.d1);
-      load.position.set(d * Math.cos(tilt), C_POINT - 10 - d * Math.sin(tilt) + 0.42, FRONT + 0.02);
+      load.position.set(d * Math.cos(tilt), C_POINT - 10 - d * Math.sin(tilt) + 0.42, FRONT);
     });
   };
   return {
@@ -157,14 +190,14 @@ export function leverRig() {
     ],
     views: {
       angle: { dir: [17, 9, 44], at: [0, 9.4, -1], w: 34, h: 23 },
-      front: { dir: [0, 0.6, 50], at: [0, 9.8, 0], w: 32, h: 21.5 },
-      near: { dir: [5, 4, 26], at: [0, 7.6, 0], w: 17, h: 11 },
+      front: { dir: [0, 0.6, 50], at: [0, 9.8, 0], w: 32, h: 21.5, fov: LONG_LENS },
+      near: { dir: [0, 0.6, 50], at: [0, 7.8, 0], w: 21, h: 9.5, fov: LONG_LENS },
     },
     usesBox: true,
     labels: [
       { text: 'Ghim ở điểm C', at: () => [0, C_POINT, 1.6], offset: [96, -18], stage: 1 },
-      { text: 'Vạch 10', at: () => [11, C_POINT - 10, 0], offset: [44, -34], stage: 0 },
-      { text: 'Vạch 7,5 của thước', at: () => [0, C_POINT - 10, 1], offset: [-150, -78], stage: 2 },
+      { text: 'Vạch 10 trên hộp', at: () => [11, C_POINT - 10, 0], offset: [44, -34], stage: 0 },
+      { text: 'Vạch 10 của thước', at: () => [0, C_POINT - 10, 0.3], offset: [-150, -78], stage: 2 },
       { text: 'd₁', kind: 'value', at: () => [-state.d1 / 2, C_POINT - 9.6, 1], offset: [0, -14], stage: 3 },
       {
         text: 'd₂',
@@ -186,7 +219,7 @@ export function forcesRig() {
   const pins = [pushPin(), pushPin()];
   pinHolder.add(...pins);
   const bandHolder = a.piece(2, 3);
-  const bands = [bandParts(bandHolder), bandParts(bandHolder)];
+  const bands = [loopParts(bandHolder), loopParts(bandHolder)];
   const loadHolder = a.piece(3, 3);
   const load = hangingLoad(8);
   loadHolder.add(load);
@@ -200,24 +233,25 @@ export function forcesRig() {
   const layout = () => {
     if (state.calibrate) {
       const { band, nuts } = state.calibrate;
-      const length = BANDS[band].a + ((nuts - 2) * (BANDS[band].b - BANDS[band].a)) / 6;
-      pins[0].position.set(0, C_POINT, 0);
+      const { a: short, b: long } = LOOPS[band];
+      const length = short + ((nuts - 2) * (long - short)) / 6;
+      pins[0].position.set(0, C_POINT, PIN_FLUSH);
       const knot = V(0, C_POINT - length, FRONT);
-      bands[0](V(0, C_POINT, FRONT), knot);
+      bands[band].place(V(0, C_POINT, FLAT), knot);
       load.position.set(0, knot.y - 0.2, FRONT);
       load.userData.setNuts(nuts);
       return;
     }
     const { x, y, spread, drop } = current;
-    const at = [V(-spread, top, FRONT), V(spread, top - drop, FRONT)];
+    const at = [V(-spread, top, FLAT + 0.3), V(spread, top - drop, FLAT + 0.3)];
     const knot = V(x, top + y, FRONT);
     at.forEach((p, i) => {
-      pins[i].position.set(p.x, p.y, 0);
-      bands[i](p, knot);
-      strips[i].position.set(p.x, p.y, 0.3 + i * 0.04);
+      pins[i].position.set(p.x, p.y, PIN_FLUSH);
+      bands[i].place(p, knot);
+      strips[i].position.set(p.x, p.y, 0.08 + i * 0.04);
       strips[i].rotation.z = Math.atan2(knot.y - p.y, knot.x - p.x);
     });
-    arc.position.set(knot.x, knot.y, 0.5);
+    arc.position.set(knot.x, knot.y, 0.2);
     load.position.set(knot.x, knot.y - 0.2, FRONT);
     load.userData.setNuts(8);
   };
@@ -226,12 +260,13 @@ export function forcesRig() {
     stages: 4,
     set(next, instant) {
       Object.assign(state, next);
+      state.calibrate = next.calibrate; // Absent means that both pins are back.
       const solved = concurrent(state);
       Object.assign(target, { x: solved.x, y: solved.y, spread: state.spread, drop: state.drop });
       if (!current || instant) current = { ...target };
       const single = Boolean(state.calibrate);
       pins[1].visible = !single;
-      bandHolder.children.forEach((mesh, i) => (mesh.visible = !single || i < 5));
+      bands.forEach(({ group }, i) => (group.visible = !single || i === state.calibrate.band));
       toolHolder.children.forEach((mesh) => (mesh.visible = !single && state.tools !== false));
       layout();
     },
@@ -253,20 +288,20 @@ export function forcesRig() {
     ],
     views: {
       angle: { dir: [15, 8, 44], at: [0, 9.6, -1], w: 34, h: 23 },
-      front: { dir: [0, 0.6, 50], at: [0, 9.8, 0], w: 32, h: 21.5 },
-      near: { dir: [3, 2, 26], at: [0, 12.6, 0], w: 16, h: 12 },
+      front: { dir: [0, 0.6, 50], at: [0, 9.8, 0], w: 32, h: 21.5, fov: LONG_LENS },
+      near: { dir: [0, 0.6, 50], at: [0, 13.4, 0], w: 15, h: 11, fov: LONG_LENS },
     },
     usesBox: true,
     labels: [
       {
-        text: 'Sợi 1',
+        text: 'Vòng 1',
         at: () => [current.x / 2 - current.spread / 2, top + current.y / 2, 1],
         offset: [-78, 6],
         stage: 2,
         when: () => !state.calibrate,
       },
       {
-        text: 'Sợi 2',
+        text: 'Vòng 2',
         at: () => [current.x / 2 + current.spread / 2, top + (current.y - current.drop) / 2, 1],
         offset: [78, 6],
         stage: 2,
@@ -303,7 +338,7 @@ export function hookeRig() {
   a.piece(0).add(standingBox());
   const pinHolder = a.piece(1);
   const pin = pushPin();
-  pin.position.set(0, C_POINT, 0);
+  pin.position.set(0, C_POINT, PIN_FLUSH);
   pinHolder.add(pin);
   const band = bandParts(a.piece(1, 3));
   const lower = a.piece(2, 3);
@@ -317,7 +352,7 @@ export function hookeRig() {
   const state = { n: 2 };
   const layout = () => {
     const y = C_POINT - length;
-    band(V(0, C_POINT, FRONT), V(0, y + 0.08, FRONT));
+    band(V(0, C_POINT, FLAT + 0.1), V(0, y + 0.08, FRONT));
     pointer.position.y = y;
     load.position.set(0, y - 0.18, FRONT);
   };
@@ -351,8 +386,8 @@ export function hookeRig() {
     grips: [],
     views: {
       angle: { dir: [15, 8, 44], at: [0, 9.4, -1], w: 34, h: 23 },
-      front: { dir: [0, 0.6, 50], at: [0, 9.8, 0], w: 32, h: 21.5 },
-      near: { dir: [2, 1, 26], at: [0, 10.6, 0], w: 10, h: 8.5 },
+      front: { dir: [0, 0.6, 50], at: [0, 9.8, 0], w: 32, h: 21.5, fov: LONG_LENS },
+      near: { dir: [0, 0, 50], at: [0, 10.4, 0], w: 10, h: 8.5, fov: LONG_LENS },
     },
     usesBox: true,
     labels: [
@@ -524,16 +559,23 @@ export function orbitRig() {
   }
   const dashes = new THREE.Group();
   const dash = new THREE.MeshBasicMaterial({ color: '#1e5aa8' });
-  for (let i = 0; i < 48; i++) {
+  const circle = Array.from({ length: 48 }, (_, i) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.13), dash);
-    const angle = (i / 48) * Math.PI * 2;
-    m.rotation.set(-Math.PI / 2, 0, angle);
-    m.position.set(Math.sin(angle) * 15, 0.03, Math.cos(angle) * 15);
+    m.rotation.set(-Math.PI / 2, 0, (i / 48) * Math.PI * 2);
     dashes.add(m);
+    return m;
+  });
+  // Where cart 2 goes: the tangent at the red line.
+  const tangent = new THREE.Group();
+  for (let i = 0; i < 18; i++) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.16), new THREE.MeshBasicMaterial({ color: '#c8380f' }));
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(1 + i * 1.8, 0.034, 0);
+    tangent.add(m);
   }
+  dashes.add(tangent);
   const startLine = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 8), new THREE.MeshBasicMaterial({ color: '#c8380f' }));
   startLine.rotation.x = -Math.PI / 2;
-  startLine.position.set(0, 0.035, 15);
   dashes.add(startLine);
   a.piece(1, 0).add(dashes);
   const cartHolder = a.piece(2);
@@ -545,41 +587,61 @@ export function orbitRig() {
   const rodHolder = a.piece(3);
   const turningRod = new THREE.Group();
   rodHolder.add(turningRod);
-  add(turningRod, cylinder(0.15, 15).rotateX(Math.PI / 2), materials.wood, 0, 3.66, 7.5);
-  add(turningRod, box(1.2, 0.08, 1.2), standard('#efe6cf'), 0, 3.72, 14.7);
-  const state = { distance: 0, nuts: 0, rod: true };
+  const stick = add(turningRod, cylinder(0.15, 1).rotateX(Math.PI / 2), materials.wood, 0, 3.66, 0);
+  const tape = add(turningRod, box(1.2, 0.08, 1.2), standard('#efe6cf'), 0, 3.72, 0);
+  const state = { distance: 0, nuts: 0, rod: true, r: 15 };
   return {
     ...a,
     stages: 3,
     set(next) {
       Object.assign(state, next);
-      const { distance, rod, nuts } = state; // distance in cm along the path
+      const { distance, rod, nuts, r } = state; // distance in cm along the path, r in cm
       turningRod.visible = rod;
-      const angle = rod ? distance / 15 : 0;
+      tangent.visible = !rod;
+      circle.forEach((m, i) => {
+        const angle = (i / 48) * Math.PI * 2;
+        m.position.set(Math.sin(angle) * r, 0.03, Math.cos(angle) * r);
+      });
+      startLine.position.set(0, 0.035, r);
+      tangent.position.z = r;
+      stick.scale.z = r;
+      stick.position.z = r / 2;
+      tape.position.z = r - 0.3;
+      const angle = rod ? distance / r : 0;
       turning.rotation.y = turningRod.rotation.y = angle;
-      rolling.group.position.set(rod ? 0 : distance, 0, 15);
-      rolling.set({ steer: rod ? 1 : 0, travel: distance, nuts });
+      rolling.group.position.set(rod ? 0 : distance, 0, r);
+      // Both axles keep pointing at the hub: steer is 1 at 15 cm, the only radius the real kit has.
+      rolling.set({ steer: rod ? 18 / (r + 3) : 0, travel: distance, nuts });
     },
     animate: () => false,
     grips: [],
-    views: {
-      angle: { dir: [-20, 40, 50], at: [0, 1, 1], w: 41, h: 30 },
-      front: { dir: [0, 78, 0.6], at: [0, 0, 0], w: 40, h: 42 },
-      near: { dir: [-13, 20, 36], at: [0, 2, 9], w: 24, h: 17 },
+    /** The camera is framed again when this changes. */
+    frame: () => `${state.rod} ${state.r}`,
+    get views() {
+      const { r, rod } = state;
+      // Cart 2 runs 26 cm along the tangent, so the picture has to reach from the circle to its bumper.
+      const wide = rod ? 0 : 7;
+      const k = Math.max(1, r / 15);
+      return {
+        angle: { dir: [-20, 40, 50], at: [wide, 1, k], w: rod ? 41 * k : 62, h: rod ? 30 * k : 38 },
+        front: { dir: [0, 78, 0.6], at: [wide, 0, 0], w: rod ? 40 * k : 54, h: 42 * k },
+        near: { dir: [-13, 20, 36], at: [wide * 1.6, 2, r - 6], w: rod ? 24 : 50, h: 17 },
+      };
     },
     labels: [
       { text: 'Tâm quay', at: () => [0, 7, 0], offset: [-40, -48], stage: 0 },
       {
-        text: 'Que nối, r = 15 cm',
+        text: 'Que nối, bán kính r',
         at: () => {
-          const p = Math.min(1, state.distance / 15);
-          return [Math.sin(p) * 8, 3.7, Math.cos(p) * 8];
+          const p = Math.min(1, state.distance / state.r);
+          return [Math.sin(p) * state.r * 0.53, 3.7, Math.cos(p) * state.r * 0.53];
         },
         offset: [120, -34],
         stage: 3,
         when: () => state.rod && state.distance < 1,
       },
-      { text: 'Vạch tính vòng', at: () => [0, 0, 19], offset: [-96, 4], stage: 1 },
+      { text: 'Vạch tính vòng', at: () => [0, 0, state.r + 4], offset: [-96, 4], stage: 1 },
+      { text: 'Tiếp tuyến', at: () => [31, 0, state.r], offset: [-20, 40], stage: 1, when: () => !state.rod },
     ],
   };
 }
@@ -597,6 +659,6 @@ export const restState = {
   'tong-hop-luc': { spread: 5, drop: 0, tools: true },
   'bao-toan-co-nang': { height: 7, nuts: 0, mark: 24 },
   'va-cham': { type: 'soft', x1: 2, x2: 12, nuts2: 0 },
-  'luc-huong-tam': { distance: 0, nuts: 0, rod: true },
+  'luc-huong-tam': { distance: 0, nuts: 0, rod: true, r: 15 },
   'dinh-luat-hooke': { n: 6 },
 };

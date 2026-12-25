@@ -18,7 +18,8 @@ export function safeNext(value, fallback = 'account.html') {
     'virtual-lab.html',
     'simulation.html',
   ]);
-  return allowed.has(value) ? value : fallback;
+  const page = String(value).replace(/\?bai=[a-z-]+$/, ''); // The lab says which experiment to come back to.
+  return allowed.has(page) ? value : fallback;
 }
 
 export function authError(error) {

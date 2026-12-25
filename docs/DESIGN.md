@@ -21,6 +21,8 @@ Two objects from the kit do the interface work. The ruler is every slider, the s
 | Montserrat 300 and 800             | Handbook text                     | All text. Weight contrast replaces colour effects                          |
 | Header line and navy footer rule   | Every handbook page               | Site header and footer                                                     |
 | Tables 1 to 6, six lid icons       | Pages 4 to 9, lid                 | Worksheets, design-system page                                             |
+| Corrugated edge, navy front, label | Front face of the box             | Site footer; the logo sits on its white label                              |
+| Centimetre grid, on sky and navy   | Underside of the box              | Page heads, contact, sign-in, donation, fund board, mission                |
 | Box, cart, cap wheels, nuts, bands | 3D model                          | Rebuilt in `src/kit/`, same dimensions, printed faces taken from the model |
 
 Montserrat has no Greek letters, arrows or subscript digits. Greek comes from a 9 KB Manrope subset, subscripts are real `<sub>` markup, and arrows are not used. `tests/pages.test.js` checks this.
@@ -36,6 +38,30 @@ Montserrat has no Greek letters, arrows or subscript digits. Greek comes from a 
 | The pendulum, projectile and typed-prompt screens are not in the handbook, and the prompt did nothing | Removed. `simulation.html` now holds the six handbook experiments                                                                                               |
 | A lab that fills in answers teaches nothing                                                           | Students predict first, read the scale themselves, and compute one row before the rest is filled in                                                             |
 | A live fund display invites invented numbers                                                          | It shows only the reconciled total. Today that is 0 ₫, with a sentence that says so                                                                             |
+
+## Motion
+
+Every movement copies something the kit does, or answers an action. Nothing loops except the light around the link to the origin story.
+
+| Movement                                                  | When                                    | Where                                 |
+| --------------------------------------------------------- | --------------------------------------- | ------------------------------------- |
+| Buttons rise and go down like a key                       | Hover, press                            | `.button`, `.presets`                 |
+| The loaded band swings on its pin and settles             | Fund board opens, or a donation arrives | `.hook-art`                           |
+| The live board, the ruler and the needle stretch together | Nut clicked                             | `kit/reading.js`, `features/home.js`  |
+| A hung nut drops onto its hook                            | Click                                   | `.hang`                               |
+| Lid icons are drawn line by line                          | First time in view                      | `.lid-row`                            |
+| Donation path is laid stage by stage                      | First time in view                      | `.fund-path`                          |
+| Experiment cards rise in turn                             | First time in view                      | `.lab-index`                          |
+| Two carts roll, bump and can be pulled                    | First time in view, drag, button        | `kit/carts.js`                        |
+| The opening box turns under the pointer and coasts        | Drag, arrow keys, button                | `kit/origin.js`                       |
+| The red line shows that it can be moved                   | First time in view                      | `[data-wipe]`                         |
+| Card needle stands at the share of runs measured          | Worksheet kept in this browser          | `features/lab-index.js`               |
+| New step slides in; dialog, toast and menu open           | Action                                  | `lab.js`, `main.css`                  |
+| Pages dissolve into each other under a fixed header       | Navigation                              | `@view-transition` in `components.js` |
+
+`src/ui/effects.js` starts the entrances. It hides an element only while that element is below the window, and does nothing with reduced motion.
+
+The laboratory of the origin story is drawn with hidden lines removed, so a table covers what is behind it. In the giving and fund pictures a line drawing is something still wanted and a solid object is something that exists. The fund board turns one drawn nut solid for each reconciled donation, up to ten.
 
 ## Homepage storyboard
 
