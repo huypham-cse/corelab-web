@@ -1,6 +1,6 @@
 import { authError, safeNext } from '../lib/auth-core.js';
 import { $, $$ } from '../lib/dom.js';
-import { auth } from '../lib/supabase.js';
+import { auth, supabase } from '../lib/supabase.js';
 import { onForm, status } from '../ui/forms.js';
 import { toast } from '../ui/toast.js';
 
@@ -19,11 +19,12 @@ function initAuthForms() {
       confirmation: data.get('confirm-password'),
     });
     if (result.session) {
-      location.assign('./account.html');
+      location.replace('./' + next);
       return;
     }
-    status(form, 'Đăng ký thành công. Hãy kiểm tra hộp thư và mở liên kết xác nhận email.');
-    form.reset();
+    status(form, 'Đã tạo tài khoản. Kiểm tra email để xác nhận rồi đăng nhập.');
+    form.elements.password.value = '';
+    form.elements['confirm-password'].value = '';
   });
   onForm('#login-form', async (data, form) => {
     const resend = $('#resend-confirmation');
@@ -35,7 +36,7 @@ function initAuthForms() {
       throw error;
     }
     status(form, 'Đăng nhập thành công.');
-    location.assign('./' + next);
+    location.replace('./' + next);
   });
   $('#resend-confirmation')?.addEventListener('click', async ({ currentTarget: button }) => {
     const form = button.form;
@@ -120,6 +121,23 @@ function initSignOut() {
 }
 
 export function initAuth() {
+  const link = $('[data-account-nav]');
+  const entering = $('#login-form') || $('#register-form');
+  if (entering && params.has('next')) {
+    $$('.auth-switch a').forEach((a) => {
+      a.href += '?next=' + encodeURIComponent(next);
+    });
+  }
+  if (supabase) {
+    // Use the SDK's initial session and auth events; never store a password or token ourselves.
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (link) {
+        link.textContent = session?.user ? 'Tài khoản' : 'Đăng nhập';
+        link.href = session?.user ? './account.html' : './login.html';
+      }
+      if (entering && session?.user && event === 'INITIAL_SESSION') location.replace('./' + next);
+    });
+  }
   initAuthForms();
   callback();
   checkResetLink();
