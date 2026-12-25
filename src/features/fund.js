@@ -46,6 +46,32 @@ export function initFund(supabase) {
     };
     requestAnimationFrame(tick);
   }
+  async function loadLedger() {
+    const body = root.parentElement.querySelector('#fund-ledger-rows');
+    const message = root.parentElement.querySelector('#fund-ledger-status');
+    if (!body || !message) return;
+    try {
+      const { data, error } = await supabase.rpc('corelab_fund_daily');
+      if (error) throw error;
+      const rows = data || [];
+      body.replaceChildren(
+        ...rows.map((item) => {
+          const row = document.createElement('tr');
+          const day = String(item.day).split('-').reverse().join('/');
+          for (const value of [day, new Intl.NumberFormat('vi-VN').format(item.count), money(item.total)]) {
+            row.insertCell().textContent = value;
+          }
+          return row;
+        }),
+      );
+      message.textContent = rows.length
+        ? 'Chỉ gồm các khoản đã được xác nhận.'
+        : 'Chưa có khoản đóng góp nào được xác nhận.';
+      body.closest('table').hidden = rows.length === 0;
+    } catch {
+      message.textContent = 'Chưa tải được sổ đóng góp. Vui lòng thử lại sau.';
+    }
+  }
   async function load() {
     let data = null;
     try {
@@ -83,6 +109,7 @@ export function initFund(supabase) {
     );
     if (get('nuts')) get('nuts').innerHTML = nutStack(count);
     if (count > 10) set('caption', 'Dây đã treo đủ 10 đai ốc của một bộ kit.');
+    if (board) await loadLedger();
   }
   if (get('nuts')) get('nuts').innerHTML = nutStack(0);
   load();
