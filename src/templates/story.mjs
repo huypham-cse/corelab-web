@@ -38,9 +38,9 @@ const kitStory = `
   )}
   ${chapter(
     2,
-    `<h2>Toàn những thứ <em>quen tay.</em></h2>
+    `<h2>Những vật liệu <em>dễ tìm.</em></h2>
     <dl class="counts"><div><dt>xe lăn bìa carton</dt><dd>2</dd></div><div><dt>đai ốc M8</dt><dd>10</dd></div><div><dt>dây thun</dt><dd>11</dd></div><div><dt>đinh ghim</dt><dd>6</dd></div><div><dt>móc chữ S</dt><dd>2</dd></div><div><dt>tâm quay từ nắp chai</dt><dd>1</dd></div></dl>
-    <p>Còn que nối, dải đo, kim chỉ, kẹp giấy và băng gai. Hỏng món nào cũng dễ tìm thay.</p>`,
+    <p>Còn que nối, dải đo, kim chỉ, kẹp giấy và băng gai. Các chi tiết có thể được thay thế bằng vật liệu phù hợp.</p>`,
     {
       cls: 'right',
       image: still('kit-inside', 'Bên trong hộp: hai xe lăn, tâm quay, que, bút lông, túi B, túi C và dải đo'),
@@ -50,13 +50,18 @@ const kitStory = `
     3,
     `<h2>Ba lớp, xếp vừa một hộp cao 5 cm.</h2>
     <p>Tấm nền in thước 0 đến 28 cm nằm dưới cùng. Dụng cụ xếp một lớp ở giữa. Sổ tay gập đôi đậy lên trên.</p>`,
-    { image: still('kit-layers', 'Ba lớp của hộp kit tách rời: tấm nền, dụng cụ, sổ tay') },
+    {
+      image: still('kit-layers', 'Ba lớp của hộp kit tách rời: tấm nền, dụng cụ, sổ tay'),
+    },
   )}
   ${chapter(
     4,
     `<h2>Dựng hộp lên <em>là có bảng đo.</em></h2>
     <p>Mặt đáy dán lưới ô vuông 1 × 1 cm và thước dọc chia đến milimét. Ghim một đinh vào điểm C là treo được thí nghiệm đầu tiên.</p>`,
-    { cls: 'board', image: still('kit-board', 'Hộp kit dựng trên cạnh dài, mặt đáy là bảng kẻ vạch') },
+    {
+      cls: 'board',
+      image: still('kit-board', 'Hộp kit dựng trên cạnh dài, mặt đáy là bảng kẻ vạch'),
+    },
   )}
   ${chapter(
     5,
@@ -91,7 +96,7 @@ const reading = `
 const paper = `
 <section class="paper-screen" aria-labelledby="paper-title">
  <div class="paper-text">
-  <h2 id="paper-title">Hình trong sổ tay, <br>giờ kéo được.</h2>
+  <h2 id="paper-title">Thử thí nghiệm <br>ngay trên máy.</h2>
   <p>Phòng thí nghiệm ảo dùng đúng bảng đo, đúng số đai ốc và đúng Bảng 1 đến Bảng 6 của sổ tay. Kéo vạch đỏ để đi từ trang giấy ra mô hình 3D.</p>
   <p>Chưa có hộp kit trong tay, bạn vẫn dự đoán, lắp, đo và viết được kết luận. Có hộp kit rồi, bạn biết trước mình sẽ đo gì.</p>
   <p class="actions"><a class="button" href="./virtual-lab.html">Vào phòng thí nghiệm ảo</a></p>
@@ -101,7 +106,7 @@ const paper = `
 
 const mission = `
 <section class="mission" id="su-menh" aria-labelledby="mission-title">
- <h2 id="mission-title">Vật lí là môn học <em>phải chạm vào.</em></h2>
+ <h2 id="mission-title">Học Vật lí <em>qua thực hành.</em></h2>
  <div class="mission-body">
   <p class="lead">CoreLab là dự án cộng đồng OPC 2026. Chúng mình muốn học sinh nào cũng được tự tay làm thí nghiệm, dù trường có phòng thực hành hay không.</p>
   <dl>
@@ -114,7 +119,7 @@ const mission = `
 
 const giving = `
 <section class="giving" aria-labelledby="giving-title">
- <div><h2 id="giving-title">Góp một hộp <br>cho một lớp học.</h2><p class="actions"><a class="button button-warm" href="./donate.html">Ủng hộ bộ kit</a><a class="text-link" href="./fund.html">Xem quỹ được ghi nhận thế nào</a></p></div>
+ <div><h2 id="giving-title">Góp dụng cụ <br>cho lớp học.</h2><p class="actions"><a class="button button-warm" href="./donate.html">Ủng hộ bộ kit</a><a class="text-link" href="./fund.html">Xem quỹ được ghi nhận thế nào</a></p></div>
  <div class="giving-total" data-fund><p>Đã đối soát tới lúc này</p><p class="money" data-fund-total>…</p><p data-fund-note role="status">Đang tải số liệu quỹ</p></div>
 </section>`;
 
