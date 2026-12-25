@@ -13,9 +13,9 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script type="module" crossorigin src="./assets/main-46a7b94.js"></script>
+    <script type="module" crossorigin src="./assets/main-1irYZ_NP.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/main-CtN6bXgR.css">
-</head>
+  </head>
   <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
@@ -27,16 +27,14 @@
       <nav id="main-nav" aria-label="Điều hướng chính">
         <a href="./index.html">Bộ kit</a><a href="./virtual-lab.html">Phòng thí nghiệm ảo</a
         ><a href="./fund.html" aria-current="page">Quỹ CoreLab</a><a href="./contact.html">Liên hệ</a
-        ><a href="./account.html" data-account-nav>Tài khoản</a><a class="nav-give" href="./donate.html">Ủng hộ</a>
+        ><a href="./account.html">Tài khoản</a><a class="nav-give" href="./donate.html">Ủng hộ</a>
       </nav>
     </header>
     <main id="main">
       <section class="give" id="live-donation" data-state="checking">
         <div class="give-text">
-          <h1>Góp dụng cụ <br />cho lớp học.</h1>
-          <p class="lead">
-            Mỗi khoản ủng hộ giúp CoreLab làm thêm bộ kit Vật lí 10 cho học sinh chưa có đủ dụng cụ thực hành.
-          </p>
+          <h1>Góp một hộp <br />thí nghiệm.</h1>
+          <p class="lead">Khoản góp của bạn dùng để làm bộ kit Vật lí 10 cho lớp học.</p>
           <ul class="ticks">
             <li>Chuyển khoản qua ứng dụng ngân hàng của bạn</li>
             <li>Có mã riêng để theo dõi khoản góp</li>
@@ -93,8 +91,7 @@
               <button type="button" id="live-donation-next" class="button">Tiếp tục</button>
             </fieldset>
             <fieldset data-donate-section="2" hidden disabled>
-              <legend>Thông tin người đóng góp</legend>
-              <p class="fine">Số tiền: <strong id="live-step-amount"></strong></p>
+              <legend>Để đối soát và liên lạc khi cần</legend>
               <label class="field" for="live-donation-name"
                 ><span>Họ và tên</span
                 ><input
@@ -115,9 +112,9 @@
                   maxlength="254"
                   required /></label
               ><label class="checkbox"
-                ><input type="checkbox" id="live-donation-anon" /><span>Giữ kín tên người đóng góp</span></label
+                ><input type="checkbox" id="live-donation-anon" /><span>Ghi nhận ẩn danh</span></label
               >
-              <p class="fine">Tên và email chỉ dùng để đối soát, không hiển thị trên trang quỹ.</p>
+              <p class="fine">Tên và email không hiện trên trang quỹ.</p>
               <div class="actions">
                 <button class="button" type="submit">Tạo mã chuyển khoản</button
                 ><button class="button button-quiet" type="button" id="live-donation-back">Quay lại</button>
@@ -145,10 +142,6 @@
                   </dd>
                 </div>
                 <div>
-                  <dt>Ngân hàng</dt>
-                  <dd>VietinBank</dd>
-                </div>
-                <div>
                   <dt>Người nhận</dt>
                   <dd id="live-bank-name"></dd>
                 </div>
@@ -163,7 +156,7 @@
               dụng ngân hàng.
             </p>
             <div class="actions">
-              <button class="button" type="button" id="live-payment-check">Tôi đã chuyển khoản – kiểm tra</button
+              <button class="button" type="button" id="live-payment-check">Tôi đã chuyển, kiểm tra giúp</button
               ><button class="button button-quiet" type="button" id="live-payment-new">Tạo khoản khác</button>
             </div>
           </section>
@@ -214,7 +207,5 @@
       <h2 id="policy-title"></h2>
       <p></p>
     </dialog>
-    
   </body>
 </html>
-
