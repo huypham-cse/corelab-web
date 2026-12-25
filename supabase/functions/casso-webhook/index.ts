@@ -24,15 +24,16 @@ Deno.serve(async (req) => {
   if (payload?.error !== 0 || !transaction || Array.isArray(transaction) || typeof transaction !== 'object') {
     return new Response(null, { status: 400 });
   }
-  if (transaction.accountNumber !== account || transaction.bankAbbreviation?.toUpperCase() !== bank) {
+  // BIDV reports only transfers into a virtual account, which Casso names in its own field.
+  const receivers = [transaction.accountNumber, transaction.virtualAccountNumber];
+  if (!receivers.includes(account) || transaction.bankAbbreviation?.toUpperCase() !== bank) {
     return Response.json({ success: true });
   }
   const id = transaction.id;
   const amount = transaction.amount;
-  const description = typeof transaction.description === 'string' ? transaction.description.toUpperCase() : '';
-  const codes = description.match(/\bCL[A-F0-9]{16}\b/g) ?? [];
+  const { description } = transaction;
   if (
-    codes.length !== 1 ||
+    typeof description !== 'string' ||
     !Number.isSafeInteger(id) ||
     id < 1 ||
     !Number.isInteger(amount) ||
@@ -42,8 +43,8 @@ Deno.serve(async (req) => {
     return Response.json({ success: true });
   }
 
-  const { error } = await admin.rpc('confirm_corelab_donation', {
-    p_code: codes[0],
+  const { error } = await admin.rpc('confirm_corelab_transfer', {
+    p_description: description,
     p_amount: amount,
     p_casso_id: String(id),
   });

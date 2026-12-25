@@ -57,6 +57,17 @@
   --lead: clamp(1.12rem, 1.5vw, 1.4rem);
   --header: 4.5rem;
   --focus-ring: #1e5aa8;
+  /* Materials of the kit: graph paper, the same paper printed on navy, the cut edge of cardboard, a ruler. */
+  --cell: clamp(1.75rem, 3.4vw, 4rem);
+  --graph:
+    repeating-linear-gradient(#cfdded 0 1px, transparent 1px var(--cell)),
+    repeating-linear-gradient(90deg, #cfdded 0 1px, transparent 1px var(--cell));
+  --graph-navy:
+    repeating-linear-gradient(#1b3d92 0 1px, transparent 1px var(--cell)),
+    repeating-linear-gradient(90deg, #1b3d92 0 1px, transparent 1px var(--cell));
+  --corrugated: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath fill='%23b98a52' d='M0 0h22v14H0z'/%3E%3Cpath d='M0 11C5.5 11 5.5 3 11 3S16.5 11 22 11' fill='none' stroke='%23ecd0a6' stroke-width='2.2'/%3E%3Cpath d='M0 1h22M0 13h22' stroke='%23d8b283' stroke-width='2'/%3E%3C/svg%3E");
+  --lift: 0 1px 2px rgb(11 44 125 / 0.08), 0 22px 40px -22px rgb(11 44 125 / 0.38);
+  --settle: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
   font-family: 'Montserrat Variable', 'CoreLab Symbols', 'Montserrat Fallback', sans-serif;
   font-size: 100%;
@@ -199,29 +210,40 @@ button:disabled {
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
+  /* A key with a visible side: it rises under the pointer and goes down when pressed. */
+  --side: #071d56;
+  box-shadow: 0 3px 0 var(--side);
   transition:
     background-color 0.16s,
     color 0.16s,
-    border-color 0.16s;
+    border-color 0.16s,
+    box-shadow 0.12s,
+    transform 0.12s;
 }
 .button:hover {
   background: var(--blue);
   border-color: var(--blue);
+  box-shadow: 0 5px 0 var(--side);
+  transform: translateY(-2px);
 }
 .button:active {
-  transform: translateY(1px);
+  box-shadow: 0 0 0 var(--side);
+  transform: translateY(3px);
 }
 .button-quiet {
   background: #fff;
   color: var(--navy);
   border-color: var(--grid);
+  --side: var(--grid);
 }
 .button-quiet:hover {
   background: var(--sky);
   color: var(--navy);
   border-color: var(--navy);
+  --side: var(--navy);
 }
 .button-warm {
+  --side: #c98f12;
   background: var(--yellow);
   border-color: var(--yellow);
   color: var(--navy);
@@ -234,6 +256,7 @@ button:disabled {
 .button-line {
   background: transparent;
   border-color: #7f98cf;
+  --side: #4c69ad;
 }
 .button-small {
   min-height: 2.75rem;
@@ -244,6 +267,28 @@ button:disabled {
   background: #e6ebf3;
   border-color: #e6ebf3;
   color: #5a6780;
+  box-shadow: none;
+  transform: none;
+}
+/* Graph-paper head of a page, closed by the ruler of the kit. */
+.plain-head,
+.lab-cover {
+  position: relative;
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter) calc(clamp(2.5rem, 5vw, 4.5rem) + 1.6rem);
+  background: linear-gradient(90deg, var(--sky) 0 25%, transparent 75%), var(--graph), var(--sky);
+}
+.plain-head::after,
+.lab-cover::after,
+.lab-index a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.6rem;
+  border-top: 2px solid var(--kraft);
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5rem) 0 0 / 100% 75% no-repeat,
+    repeating-linear-gradient(90deg, #6d7c96 0 1px, transparent 1px 0.5rem) 0 0 / 100% 40% no-repeat,
+    #fffaf0;
 }
 .actions {
   display: flex;
@@ -419,23 +464,34 @@ table {
 th,
 td {
   padding: 0.7rem 0.75rem;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--grid);
   text-align: center;
   font-size: 0.95rem;
 }
 thead th {
   background: var(--sky);
+  border-bottom: 2px solid var(--navy);
   color: var(--navy);
   font-weight: 700;
   line-height: 1.3;
+}
+tbody tr {
+  transition: background-color 0.16s;
+}
+tbody tr:hover {
+  background: #f6f9fd;
 }
 .table-scroll {
   position: relative; /* keeps visually hidden cells inside the scroller */
   overflow-x: auto;
 }
 .empty-state {
-  padding: 1.4rem 0;
-  color: var(--ink-2);
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--graph), var(--sky);
+  color: var(--ink);
+  font-weight: 600;
 }
 .toast {
   position: fixed;
@@ -451,6 +507,17 @@ thead th {
   color: #fff;
   font-weight: 600;
   line-height: 1.45;
+  box-shadow: var(--lift);
+  transition: translate 0.35s var(--settle);
+}
+.toast a {
+  color: var(--yellow);
+  white-space: nowrap;
+}
+@starting-style {
+  .toast {
+    translate: -50% calc(100% + 2rem);
+  }
 }
 dialog {
   position: fixed;
@@ -468,6 +535,21 @@ dialog {
 }
 dialog::backdrop {
   background: rgb(11 30 80 / 0.55);
+}
+dialog[open],
+dialog[open]::backdrop {
+  transition:
+    opacity 0.2s,
+    translate 0.3s var(--settle);
+}
+@starting-style {
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+  dialog[open] {
+    translate: 0 1.5rem;
+  }
 }
 dialog h2 {
   margin-bottom: 0.8rem;
@@ -516,6 +598,19 @@ dialog .actions {
   padding: 0 var(--gutter);
   background: #fff;
   border-bottom: 1px solid var(--line);
+  view-transition-name: site-header;
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-lift linear both;
+    animation-timeline: scroll();
+    animation-range: 0 8rem;
+  }
+}
+@keyframes header-lift {
+  to {
+    box-shadow: 0 10px 24px -16px rgb(11 44 125 / 0.45);
+  }
 }
 .brand {
   display: flex;
@@ -532,6 +627,10 @@ dialog .actions {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
+  transition: rotate 0.6s var(--settle);
+}
+.brand:hover img {
+  rotate: 60deg;
 }
 #main-nav {
   display: flex;
@@ -571,16 +670,37 @@ dialog .actions {
   background: var(--yellow);
   color: var(--navy);
   font-weight: 700;
+  box-shadow: 0 3px 0 #c98f12;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
 }
 #main-nav .nav-give:hover {
   background: #ffd873;
+  box-shadow: 0 5px 0 #c98f12;
+  transform: translateY(-2px);
+}
+#main-nav .nav-give:active {
+  box-shadow: none;
+  transform: translateY(3px);
 }
 .menu-button {
   display: none;
 }
+/* The front face of the box: cut cardboard edge, navy band, white label with the logo. */
 .site-footer {
-  padding: clamp(3rem, 6vw, 5rem) var(--gutter) 1.5rem;
-  background: #fff;
+  position: relative;
+  padding: calc(clamp(3rem, 6vw, 5rem) + 14px) var(--gutter) 1.5rem;
+  background: var(--navy);
+  color: #cbd8f3;
+  --focus-ring: #fff;
+}
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  background: var(--corrugated);
 }
 .footer-top {
   display: grid;
@@ -591,9 +711,10 @@ dialog .actions {
 .footer-mark {
   width: min(17rem, 70vw);
   height: auto;
-  margin-left: -1.4rem;
+  border-radius: 10px;
 }
 .footer-top h2 {
+  color: #fff;
   margin-bottom: 0.6rem;
   font-size: 1rem;
   letter-spacing: 0;
@@ -603,14 +724,14 @@ dialog .actions {
   align-items: center;
   width: fit-content;
   min-height: 2.2rem;
-  color: var(--ink-2);
+  color: inherit;
   font-weight: 500;
   font-size: 0.97rem;
   line-height: 1.35;
   text-decoration: none;
 }
 .footer-top nav a:hover {
-  color: var(--navy);
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -620,7 +741,7 @@ dialog .actions {
   justify-content: space-between;
   gap: 0.4rem 2rem;
   padding-top: 0.9rem;
-  border-top: 2px solid var(--navy);
+  border-top: 2px solid var(--orange);
   font-size: 0.92rem;
   font-weight: 650;
 }
@@ -633,11 +754,20 @@ dialog .actions {
 .page-foot button {
   min-height: 2.2rem;
   padding: 0 0.4rem;
-  color: var(--navy);
+  color: #fff;
   font-weight: 700;
 }
 .page-foot button:hover {
   text-decoration: underline;
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @media (max-width: 1020px) {
@@ -682,6 +812,7 @@ dialog .actions {
   }
   #main-nav[data-open='true'] {
     display: flex;
+    animation: unfold 0.28s var(--settle);
   }
   #main-nav a {
     min-height: 3.6rem;
@@ -736,6 +867,13 @@ dialog .actions {
   }
 }
 @media print {
+  [data-enter],
+  [data-enter] * {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    stroke-dashoffset: 0 !important;
+  }
   .site-header,
   .site-footer,
   .toast,

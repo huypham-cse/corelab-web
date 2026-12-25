@@ -18,7 +18,7 @@ const kitStory = `
     0,
     `<h1><span>Phòng thí nghiệm</span> <span>nằm trong</span> <span>một chiếc <em>hộp.</em></span></h1>
     <p class="journey-place"><a class="journey" href="./story.html"><span>Theo dõi hành trình CoreLab</span></a></p>
-    <p>Bìa carton, nắp chai, dây thun, đai ốc. Đủ để học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học trong sách giáo khoa.</p>
+    <p>Các vật dụng đơn giản, phù hợp cho học sinh lớp 10 tự lắp ráp.</p>
     <p class="actions"><a class="button" href="./virtual-lab.html">Làm thử trên máy</a><a class="button button-quiet" href="./donate.html">Ủng hộ bộ kit</a></p>`,
     {
       cls: 'opening',
@@ -32,18 +32,21 @@ const kitStory = `
   ${chapter(
     1,
     `<h2>Mở nắp là thấy sổ tay.</h2>
-    <p>12 trang, viết theo SGK Vật lí 10 bộ Kết nối tri thức. Mỗi thí nghiệm có một câu hỏi, sáu bước làm và một bảng số liệu để tự điền.</p>
-    <p>Mặt trong nắp in danh sách đồ và sơ đồ xếp hộp, để lần sau mở ra vẫn còn đủ.</p>`,
+    <p>12 trang, phần lý thuyết theo SGK Vật lí 10 bộ Kết nối tri thức. Mỗi thí nghiệm có một câu hỏi, sáu bước làm và một bảng số liệu để tự điền.</p>
+    <p>Có checklist các vật dụng trong bộ kit để tránh bị thất lạc.</p>`,
     { image: still('kit-open', 'Hộp kit mở nắp, sổ tay nằm trên cùng') },
   )}
   ${chapter(
     2,
-    `<h2>Toàn những thứ <em>quen tay.</em></h2>
-    <dl class="counts"><div><dt>xe lăn bìa carton</dt><dd>2</dd></div><div><dt>đai ốc M8</dt><dd>10</dd></div><div><dt>dây thun</dt><dd>11</dd></div><div><dt>đinh ghim</dt><dd>6</dd></div><div><dt>móc chữ S</dt><dd>2</dd></div><div><dt>tâm quay từ nắp chai</dt><dd>1</dd></div></dl>
-    <p>Còn que nối, dải đo, kim chỉ, kẹp giấy và băng gai. Hỏng món nào cũng dễ tìm thay.</p>`,
+    `<h2>Toàn đồ dùng <em>quen thuộc.</em></h2>
+    <dl class="counts"><div><dt>xe lăn bìa carton</dt><dd>2</dd></div><div><dt>đai ốc M8</dt><dd>10</dd></div><div><dt>dây thun</dt><dd>6</dd></div><div><dt>đinh ghim</dt><dd>6</dd></div><div><dt>kẹp giấy</dt><dd>4</dd></div><div><dt>thước nhựa 20 cm</dt><dd>1</dd></div><div><dt>tâm quay từ nắp chai</dt><dd>1</dd></div></dl>
+    <p>Còn que nối, dải đo, kim chỉ và băng gai. Hỏng món nào cũng dễ tìm thay.</p>`,
     {
       cls: 'right',
-      image: still('kit-inside', 'Bên trong hộp: hai xe lăn, tâm quay, que, bút lông, túi B, túi C và dải đo'),
+      image: still(
+        'kit-inside',
+        'Bên trong hộp: hai xe lăn, tâm quay, que, bút lông, túi B, túi C, thước nhựa và dải đo',
+      ),
     },
   )}
   ${chapter(
@@ -76,24 +79,25 @@ const kitStory = `
 
 const reading = `
 <section class="reading-band" id="doc-so" aria-labelledby="reading-title">
+ <div class="reading-board" data-reading-board aria-hidden="true">${img('reading-2', '', '', 'loading="lazy"')}</div>
  <div class="reading-head">
   <h2 id="reading-title">Treo thêm hai đai ốc. <br>Sợi thun dài ra <em>bao nhiêu?</em></h2>
   <p>Đây là thước dọc trên bảng đo, phóng to và xoay ngang. Chạm vào đai ốc để treo, rồi đọc số ở đầu kim.</p>
  </div>
- <div class="big-ruler" data-big-ruler><svg aria-hidden="true"></svg><div class="big-needle" aria-hidden="true"></div></div>
  <div class="reading-foot">
   <div class="hang" role="group" aria-label="Số đai ốc đang treo">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-nut="${i + 1}" aria-pressed="${i < 2}" aria-label="Treo ${Math.max(2, i + 1)} đai ốc"></button>`).join('')}<p><b data-count>2</b> đai ốc</p></div>
   <p class="length" role="status"><span>ℓ =</span> <b data-length>7,60</b> <span>cm</span></p>
   <p class="delta" data-delta>Đây là mốc. Hãy treo thêm.</p>
  </div>
+ <div class="big-ruler" data-big-ruler><svg aria-hidden="true"></svg><div class="big-delta" aria-hidden="true"><b></b></div><div class="big-needle" aria-hidden="true"></div></div>
 </section>`;
 
 const paper = `
 <section class="paper-screen" aria-labelledby="paper-title">
  <div class="paper-text">
-  <h2 id="paper-title">Hình trong sổ tay, <br>giờ kéo được.</h2>
+  <h2 id="paper-title">Làm thử thí nghiệm <br>trên mô hình 3D.</h2>
   <p>Phòng thí nghiệm ảo dùng đúng bảng đo, đúng số đai ốc và đúng Bảng 1 đến Bảng 6 của sổ tay. Kéo vạch đỏ để đi từ trang giấy ra mô hình 3D.</p>
-  <p>Chưa có hộp kit trong tay, bạn vẫn dự đoán, lắp, đo và viết được kết luận. Có hộp kit rồi, bạn biết trước mình sẽ đo gì.</p>
+  <p>Chưa có hộp kit, bạn vẫn làm được đủ các bước. Có rồi thì xem trước cách đo.</p>
   <p class="actions"><a class="button" href="./virtual-lab.html">Vào phòng thí nghiệm ảo</a></p>
  </div>
  <figure class="wipe" data-wipe style="--cut:36%"><div class="wipe-3d">${img('board-front', 'Mô hình 3D thí nghiệm định luật Hooke, nhìn thẳng', '', 'loading="lazy"')}</div><div class="wipe-paper" aria-hidden="true">${diagram('dinh-luat-hooke', { n: 6 })}</div><i aria-hidden="true"></i><input type="range" min="0" max="100" value="36" aria-label="So sánh hình trong sổ tay với mô hình 3D"><figcaption><span>Hình sổ tay</span><span>Mô hình 3D</span></figcaption></figure>
@@ -101,21 +105,26 @@ const paper = `
 
 const mission = `
 <section class="mission" id="su-menh" aria-labelledby="mission-title">
- <h2 id="mission-title">Vật lí là môn học <em>phải chạm vào.</em></h2>
+ <h2 id="mission-title">Học Vật lí bằng cách <em>tự tay làm.</em></h2>
+ <div class="track" data-track><div class="track-stage" aria-hidden="true"></div><p>Kéo một xe rồi thả tay. <button type="button">Đẩy xe 1</button></p></div>
  <div class="mission-body">
   <p class="lead">CoreLab là dự án cộng đồng OPC 2026. Chúng mình muốn học sinh nào cũng được tự tay làm thí nghiệm, dù trường có phòng thực hành hay không.</p>
   <dl>
    <div><dt>Với học sinh</dt><dd>Tự lắp, tự đo, sai thì tháo ra làm lại. Số liệu trong phiếu là số của chính bạn.</dd></div>
-   <div><dt>Với giáo viên</dt><dd>Mỗi thí nghiệm ghi rõ bài và trang SGK, có sẵn nguyên nhân sai số và câu hỏi để thảo luận.</dd></div>
-   <div><dt>Với người ủng hộ</dt><dd>Khoản góp dùng để làm bộ kit cho lớp học. Tổng quỹ chỉ tính những khoản đã đối soát với ngân hàng.</dd></div>
+   <div><dt>Với giáo viên</dt><dd>Mỗi thí nghiệm ghi rõ phần lý thuyết nằm ở bài nào, trang nào trong SGK, có sẵn nguyên nhân sai số và câu hỏi để thảo luận.</dd></div>
+   <div><dt>Với người ủng hộ</dt><dd>Khoản góp dùng để làm bộ kit cho lớp học. Tổng quỹ chỉ tính những khoản đã xác nhận với ngân hàng.</dd></div>
   </dl>
  </div>
+ <ul class="lid-row" aria-label="Sáu thí nghiệm in trên nắp hộp">${experiments.map((e) => `<li><a href="./simulation.html?bai=${e.id}">${e.icon}<span>${e.name}</span></a></li>`).join('')}</ul>
 </section>`;
 
 const giving = `
 <section class="giving" aria-labelledby="giving-title">
- <div><h2 id="giving-title">Góp một hộp <br>cho một lớp học.</h2><p class="actions"><a class="button button-warm" href="./donate.html">Ủng hộ bộ kit</a><a class="text-link" href="./fund.html">Xem quỹ được ghi nhận thế nào</a></p></div>
- <div class="giving-total" data-fund><p>Đã đối soát tới lúc này</p><p class="money" data-fund-total>…</p><p data-fund-note role="status">Đang tải số liệu quỹ</p></div>
+ <h2 id="giving-title">Góp một hộp <br>cho một lớp học.</h2>
+ <p class="giving-key">Hộp nét vẽ còn đang chờ người góp.</p>
+ <div class="giving-card"><div class="giving-total" data-fund><p>Đã xác nhận với ngân hàng tới lúc này</p><p class="money" data-fund-total>…</p><p data-fund-note role="status">Đang tải số liệu quỹ</p></div>
+ <p class="actions"><a class="button button-warm" href="./donate.html">Ủng hộ bộ kit</a><a class="text-link" href="./fund.html">Xem quỹ được ghi nhận thế nào</a></p></div>
+ ${img('class-boxes', '', 'giving-field', 'loading="lazy"')}
 </section>`;
 
 storyPages['index.html'] = doc(

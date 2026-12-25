@@ -1,6 +1,7 @@
 // The Virtual Lab workspace: seven steps around one experiment scene.
 import { diagram } from './diagrams.js';
 import { done, lessonById, lessons, number, STEPS } from './lessons.js';
+import { LOOPS } from './models.js';
 import { auth, supabase } from '../lib/supabase.js';
 import { setText, subHtml, subSvg } from '../lib/subscript.js';
 import { toast } from '../ui/toast.js';
@@ -49,25 +50,32 @@ export async function initLab() {
   const saved = read(saveKey);
   const sheet = {
     guess: saved.guess ?? null,
-    rows: Array.isArray(saved.rows) ? saved.rows : [],
-    conclusion: saved.conclusion ?? null,
+    rows: (Array.isArray(saved.rows) ? saved.rows : [])
+      .filter((row) => !lesson.fits || lesson.fits(row))
+      .map((row) => ({ ...lesson.defaults, ...row })),
+    // Kept as text, because the order of the answers may change.
+    conclusion: lesson.conclude.options.includes(saved.conclusion) ? saved.conclusion : null,
     notes: saved.notes || '',
     checked: Boolean(saved.checked),
   };
   const persist = () => write(saveKey, sheet);
+  /** Runs with numbers in them; a run that was only watched has none. */
+  const measured = () => sheet.rows.filter((row) => !row.observed);
+  const enough = () => (lesson.conclude.enough || ((rows) => rows.length >= 2))(measured());
 
   let step = 0;
   let state = { ...lesson.initial };
   let built = 0; // assembly stage reached in step 3
   let film = null; // { state, fps, frames, at, marks }
   let playing = 0;
+  let releases = Math.random();
   let scene = null;
   let flat = false;
 
   document.title = `${lesson.name} | Phòng thí nghiệm ảo CoreLab`;
   get('number').textContent = lesson.no;
   get('title').textContent = lesson.title;
-  get('meta').textContent = `SGK Vật lí 10 · ${lesson.book} · ${lesson.pages}`;
+  get('meta').textContent = `Lý thuyết: SGK Vật lí 10 · ${lesson.book} · ${lesson.pages}`;
   get('sheet-name').textContent = `${lesson.sheet}. ${lesson.name}`;
   get('model').textContent = lesson.model;
   const picker = get('picker');
@@ -91,6 +99,8 @@ export async function initLab() {
   }
   function change(patch, { rerender = true, instant = false } = {}) {
     state = { ...state, ...patch };
+    for (const spec of lesson.controls)
+      if (typeof spec.max === 'function') state[spec.key] = Math.min(state[spec.key], spec.max(state));
     show(instant);
     if (rerender) render(false);
     else refreshStatus();
@@ -102,6 +112,9 @@ export async function initLab() {
     drawSketch();
   }
   get('mode').addEventListener('click', () => setFlat(!flat));
+
+  /** The highest value of a control; some depend on what hangs on the other side. */
+  const top = (spec) => (typeof spec.max === 'function' ? spec.max(state) : spec.max);
 
   // ---- Steps -------------------------------------------------------------------------------
   const rail = get('steps');
@@ -121,7 +134,7 @@ export async function initLab() {
     sheet.rows.length > 0 || Boolean(film),
     done(lesson, sheet.rows).every(Boolean),
     sheet.checked,
-    sheet.conclusion !== null,
+    sheet.conclusion !== null && enough(),
   ];
   function updateRail() {
     const status = complete();
@@ -173,6 +186,8 @@ export async function initLab() {
     if (focus) {
       reveal(heading);
       panel.scrollTop = 0;
+      if (!reduced.matches)
+        panel.animate({ opacity: [0, 1], translate: ['1.2rem 0', '0 0'] }, { duration: 280, easing: 'ease-out' });
     } else if (active) panel.querySelector(`[data-key="${active}"]`)?.focus({ preventScroll: true });
   }
   const next = (label, props) =>
@@ -314,7 +329,7 @@ export async function initLab() {
     },
     // 6. Phân tích
     () => {
-      if (!sheet.rows.length)
+      if (!measured().length)
         return [
           el('p', { class: 'lab-warning', text: 'Phiếu chưa có số liệu. Đo ít nhất một lượt rồi quay lại đây.' }),
           el(
@@ -330,7 +345,7 @@ export async function initLab() {
         el('p', {
           class: 'lab-reading',
           text: sheet.checked
-            ? lesson.analyse(sheet.rows)
+            ? lesson.analyse(measured())
             : 'Tính xong phép tính ở trên, CoreLab sẽ điền các cột còn lại và nhận xét số liệu của bạn.',
         }),
         next('Viết kết luận'),
@@ -412,12 +427,13 @@ export async function initLab() {
           ),
         ),
       );
+    const max = top(spec);
     const output = el('output', { for: id, text: spec.hideValue ? '' : `${number(value, spec.digits)} ${spec.unit}` });
     const input = el('input', {
       type: 'range',
       id,
       min: spec.min,
-      max: spec.max,
+      max,
       step: spec.step,
       value,
       'data-key': spec.key,
@@ -435,14 +451,7 @@ export async function initLab() {
       'div',
       { class: 'control slide' },
       el('label', { for: id }, label, output),
-      el(
-        'div',
-        {
-          class: 'ruler-input',
-          style: `--ticks:${Math.min(60, Math.round((spec.max - spec.min) / Math.max(spec.step, 0.1)))}`,
-        },
-        input,
-      ),
+      el('div', { class: 'ruler-input ruler-steps' }, input, scale(spec, max)),
       spec.ends
         ? el(
             'div',
@@ -451,6 +460,18 @@ export async function initLab() {
           )
         : null,
     );
+  }
+
+  /** One mark for each stop of the slider, with a number at the main ones. */
+  function scale(spec, max) {
+    const count = Math.round((max - spec.min) / spec.step);
+    const marks = Array.from({ length: count + 1 }, (_, i) => {
+      const value = spec.min + i * spec.step;
+      const main = Math.abs(value / spec.major - Math.round(value / spec.major)) < 1e-6;
+      const label = main ? (spec.tick ? spec.tick(value) : number(value, 0)) : '';
+      return `<i style="left:${(100 * i) / count}%"${main ? ' class="main"' : ''}>${label}</i>`;
+    });
+    return el('div', { class: 'ruler-marks', 'aria-hidden': 'true', html: marks.join('') });
   }
 
   function plan() {
@@ -492,23 +513,17 @@ export async function initLab() {
     show(true);
   }
   function run() {
-    const base = { ...state, ...pick(lesson.initial, ['mark', 'distance', 'x1', 'x2']) };
+    // Steps of the golden ratio: no two releases in a row are alike.
+    releases = (releases + 0.618) % 1;
+    const base = { ...state, ...pick(lesson.initial, ['mark', 'distance', 'x1', 'x2']), vary: 2 * releases - 1 };
     const seconds = lesson.video.seconds(base);
     film = { state: base, fps, frames: Math.floor(seconds * fps), at: 0, marks: {} };
-    const measurable = !lesson.measurable || lesson.measurable(base);
     const finish = () => {
       filmFrame(film.frames);
       say('Đã quay xong video.');
-      if (measurable) {
-        film.at = 0;
-        go(4);
-        filmFrame(0);
-      } else {
-        const node = panel.querySelector('[data-lab="status"]');
-        node.textContent = lesson.video.readout(base, seconds) + '.';
-        node.dataset.good = 'true';
-        node.hidden = false;
-      }
+      film.at = 0;
+      go(4);
+      filmFrame(0);
     };
     if (reduced.matches) return finish();
     const slow = 2.4; // Shown slower than real time, as slow-motion video would be.
@@ -531,6 +546,9 @@ export async function initLab() {
     const readings = {};
     const nodes = [];
     const reads = lesson.reads || [];
+    // A run that cannot be timed is only watched: no frames to mark, one question to answer.
+    const watched = film && lesson.measurable && !lesson.measurable(film.state) ? lesson.observe : null;
+    const marks = watched ? [] : lesson.video?.marks;
     const problems = el('p', { class: 'lab-status', role: 'status', hidden: true });
     const complain = (message, target) => {
       problems.hidden = false;
@@ -562,9 +580,9 @@ export async function initLab() {
         readout.textContent = lesson.video.readout(film.state, film.at / film.fps);
       };
       const drawMarks = () => {
-        const nextMark = lesson.video.marks.find((m) => film.marks[m.key] === undefined);
+        const nextMark = marks.find((m) => film.marks[m.key] === undefined);
         list.replaceChildren(
-          ...lesson.video.marks.map((mark) => {
+          ...marks.map((mark) => {
             const value = film.marks[mark.key];
             return el(
               'li',
@@ -591,7 +609,9 @@ export async function initLab() {
         button(text, () => update(film.at + by), { class: 'step-button', 'aria-label': label });
       nodes.push(
         el('p', {
-          text: 'Tua từng khung hình và đánh dấu đúng thời điểm, như khi xem video quay chậm trên điện thoại.',
+          text: watched
+            ? 'Xe 2 không đi theo vòng tròn nên không có vòng nào để đo. Xem lại video và ghi điều bạn thấy.'
+            : 'Tua từng khung hình và đánh dấu đúng thời điểm, như khi xem video quay chậm trên điện thoại.',
         }),
         el(
           'div',
@@ -614,6 +634,17 @@ export async function initLab() {
       update(film.at);
     }
     const target = film ? film.state : state;
+    const picks = watched?.options.map((text, i) => el('input', { type: 'radio', name: 'observe', value: i }));
+    if (watched)
+      nodes.push(
+        el('p', { class: 'lab-question small', text: watched.ask }),
+        el(
+          'fieldset',
+          { class: 'lab-options' },
+          el('legend', { class: 'sr-only', text: 'Điều quan sát được' }),
+          watched.options.map((text, i) => el('label', {}, picks[i], el('span', { text }))),
+        ),
+      );
     for (const spec of reads) nodes.push(magnifier(spec, spec.actual(target), readings));
     nodes.push(
       problems,
@@ -622,11 +653,16 @@ export async function initLab() {
         { class: 'lab-next' },
         button('Ghi vào phiếu', () => {
           if (lesson.video) {
-            const missing = lesson.video.marks.find((m) => film.marks[m.key] === undefined);
+            const missing = marks.find((m) => film.marks[m.key] === undefined);
             if (missing) return complain(`Còn thiếu: ${missing.label.toLocaleLowerCase('vi')}.`);
-            const order = lesson.video.marks.map((m) => film.marks[m.key]);
+            const order = marks.map((m) => film.marks[m.key]);
             if (order.some((v, i) => i && v <= order[i - 1]))
               return complain('Khung hình sau phải nằm sau khung hình trước. Hãy đánh dấu lại.');
+          }
+          if (watched) {
+            const choice = picks.findIndex((input) => input.checked);
+            if (choice < 0) return complain('Hãy chọn điều bạn quan sát được.', picks[0]);
+            if (choice !== watched.answer) return complain(watched.hint, picks[choice]);
           }
           for (const spec of reads) {
             const actual = spec.actual(target);
@@ -639,7 +675,7 @@ export async function initLab() {
             }
           }
           const values = Object.fromEntries(Object.entries(readings).map(([k, r]) => [k, r.value]));
-          const row = lesson.record(target, { ...values, ...film?.marks, fps: film?.fps });
+          const row = (watched || lesson).record(target, { ...values, ...film?.marks, fps: film?.fps });
           if (lesson.single) sheet.rows = sheet.rows.filter((r) => r[lesson.single] !== row[lesson.single]);
           else if (sheet.rows.length >= 12) return complain('Phiếu đã đủ 12 lượt. Xóa bớt một lượt rồi ghi tiếp.');
           sheet.rows.push(row);
@@ -765,19 +801,16 @@ export async function initLab() {
   }
 
   function calibration() {
-    const values = [
-      [7.6, 8.2],
-      [7.5, 8.1],
-    ];
+    const values = LOOPS.map(({ a, b }) => [a, b]);
     const show2 = (band, nuts) => {
       state = { ...state, calibrate: { band, nuts } };
       scene?.assemble(3);
       show();
-      say(`Sợi ${band + 1} treo ${nuts} đai ốc, đọc được ${number(values[band][nuts === 2 ? 0 : 1])} cm.`);
+      say(`Vòng ${band + 1} treo ${nuts} đai ốc, đọc được ${number(values[band][nuts === 2 ? 0 : 1])} cm.`);
     };
     return [
-      el('h3', { text: 'Lấy chuẩn hai sợi thun' }),
-      el('p', { text: 'Bấm một ô để treo sợi đó vào điểm C và xem chiều dài đọc được.' }),
+      el('h3', { text: 'Lấy chuẩn hai vòng thun' }),
+      el('p', { text: 'Bấm một ô để treo vòng đó vào điểm C và xem chiều dài đọc được.' }),
       el(
         'table',
         { class: 'mini-table' },
@@ -799,14 +832,14 @@ export async function initLab() {
             el(
               'tr',
               {},
-              el('th', { scope: 'row', text: `Sợi ${band + 1}` }),
+              el('th', { scope: 'row', text: `Vòng ${band + 1}` }),
               pair.map((v, i) =>
                 el(
                   'td',
                   {},
                   button(`${number(v)} cm`, () => show2(band, i ? 8 : 2), {
                     class: 'cell-button',
-                    'aria-label': `Sợi ${band + 1}, treo ${i ? 8 : 2} đai ốc: ${number(v)} cm`,
+                    'aria-label': `Vòng ${band + 1}, treo ${i ? 8 : 2} đai ốc: ${number(v)} cm`,
                   }),
                 ),
               ),
@@ -814,13 +847,23 @@ export async function initLab() {
           ),
         ),
       ),
+      button(
+        'Lấy chuẩn xong, gắn lại 2 đinh',
+        () => {
+          delete state.calibrate;
+          scene?.assemble(99);
+          show();
+          say('Đã gắn lại hai đinh và hai vòng thun.');
+        },
+        { class: 'button button-quiet' },
+      ),
     ];
   }
 
   // ---- Analysis ----------------------------------------------------------------------------
   function selfCheck() {
     const { check } = lesson;
-    const row = check.pick ? check.pick(sheet.rows) : sheet.rows[0];
+    const row = check.pick ? check.pick(measured()) : measured()[0];
     if (!row) return [el('p', { class: 'lab-warning', text: check.missing })];
     if (sheet.checked)
       return [
@@ -885,7 +928,7 @@ export async function initLab() {
 
   function chart() {
     const spec = lesson.chart;
-    const rows = lesson.id === 'dinh-luat-hooke' && !lesson.base(sheet.rows) ? [] : sheet.rows;
+    const rows = lesson.id === 'dinh-luat-hooke' && !lesson.base(sheet.rows) ? [] : measured();
     const points = rows.map((r) => [spec.x(r, sheet.rows), spec.y(r, sheet.rows)]);
     const scale = (limit, values) => {
       // Steps of 1, 2 or 5 with at most six intervals, so every gridline is a round number.
@@ -949,36 +992,48 @@ export async function initLab() {
   function conclusion() {
     const { conclude, predict } = lesson;
     const nodes = [];
-    if (sheet.rows.length < 2)
-      nodes.push(el('p', { class: 'lab-warning', text: 'Nên có ít nhất hai lượt đo trước khi kết luận.' }));
-    nodes.push(
-      el('p', { class: 'lab-question small', html: conclude.ask + '…' }),
-      el(
-        'fieldset',
-        { class: 'lab-options' },
-        el('legend', { class: 'sr-only', text: 'Kết luận của bạn' }),
-        conclude.options.map((text, i) =>
-          el(
-            'label',
-            {},
-            el('input', {
-              type: 'radio',
-              name: 'conclusion',
-              checked: sheet.conclusion === i,
-              'data-key': 'conclusion' + i,
-              onchange: () => {
-                sheet.conclusion = i;
-                persist();
-                render(false);
-              },
-            }),
-            el('span', { text }),
+    const ready = enough();
+    if (!ready)
+      nodes.push(
+        el('p', {
+          class: 'lab-warning',
+          text: conclude.missing || 'Phiếu chưa đủ số liệu. Hãy đo ít nhất hai lượt rồi mới kết luận.',
+        }),
+        el(
+          'div',
+          { class: 'lab-next' },
+          button('Quay lại bước Tiến hành', () => go(3)),
+        ),
+      );
+    else
+      nodes.push(
+        el('p', { class: 'lab-question small', html: conclude.ask + '…' }),
+        el(
+          'fieldset',
+          { class: 'lab-options' },
+          el('legend', { class: 'sr-only', text: 'Kết luận của bạn' }),
+          conclude.options.map((text, i) =>
+            el(
+              'label',
+              {},
+              el('input', {
+                type: 'radio',
+                name: 'conclusion',
+                checked: sheet.conclusion === text,
+                'data-key': 'conclusion' + i,
+                onchange: () => {
+                  sheet.conclusion = text;
+                  persist();
+                  render(false);
+                },
+              }),
+              el('span', { text }),
+            ),
           ),
         ),
-      ),
-    );
-    if (sheet.conclusion !== null) {
-      const right = sheet.conclusion === conclude.answer;
+      );
+    if (ready && sheet.conclusion !== null) {
+      const right = sheet.conclusion === conclude.options[conclude.answer];
       nodes.push(
         el('p', {
           class: 'lab-status',
@@ -1023,7 +1078,15 @@ export async function initLab() {
     nodes.push(
       el('label', { class: 'field', for: 'lab-notes' }, el('span', { text: 'Nhận xét của bạn' }), notes),
       details('Nguyên nhân sai số', lesson.errors),
-      details('Câu hỏi SGK', lesson.exercises),
+      el('h3', { text: 'Câu hỏi SGK' }),
+      ...lesson.exercises.map(([ask, answer]) =>
+        el(
+          'div',
+          { class: 'lab-exercise' },
+          el('p', { text: ask }),
+          el('details', {}, el('summary', { text: 'Xem đáp án' }), el('p', { text: answer })),
+        ),
+      ),
       el(
         'div',
         { class: 'lab-next' },
@@ -1053,12 +1116,15 @@ export async function initLab() {
     try {
       const user = await auth.user();
       if (!user) {
-        toast('Phiếu đang được lưu trên trình duyệt này. Đăng nhập để lưu vào tài khoản.');
+        toast('Phiếu đang được lưu trên trình duyệt này. Đăng nhập để lưu vào tài khoản.', {
+          href: `./login.html?next=${encodeURIComponent('simulation.html?bai=' + lesson.id)}`,
+          label: 'Đăng nhập',
+        });
         return;
       }
       const summary = [
         `${lesson.sheet}, ${sheet.rows.length} lượt đo.`,
-        sheet.checked ? lesson.analyse(sheet.rows) : '',
+        sheet.checked && measured().length ? lesson.analyse(measured()) : '',
         sheet.notes,
       ]
         .filter(Boolean)
@@ -1068,7 +1134,7 @@ export async function initLab() {
         .from('lab_sessions')
         .insert({ user_id: user.id, title: `Thí nghiệm ${lesson.no}: ${lesson.name}`, prompt: summary });
       if (error) throw error;
-      toast('Đã lưu phiếu vào mục Lịch sử của tài khoản.');
+      toast('Đã lưu vào mục Phiếu đã lưu của tài khoản.', { href: './history.html', label: 'Mở mục này' });
     } catch {
       toast('Chưa lưu được vào tài khoản. Phiếu vẫn còn trên trình duyệt này.');
     } finally {
@@ -1079,6 +1145,7 @@ export async function initLab() {
   // ---- Worksheet ---------------------------------------------------------------------------
   const table = get('table');
   function cellValue(column, row) {
+    if (row.observed && column.digits !== undefined) return '–';
     const value = column.get(row, sheet.rows);
     return column.digits === undefined ? value : number(value, column.digits);
   }
@@ -1106,7 +1173,7 @@ export async function initLab() {
           lesson.columns.map((c) =>
             el('td', {
               class: c.measured ? 'measured' : undefined,
-              text: c.calc && !sheet.checked ? '…' : cellValue(c, row) || '…',
+              text: c.calc && !sheet.checked && !row.observed ? '…' : cellValue(c, row) || '…',
             }),
           ),
           el(
@@ -1149,6 +1216,7 @@ export async function initLab() {
         [
           i + 1,
           ...lesson.columns.map((c) => {
+            if (row.observed && c.digits !== undefined) return '';
             const v = c.get(row, sheet.rows);
             return typeof v === 'number' ? Number(v.toPrecision(8)) : quote(String(v));
           }),
@@ -1191,24 +1259,18 @@ export async function initLab() {
       for (const [key, value] of Object.entries(patch)) {
         const spec = lesson.controls.find((c) => c.key === key);
         if (!spec) continue;
-        const v =
-          Math.round(Math.max(spec.min ?? 2, Math.min(spec.max ?? 3, value)) / (spec.step || 0.5)) * (spec.step || 0.5);
+        const v = Math.round(Math.max(spec.min, Math.min(top(spec), value)) / spec.step) * spec.step;
         if (Math.abs(v - state[key]) > 1e-6) limited[key] = Number(v.toFixed(3));
       }
       if (!Object.keys(limited).length) return;
       change(limited, { rerender: false });
       for (const [key, value] of Object.entries(limited)) {
         const input = panel.querySelector(`input[type=range][data-key="${key}"]`);
-        if (input) {
-          input.value = value;
-          const output = input.closest('.control').querySelector('output');
-          const spec = lesson.controls.find((c) => c.key === key);
-          if (output && !spec.hideValue) output.textContent = `${number(value, spec.digits)} ${spec.unit}`;
-        } else {
-          const index = lesson.controls.find((c) => c.key === key).options?.findIndex(([v]) => v === value);
-          const radio = panel.querySelector(`[data-key="${key}${index}"]`);
-          if (radio) radio.checked = true;
-        }
+        if (!input) continue;
+        input.value = value;
+        const output = input.closest('.control').querySelector('output');
+        const spec = lesson.controls.find((c) => c.key === key);
+        if (!spec.hideValue) output.textContent = `${number(value, spec.digits)} ${spec.unit}`;
       }
     },
   });

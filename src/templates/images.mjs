@@ -27,4 +27,10 @@ export const images = {
   'va-cham': render(1000, 700),
   'luc-huong-tam': render(1000, 700),
   'dinh-luat-hooke': render(1000, 700),
+  'class-boxes': render(2400, 1200),
+  'hook-drawn': render(900, 2000),
+  'hook-solid': render(900, 2000),
+  'steel-nut': render(260, 240),
+  // The homepage ruler without 3D: one picture for each number of nuts.
+  ...Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`reading-${i + 2}`, render(1200, 900)])),
 };

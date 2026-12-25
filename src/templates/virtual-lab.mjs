@@ -8,7 +8,7 @@ labPages['virtual-lab.html'] = doc(
  <ol class="lab-index">${experiments
    .map(
      (e, i) =>
-       `<li><a href="./simulation.html?bai=${e.id}"><span class="lab-index-image">${img(e.id, e.alt, '', i < 2 ? '' : 'loading="lazy"')}</span><span class="lab-index-no">${i + 1}</span><span class="lab-index-text"><b>${e.name}</b><strong>${e.hook}</strong><small>${e.book}, ${e.pages}</small><em data-progress="${e.id}" hidden></em></span></a></li>`,
+       `<li><a href="./simulation.html?bai=${e.id}"><span class="lab-index-image">${img(e.id, e.alt, '', i < 2 ? '' : 'loading="lazy"')}</span><span class="lab-index-no">${i + 1}</span><span class="lab-index-text"><b>${e.name}</b><strong>${e.hook}</strong><small>Lý thuyết: ${e.book}, ${e.pages}</small><em data-progress="${e.id}" hidden></em></span></a></li>`,
    )
    .join('')}</ol>
  <section class="lab-more" aria-labelledby="more-title"><h2 id="more-title">Ngoài sổ tay</h2><p><a href="./newton.html">Định luật II Newton</a>Thay đổi lực và khối lượng của xe động lực lí tưởng, 15 phút.</p><p><a href="./experiment-standard.html">Quy chuẩn thí nghiệm</a>Dành cho giáo viên và người muốn soạn thêm bài.</p></section>`,
@@ -17,7 +17,7 @@ labPages['simulation.html'] = doc(
   'Thí nghiệm',
   'virtual-lab.html',
   `<section class="lab" id="lab" data-flat="true">
-  <header class="lab-banner"><span class="lab-number" data-lab="number">6</span><div><h1 data-lab="title">Thí nghiệm</h1><p data-lab="meta">SGK Vật lí 10</p></div><label class="lab-picker"><span>Đổi bài</span><select data-lab="picker"></select></label></header>
+  <header class="lab-banner"><span class="lab-number" data-lab="number">6</span><div><h1 data-lab="title">Thí nghiệm</h1><p data-lab="meta">Lý thuyết: SGK Vật lí 10</p></div><label class="lab-picker"><span>Đổi bài</span><select data-lab="picker"></select></label></header>
   <nav aria-label="Các bước thí nghiệm" class="lab-steps"><ol data-lab="steps"></ol></nav>
   <div class="lab-desk">
    <div class="lab-scene"><div class="stage" data-lab="stage" data-labels="true"></div><div class="lab-sketch" data-lab="sketch"></div>

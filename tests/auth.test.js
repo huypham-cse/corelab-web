@@ -21,12 +21,14 @@ test('registration validates names, username, email and matching passwords befor
 });
 test('return destinations stay inside the application', () => {
   assert.equal(safeNext('history.html'), 'history.html');
+  assert.equal(safeNext('simulation.html?bai=moment-luc'), 'simulation.html?bai=moment-luc');
   for (const url of [
     'https://example.org',
     '//example.org',
     'javascript:alert(1)',
     '../foo',
     'account.html?redirect=https://example.org',
+    'simulation.html?bai=moment-luc&next=//example.org',
   ])
     assert.equal(safeNext(url), 'account.html');
 });

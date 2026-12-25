@@ -286,6 +286,49 @@ html[data-tone='night'] .plumb-line {
   opacity: 0;
   transition: opacity 0.4s;
 }
+/* The box can be turned by hand; the button does it for a keyboard and says so to everyone. */
+.origin[data-live] .o-open .o-slot {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.origin[data-live] .o-open .o-slot[data-held] {
+  cursor: grabbing;
+}
+.o-turn {
+  position: absolute;
+  top: calc(100% - 4.6rem);
+  left: 50%;
+  display: none;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem 0 0.8rem;
+  translate: -50% 0;
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.o-turn:hover {
+  background: var(--cream);
+}
+.o-turn svg {
+  width: 2.4rem;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.origin[data-live]:not([data-still]) .o-open:has([data-beat='0'][data-on]) .o-turn {
+  display: flex;
+}
+.o-slot[data-turned] .o-touch span {
+  opacity: 0;
+}
 .o-formula {
   color: var(--navy);
   font-size: clamp(2.6rem, 7.2vw, 7.6rem);

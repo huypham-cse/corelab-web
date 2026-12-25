@@ -9,6 +9,7 @@ function initReading(section) {
   const band = section.querySelector('[data-big-ruler]');
   const svg = band.querySelector('svg');
   const needle = band.querySelector('.big-needle');
+  const grown = band.querySelector('.big-delta');
   const nuts = [...section.querySelectorAll('[data-nut]')];
   const out = (name) => section.querySelector(`[data-${name}]`);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,6 +20,26 @@ function initReading(section) {
   let speed = 0;
   let frame = 0;
   let last = 0;
+
+  const board = section.querySelector('[data-reading-board]');
+  const still = board.querySelector('img');
+  let live;
+  if (canShow3d())
+    new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        import('../kit/reading.js')
+          .then(({ createReading }) => {
+            live = createReading(board, count);
+            still.hidden = true;
+          })
+          .catch(() => {
+            /* The pictures stay in use. */
+          });
+      },
+      { rootMargin: '600px' },
+    ).observe(board);
 
   const x = (cm) => ((cm - from) / across) * band.clientWidth;
   function draw() {
@@ -35,12 +56,12 @@ function initReading(section) {
       const mm = half % 2 === 0;
       const tall = major ? 0.52 : middle ? 0.42 : mm ? 0.3 : 0.15;
       parts.push(
-        `<path d="M${x(cm)} 0V${height * tall}" stroke="#14284b" stroke-width="${major ? 5 : mm ? 2.5 : 1.2}"/>`,
+        `<path d="M${x(cm)} 0V${height * tall}" stroke="#c9d8f7" stroke-width="${major ? 5 : mm ? 2.5 : 1.2}"/>`,
       );
       if (x(cm) > 24 && x(cm) < width - 24 && (major || (mm && (middle || width >= 700)))) {
         const size = major ? Math.min(76, height * 0.27) : Math.min(22, height * 0.09);
         parts.push(
-          `<text x="${x(cm) + (major ? 14 : 0)}" y="${major ? height * 0.52 : height * tall + size * 1.15}" text-anchor="${major ? 'start' : 'middle'}" font-size="${size}" font-weight="${major ? 800 : 650}" fill="${major ? '#0b2c7d' : '#3b4b69'}">${major ? cm : decimals(cm, 1)}</text>`,
+          `<text x="${x(cm) + (major ? 14 : 0)}" y="${major ? height * 0.52 : height * tall + size * 1.15}" text-anchor="${major ? 'start' : 'middle'}" font-size="${size}" font-weight="${major ? 800 : 650}" fill="${major ? '#fff' : '#c9d8f7'}">${major ? cm : decimals(cm, 1)}</text>`,
         );
       }
     }
@@ -50,6 +71,11 @@ function initReading(section) {
   }
   function place() {
     needle.style.transform = `translateX(${x(shown)}px)`;
+    const start = hookeLength(2);
+    const extra = Math.round((shown - start) * 20) / 20;
+    grown.style.left = x(start) + 'px';
+    grown.style.width = Math.max(0, x(shown) - x(start)) + 'px';
+    grown.firstChild.textContent = extra >= 0.1 ? `+${decimals(extra, 2)} cm` : '';
     // The scale is marked every half millimetre, so that is the finest honest reading.
     out('length').textContent = decimals(Math.round(shown * 20) / 20, 2);
   }
@@ -71,6 +97,8 @@ function initReading(section) {
     count = Math.max(2, n);
     nuts.forEach((button, i) => button.setAttribute('aria-pressed', String(i < count)));
     out('count').textContent = count;
+    if (live) live(count);
+    else still.src = still.src.replace(/reading-\d+/, `reading-${count}`);
     const extra = Math.round((hookeLength(count) - hookeLength(2)) * 20) / 20;
     out('delta').textContent =
       count === 2
@@ -88,8 +116,39 @@ function initReading(section) {
   new ResizeObserver(draw).observe(band);
 }
 
+/** Two carts to pull and let go. The room for them is reserved only where they can be shown. */
+function initTrack(track) {
+  if (!canShow3d()) return;
+  track.dataset.live = '';
+  let carts;
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      import('../kit/carts.js')
+        .then(({ createCarts }) => {
+          carts = createCarts(track.querySelector('.track-stage'));
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          // One push when the band comes into view shows that they roll.
+          new IntersectionObserver(
+            ([seen], once) => {
+              if (!seen.isIntersecting) return;
+              once.disconnect();
+              carts.push();
+            },
+            { threshold: 0.8 },
+          ).observe(track);
+        })
+        .catch(() => delete track.dataset.live);
+    },
+    { rootMargin: '500px' },
+  ).observe(track);
+  track.querySelector('button').addEventListener('click', () => carts?.push());
+}
+
 function initWipe(figure) {
   figure.querySelector('input').addEventListener('input', (event) => {
+    delete figure.dataset.enter;
     figure.style.setProperty('--cut', event.target.value + '%');
   });
 }
@@ -99,6 +158,7 @@ export function initHome() {
   if (!story) return;
   initReading(document.querySelector('.reading-band'));
   initWipe(document.querySelector('[data-wipe]'));
+  initTrack(document.querySelector('[data-track]'));
   // A phone held sideways is too short for a pinned scene with text, so it reads as a normal page.
   const short = matchMedia('(max-height: 479px)');
   let failed = !canShow3d();

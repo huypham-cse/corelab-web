@@ -86,6 +86,53 @@ function initOpening(section, view) {
   return spring;
 }
 
+/** The box follows the pointer: sideways round it, up and down over and under it. */
+function initSpin(slot, view) {
+  const RATE = 0.0075; // radians per pixel
+  let last = null;
+  let speed = [0, 0];
+  slot.addEventListener('pointerdown', (event) => {
+    if (event.target.closest('button') || !view.world) return;
+    last = event;
+    speed = [0, 0];
+    slot.setPointerCapture(event.pointerId);
+    slot.dataset.held = '';
+    slot.dataset.turned = '';
+    view.world.spin(0, 0, true);
+  });
+  slot.addEventListener('pointermove', (event) => {
+    if (!last) return;
+    const dt = Math.max(1, event.timeStamp - last.timeStamp) / 1000;
+    const step = [(last.clientX - event.clientX) * RATE, (event.clientY - last.clientY) * RATE];
+    if (event.pointerType === 'touch') step[1] = 0; // Up and down belongs to scrolling on a phone.
+    speed = speed.map((v, i) => v + (step[i] / dt - v) * Math.min(1, dt * 20));
+    view.world.spin(...step, true);
+    last = event;
+  });
+  const release = (event) => {
+    if (!last) return;
+    const paused = calm.matches || event.timeStamp - last.timeStamp > 80;
+    last = null;
+    delete slot.dataset.held;
+    view.world.spin(0, 0, false, ...(paused ? [0, 0] : speed.map((v) => clamp(v, -7, 7))));
+  };
+  slot.addEventListener('pointerup', release);
+  slot.addEventListener('pointercancel', release);
+  const button = $('[data-turn]', slot);
+  button.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: [0.26, 0], ArrowRight: [-0.26, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    slot.dataset.turned = '';
+    view.world?.spin(...step, false);
+  });
+  button.addEventListener('click', () => {
+    slot.dataset.turned = '';
+    if (calm.matches) view.world?.spin(Math.PI / 2, 0, false);
+    else view.world?.spin(0, 0, false, 4.1);
+  });
+}
+
 function initNumbers(root) {
   const seen = new IntersectionObserver(
     (entries) =>
@@ -126,6 +173,7 @@ export function initOrigin() {
     things: $$('[data-thing]', section),
   }));
   const opening = initOpening(scenes.find((s) => s.name === 'open').section, view);
+  initSpin(scenes.find((s) => s.name === 'open').slot, view);
   initNumbers(root);
 
   const links = $$('.plumb a');

@@ -6,6 +6,7 @@ import { designPages } from './design-system.mjs';
 import { donatePages } from './donate.mjs';
 import { fundPages } from './fund.mjs';
 import { newtonPages } from './newton.mjs';
+import { notFoundPages } from './not-found.mjs';
 import { originPages } from './origin.mjs';
 import { storyPages } from './story.mjs';
 import { labPages } from './virtual-lab.mjs';
@@ -21,4 +22,5 @@ export default {
   ...accountPages,
   ...authPages,
   ...designPages,
+  ...notFoundPages,
 };

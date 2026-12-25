@@ -29,7 +29,7 @@ for (const name of readdirSync('dist/assets').filter((file) => file.endsWith('.c
   const css = readFileSync(join('dist/assets', name), 'utf8');
   for (const [, reference] of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) check('assets/' + name, reference);
 }
-if (pages.length !== 21) errors.push(`Expected 21 pages, found ${pages.length}`);
+if (pages.length !== 22) errors.push(`Expected 21 pages and 404.html, found ${pages.length}`);
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

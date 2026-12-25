@@ -7,6 +7,7 @@ import { clamp, createStage, dimension, ease, frameView, mixView, reducedMotion 
 
 const span = (t, from, to) => ease(clamp((t - from) / (to - from)));
 const FOV = 26;
+const wrap = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle));
 // Same frame as the handbook drawing (640 × 420, 20 units per centimetre) and as still `board-front`.
 const FLAT = { dir: [0, 0, 1], at: [0, 10.01, 0], w: 32, h: 21, fov: 4 };
 const LIFTED = { dir: [-0.44, 0.14, 0.9], at: [0, 9.6, -1], w: 32, h: 21, fov: FOV };
@@ -32,6 +33,7 @@ export function createOriginStage(host, { onTurn = () => {} } = {}) {
   const at = {}; // eased position of each scene
   let lift = 0; // how far the opening has turned by itself
   let band = { n: 6, length: 8 };
+  const spin = { yaw: 0, pitch: 0, vy: 0, vp: 0, held: false }; // the camera walks round the opening box
 
   function look({ fov, ...view }) {
     const { camera, size } = stage;
@@ -101,12 +103,36 @@ export function createOriginStage(host, { onTurn = () => {} } = {}) {
     { text: '5 cm', kind: 'size', at: () => [-16.6, 2.5, 10], offset: [0, 0], when: () => sizes[0].visible },
   ]);
 
+  // The lamp walks with the viewer, so every side of the box can be read.
+  const lamp = stage.key.position.clone();
+  const sun = (yaw) => stage.key.position.copy(lamp).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+
   const draw = {
     open(q) {
+      rise.constant = 1000; // This box shares its materials with the kit, so the cut would hide it too.
       hookeScene().set(band, true);
       const turn = span(Math.max(lift * 0.34, clamp(q)), 0.05, 0.95);
       onTurn(turn);
-      look(between(FLAT, LIFTED, turn));
+      const view = between(FLAT, LIFTED, turn);
+      // Scrolling on brings the box back to the pose that the next scene expects.
+      const free = 1 - span(q, 0.1, 0.7);
+      if (free < 0.01) Object.assign(spin, { yaw: 0, pitch: 0, vy: 0, vp: 0 });
+      const [x, y, z] = view.dir;
+      const reach = Math.hypot(x, y, z);
+      const yaw = Math.atan2(x, z) + spin.yaw * free;
+      const pitch = Math.asin(y / reach) + spin.pitch * free;
+      view.dir = [
+        reach * Math.cos(pitch) * Math.sin(yaw),
+        reach * Math.sin(pitch),
+        reach * Math.cos(pitch) * Math.cos(yaw),
+      ];
+      // The box is 5 cm deep behind the board, so it turns about its own middle.
+      const away = (1 - Math.cos(spin.yaw * free)) / 2 + Math.abs(Math.sin(spin.pitch * free)) / 2;
+      view.at = [view.at[0], view.at[1], view.at[2] - Math.min(1, away * 2) * 1.8];
+      // Past the top the picture is upside down on purpose: that is how the lid comes to be read the right way up.
+      stage.camera.up.set(0, Math.cos(pitch) < 0 ? -1 : 1, 0);
+      sun(spin.yaw * free + (Math.cos(pitch) < 0 ? Math.PI : 0));
+      look(view);
     },
     room(q) {
       kitScene();
@@ -143,8 +169,22 @@ export function createOriginStage(host, { onTurn = () => {} } = {}) {
     if (kit) kit.root.visible = room.group.visible = kitOn;
     shadow.visible = kitOn;
     for (const line of sizes) line.visible = scene === 'end' && at.end > 0.66;
+    let turning = false;
+    if (scene === 'open' && !spin.held && (spin.vy || spin.vp)) {
+      spin.yaw += spin.vy * dt;
+      spin.pitch = wrap(spin.pitch + spin.vp * dt);
+      const slow = Math.exp(-dt * 2.6);
+      spin.vy *= slow;
+      spin.vp *= slow;
+      if (Math.hypot(spin.vy, spin.vp) < 0.02) spin.vy = spin.vp = 0;
+      turning = true;
+    }
+    if (scene !== 'open') {
+      stage.camera.up.set(0, 1, 0);
+      sun(0);
+    }
     draw[scene](at[scene]);
-    return !settled;
+    return !settled || turning;
   });
 
   stage.start();
@@ -165,6 +205,16 @@ export function createOriginStage(host, { onTurn = () => {} } = {}) {
     },
     setLift(value) {
       lift = value;
+      stage.request();
+    },
+    /** Turns the opening box by hand, in radians. A released box keeps turning and slows down. */
+    spin(yaw, pitch, held, vy = 0, vp = 0) {
+      // With the box upside down, left and right on screen have changed places.
+      const side = Math.cos(spin.pitch) < 0 ? -1 : 1;
+      Object.assign(spin, { yaw: spin.yaw + yaw * side, held, vy: vy * side, vp });
+      // Turns past a full circle are dropped, so the way back is never more than half a turn.
+      spin.yaw = wrap(spin.yaw);
+      spin.pitch = wrap(spin.pitch + pitch);
       stage.request();
     },
     setBand(next) {

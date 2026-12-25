@@ -16,8 +16,8 @@ const TRACK = 4.17;
 const loader = new THREE.TextureLoader();
 const assetBase = new URL('./assets/kit/', document.baseURI).href;
 export const pending = [];
-let onTexture = () => {};
-export const whenTextureLoads = (callback) => (onTexture = callback);
+const textureCallbacks = new Set();
+export const whenTextureLoads = (callback) => textureCallbacks.add(callback);
 const prints = {};
 export function print(name) {
   if (!prints[name]) {
@@ -27,7 +27,7 @@ export function print(name) {
         const texture = loader.load(
           assetBase + name + '.webp',
           () => {
-            onTexture();
+            for (const callback of textureCallbacks) callback();
             resolve();
           },
           undefined,
@@ -125,7 +125,7 @@ export const materials = {
     depthWrite: false,
     roughness: 0.15,
   }),
-  acrylic: standard('#a9cdf0', { transparent: true, opacity: 0.62, roughness: 0.15 }),
+  acrylic: standard('#a9cdf0', { transparent: true, opacity: 0.34, roughness: 0.15 }),
 };
 
 export function add(parent, geometry, material, x = 0, y = 0, z = 0) {
@@ -330,6 +330,8 @@ export function cart({ label } = {}) {
   };
 }
 
+/** Where a pin sits when it is pushed in until its head touches the box. */
+export const PIN_FLUSH = -1.1;
 export function pushPin() {
   const group = new THREE.Group();
   add(group, cylinderZ(0.05, 2), materials.wire, 0, 0, 0.2);
@@ -419,22 +421,22 @@ function rulerTexture(width, height, length, { margin, background, color = '#111
       c.lineWidth = i % 10 ? 2 : 4;
       c.beginPath();
       c.moveTo(margin + i * mm, 0);
-      c.lineTo(margin + i * mm, height * (i % 10 ? (i % 5 ? 0.13 : 0.2) : 0.28));
+      c.lineTo(margin + i * mm, height * (i % 10 ? (i % 5 ? 0.06 : 0.1) : 0.14));
       c.stroke();
-      if (i % (10 * numbers) === 0) c.fillText(String(i / 10), margin + i * mm, height * 0.58);
+      if (i % (10 * numbers) === 0) c.fillText(String(i / 10), margin + i * mm, height * 0.78); // Below the numbers printed on the box.
     }
   });
 }
-/** The student's own 15 cm plastic ruler. Its top edge is at y = 0, centred on 7.5. */
+/** The 20 cm plastic ruler of the kit. Its top edge is at y = 0, centred on mark 10. */
 export function plasticRuler() {
   const group = new THREE.Group();
-  add(group, box(15.6, 2.6, 0.14), materials.acrylic, 0, -1.3, 0).castShadow = true;
+  add(group, box(21, 2.6, 0.14), materials.acrylic, 0, -1.3, 0);
   const face = new THREE.MeshStandardMaterial({
-    map: rulerTexture(1560, 260, 15, { margin: 30, color: '#0b2c7d' }),
+    map: rulerTexture(2100, 260, 20, { margin: 50, color: '#0b2c7d' }),
     transparent: true,
     roughness: 0.3,
   });
-  plane(group, face, 15.6, 2.6, 0, -1.3, 0.08, 0);
+  plane(group, face, 21, 2.6, 0, -1.3, 0.08, 0);
   return group;
 }
 /** Paper measuring strip; the hole at 0 is the origin and the strip runs towards +x. */
@@ -625,17 +627,16 @@ function fillTools(group) {
     mesh.rotation.x = Math.PI / 2;
   };
   const bands = ['#d9a441', '#c8553d', '#3f8f6b'].map((c) => standard(c, { roughness: 0.5 }));
-  for (let i = 0; i < 11; i++)
+  for (let i = 0; i < 6; i++)
     flatRing(1.9, 0.09, bands[i % 3], -11.6 + (i % 4) * 0.45, 0.8 + i * 0.05, 6.9 + (i % 3) * 0.12);
   for (let i = 0; i < 4; i++) flatRing(1.1, 0.1, standard('#e9dfc8'), -9.2, 0.15 + i * 0.18, 7.4);
   for (let i = 0; i < 4; i++)
     paperClip(group, -6.65 + (i % 2) * 0.95, 0.12 + (i > 1 ? 0.15 : 0), 5.9 + (i > 1 ? 0.25 : 0));
-  for (const q of [0, 1]) {
-    const hook = sHook();
-    hook.rotation.x = -Math.PI / 2;
-    hook.position.set(-4.6 + q, 0.12, 5.95);
-    group.add(hook);
-  }
+  // The ruler lies across bag C and the pen.
+  const ruler = plasticRuler();
+  ruler.rotation.x = -Math.PI / 2;
+  ruler.position.set(4.1, 1.78, 2);
+  group.add(ruler);
   const pins = ['#c81f17', '#1e5aa8', '#e8a317'].map((c) => standard(c, { roughness: 0.35 }));
   for (let i = 0; i < 6; i++) {
     const x = -6.6 + (i % 3) * 1.1;

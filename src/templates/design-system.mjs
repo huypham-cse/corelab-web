@@ -17,7 +17,7 @@ const colors = [
 const library = [
   ['index.html', 'Bộ kit', 'Trang chủ', 'website'],
   ['story.html', 'Chạm vào khoa học', 'Vì sao có CoreLab', 'website'],
-  ['fund.html', 'Quỹ bộ kit', 'Số liệu đối soát', 'website'],
+  ['fund.html', 'Quỹ bộ kit', 'Số liệu quỹ', 'website'],
   ['contact.html', 'Liên hệ', 'Biểu mẫu', 'website'],
   ['virtual-lab.html', 'Phòng thí nghiệm ảo', 'Mục lục sáu bài', 'lab'],
   ...experiments.map((e) => [`simulation.html?bai=${e.id}`, e.name, e.book, 'lab']),
