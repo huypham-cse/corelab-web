@@ -1,4 +1,4 @@
-import { accountSidebar, doc, field } from './components.js';
+import { accountSidebar, doc } from './components.js';
 
 export const accountPages = {};
 const page = (title, active, heading, content) =>
@@ -12,7 +12,7 @@ accountPages['account.html'] = page(
   'Hồ sơ',
   'profile',
   'Hồ sơ của bạn',
-  `<div class="profile"><div class="avatar" aria-hidden="true"><span>CL</span></div><dl><div><dt>Họ và tên</dt><dd data-profile="full_name">…</dd></div><div><dt>Tên tài khoản</dt><dd data-profile="username">…</dd></div><div><dt>Email</dt><dd data-profile="email">…</dd></div></dl></div><form id="profile-edit" class="auth-form" hidden><h2>Chỉnh sửa hồ sơ</h2>${field('profile-name', 'Họ và tên', 'text', 'required autocomplete="name" minlength="2" maxlength="120"')}${field('profile-username', 'Tên tài khoản', 'text', 'required autocomplete="username" pattern="[a-zA-Z0-9_]{3,30}" maxlength="30"')}<p class="fine">Email dùng để đăng nhập không thay đổi tại đây.</p><p class="form-status" role="status" aria-live="polite"></p><button class="button" type="submit">Lưu thay đổi</button></form>`,
+  `<div class="profile"><div class="avatar" aria-hidden="true"><span>CL</span></div><dl><div><dt>Họ và tên</dt><dd data-profile="full_name">…</dd></div><div><dt>Tên tài khoản</dt><dd data-profile="username">…</dd></div><div><dt>Email</dt><dd data-profile="email">…</dd></div></dl></div>`,
 );
 accountPages['transactions.html'] = page(
   'Khoản đóng góp',

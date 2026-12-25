@@ -3,7 +3,6 @@ import { $, $$ } from '../lib/dom.js';
 import { lessons } from '../lab/lessons.js';
 import { auth, supabase } from '../lib/supabase.js';
 import { toast } from '../ui/toast.js';
-import { onForm, status } from '../ui/forms.js';
 
 const params = new URLSearchParams(location.search);
 const money = (n) => new Intl.NumberFormat('vi-VN').format(n);
@@ -76,11 +75,7 @@ export async function initAccount() {
   if (params.get('preview') === '1') {
     $('.preview-banner').hidden = false;
     $$('.account-sidebar a').forEach((a) => (a.href += '?preview=1'));
-    const profile = {
-      username: 'hocsinh_mau',
-      full_name: 'Tài khoản mẫu',
-      email: 'mau@example.com',
-    };
+    const profile = { username: 'hocsinh_mau', full_name: 'Tài khoản mẫu', email: 'mau@example.com' };
     $$('[data-profile]').forEach((el) => (el.textContent = profile[el.dataset.profile]));
     transactionRows([]);
     if (page === 'history')
@@ -111,38 +106,14 @@ export async function initAccount() {
         full_name: data?.full_name || user.user_metadata?.full_name || '—',
         email: user.email,
       };
-      const renderProfile = () => {
-        $$('[data-profile]').forEach((el) => (el.textContent = profile[el.dataset.profile]));
-        $('.avatar span').textContent = (profile.full_name || 'CL')
-          .split(' ')
-          .filter(Boolean)
-          .slice(-2)
-          .map((x) => x[0])
-          .join('')
-          .toUpperCase();
-      };
-      renderProfile();
-      const form = $('#profile-edit');
-      if (form && data) {
-        form.hidden = false;
-        form.elements['profile-name'].value = profile.full_name;
-        form.elements['profile-username'].value = profile.username;
-        onForm('#profile-edit', async (fields) => {
-          const full_name = fields.get('profile-name').trim();
-          const username = fields.get('profile-username').trim();
-          if (full_name.length < 2) throw new Error('Họ và tên cần ít nhất 2 ký tự.');
-          const result = await supabase
-            .from('profiles')
-            .update({ full_name, username })
-            .eq('id', user.id)
-            .select('full_name,username')
-            .single();
-          if (result.error) throw result.error;
-          Object.assign(profile, result.data);
-          renderProfile();
-          status(form, 'Đã lưu hồ sơ.');
-        });
-      }
+      $$('[data-profile]').forEach((el) => (el.textContent = profile[el.dataset.profile]));
+      $('.avatar span').textContent = (profile.full_name || 'CL')
+        .split(' ')
+        .filter(Boolean)
+        .slice(-2)
+        .map((x) => x[0])
+        .join('')
+        .toUpperCase();
     }
     if (page === 'transactions') {
       const { data, error } = await supabase
