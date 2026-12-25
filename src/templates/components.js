@@ -17,7 +17,10 @@ const links = [
 ];
 export const nav = (active = '') =>
   `<a class="skip-link" href="#main">Đến nội dung chính</a><header class="site-header"><a class="brand" href="./index.html" aria-label="CoreLab, trang chủ">${img('emblem', '')}<span>CoreLab</span></a><button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-nav"><i></i><i></i></button><nav id="main-nav" aria-label="Điều hướng chính">${links
-    .map(([url, label]) => `<a href="./${url}"${active === url ? ' aria-current="page"' : ''}>${label}</a>`)
+    .map(
+      ([url, label]) =>
+        `<a href="./${url}"${url === 'account.html' ? ' data-account-nav' : ''}${active === url ? ' aria-current="page"' : ''}>${label}</a>`,
+    )
     .join('')}<a class="nav-give" href="./donate.html">Ủng hộ</a></nav></header>`;
 
 export const footer = () =>
