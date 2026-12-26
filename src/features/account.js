@@ -1,7 +1,7 @@
 import { authError } from '../lib/auth-core.js';
 import { $, $$ } from '../lib/dom.js';
 import { lessons } from '../lab/lessons.js';
-import { auth, supabase } from '../lib/supabase.js';
+import { backend } from '../lib/supabase.js';
 import { toast } from '../ui/toast.js';
 
 const params = new URLSearchParams(location.search);
@@ -89,6 +89,7 @@ export async function initAccount() {
     return;
   }
   try {
+    const { auth, supabase } = await backend();
     const user = await auth.user();
     if (!user) {
       location.replace('./login.html?next=' + encodeURIComponent(location.pathname.split('/').pop()));

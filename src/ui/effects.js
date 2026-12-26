@@ -1,10 +1,12 @@
 // One-time entrances. An element is hidden only by this module, and only while it is still below the
 // window, so a page without JavaScript, with reduced motion or already in view is always complete.
 // The movement itself is in the CSS next to each component, under [data-enter].
-const TARGETS = '.lab-index li, .fund-path li, .lid-row li, [data-wipe]';
+import { calm } from '../lib/device.js';
+
+const TARGETS = '.lab-index li, .lid-row li, [data-wipe]';
 
 export function initEffects() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (calm() || !('IntersectionObserver' in window)) return;
   const waiting = [...document.querySelectorAll(TARGETS)].filter(
     (node) => node.getBoundingClientRect().top > innerHeight,
   );

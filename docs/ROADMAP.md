@@ -27,7 +27,7 @@ Follow the [donation runbook](DONATIONS.md). Resume only when the owner asks.
 
 1. Decide on the account and its legal holder, fund-use wording, refund process and the person responsible for reconciliation.
 2. Add logging for signed but unmatched transfers, without donor details, so that problems are visible before the daily check.
-3. Connect Casso, secrets and the private Sheet with donations disabled, then pass the signed-event and database tests.
+3. Connect SePay and set the secrets with donations disabled, then pass the signed-event and database tests.
 4. Make one small real transfer with the owner's approval, and trace it through the receipt, public total and Sheet.
 5. Launch on the owner's approval, with daily reconciliation from the first day.
 

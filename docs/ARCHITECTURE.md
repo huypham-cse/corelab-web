@@ -10,7 +10,7 @@ src/templates/*.mjs --npm run generate--> web/*.html --vite build--> dist/ --> c
                       Supabase: Auth, tables with row-level security, Edge Functions
 ```
 
-Each page is a complete HTML document. There is no client-side router or framework. `src/main.js` runs on all 21 pages and on `404.html`, which GitHub Pages shows for an unknown address, and starts every module; a module returns early when its markup is absent.
+Each page is a complete HTML document. There is no client-side router or framework. `src/main.js` runs on all 21 pages and on `404.html`, which GitHub Pages shows for an unknown address, and starts the modules; a module returns early when its markup is absent. What only some pages need is loaded there: the 3D code, the lab, the checkout, the account pages, and the Supabase client, which every feature reaches through `backend()` in `lib/supabase.js`.
 
 ## Where each feature lives
 
@@ -26,27 +26,27 @@ Each page is a complete HTML document. There is no client-side router or framewo
 | Experiment standard               | `experiment-standard`                                                     | `newton.mjs`                       | None                                                  | None                                           |
 | Sign-in and recovery              | `register`, `login`, `forgot-password`, `reset-password`, `auth-callback` | `auth.mjs`                         | `features/auth.js`, `lib/auth-core.js`                | Supabase Auth                                  |
 | Profile, history, donations       | `account`, `history`, `transactions`                                      | `account.mjs`                      | `features/account.js`                                 | `profiles`, `lab_sessions`, `donation_intents` |
-| Contact                           | `contact`                                                                 | `contact.mjs`                      | `features/contact.js`                                 | `contact_messages`                             |
+| Contact                           | `contact`                                                                 | `contact.mjs`                      | `features/contact.js`, `ui/letter.js`                 | `contact_messages`                             |
 | Fund board                        | `fund`, homepage                                                          | `fund.mjs`, `story.mjs`            | `features/fund.js`                                    | `corelab_fund_total()`                         |
-| Checkout                          | `donate` and three older step URLs                                        | `donate.mjs`                       | `features/live-donations.js`                          | `corelab-donate`, `casso-webhook`              |
+| Checkout                          | `donate` and three older step URLs                                        | `donate.mjs`                       | `features/live-donations.js`                          | `corelab-donate`, `sepay-webhook`              |
 
 `src/templates/pages.mjs` is the registry of public file names. Shared code follows two rules: `lib/` holds helpers and services, and `ui/` holds interface behavior that belongs to no single feature.
 
 ## The 3D kit
 
-| File                           | Holds                                                                                            |
-| ------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `kit/parts.js`                 | Every part of the kit, in centimetres, and the box with its opening, layers and standing pose    |
-| `kit/rigs.js`                  | The six experiments built from those parts. Each takes a state object and has named camera views |
-| `kit/stage.js`                 | Renderer, light, labels and camera framing. Draws only when asked                                |
-| `kit/story.js`                 | Homepage scroll sequence                                                                         |
-| `kit/origin.js`, `kit/room.js` | Scenes of the origin story, and its drawing of a school lab                                      |
-| `kit/stills.js`                | Poses for the still images, rendered by `npm run assets:render`                                  |
-| `kit/reading.js`               | The live measuring board beside the homepage ruler                                               |
-| `kit/carts.js`                 | The two carts of the mission band                                                                |
-| `lab/models.js`                | Physics, with no drawing code                                                                    |
-| `lab/lessons.js`               | Content, controls, tables and checks of each lesson                                              |
-| `lab/lab.js`, `lab/scene.js`   | Workspace, and its 3D view                                                                       |
+| File                           | Holds                                                                                                    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `kit/parts.js`                 | Every part of the kit, in centimetres, and the box with its opening, layers and standing pose            |
+| `kit/rigs.js`                  | The six experiments built from those parts. Each takes a state object and has named camera views         |
+| `kit/stage.js`                 | Renderer, light, labels and camera framing. Draws only when asked, and shadows only when something moved |
+| `kit/story.js`                 | Homepage scroll sequence                                                                                 |
+| `kit/origin.js`, `kit/room.js` | Scenes of the origin story, and its drawing of a school lab                                              |
+| `kit/stills.js`                | Poses for the still images, rendered by `npm run assets:render`                                          |
+| `kit/reading.js`               | The live measuring board beside the homepage ruler                                                       |
+| `kit/carts.js`                 | The two carts of the mission band                                                                        |
+| `lab/models.js`                | Physics, with no drawing code                                                                            |
+| `lab/lessons.js`               | Content, controls, tables and checks of each lesson                                                      |
+| `lab/lab.js`, `lab/scene.js`   | Workspace, and its 3D view                                                                               |
 
 The homepage, origin story, lab and stills use the same parts, so a change to the kit is made once.
 
@@ -76,7 +76,7 @@ The homepage, origin story, lab and stills use the same parts, so a change to th
 
 Row-level security and column grants enforce this in the database. Hiding something in the browser is not access control.
 
-All three Edge Functions set `verify_jwt = false` in `supabase/config.toml` because they check callers themselves: `casso-webhook` by signature, `newton-coach` by user token and origin, `corelab-donate` by origin, with sign-in optional. An origin check limits browsers, not scripts, so quotas and validation still matter.
+All Edge Functions set `verify_jwt = false` in `supabase/config.toml` because they check callers themselves: `sepay-webhook` by signature, `newton-coach` by user token and origin, `corelab-donate` by origin, with sign-in optional. An origin check limits browsers, not scripts, so quotas and validation still matter.
 
 | Function         | Daily limit                  |
 | ---------------- | ---------------------------- |

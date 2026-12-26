@@ -42,7 +42,7 @@ Browser settings live in the root `.env*` files. Vite embeds every `VITE_` value
 
 | Variable                                             | Purpose                                                                                                              |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Public Supabase connection. Falls back to `src/lib/project-config.js`                                                |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Public Supabase connection. Written by `scripts/setup-donations.mjs`                                                 |
 | `VITE_SITE_URL`                                      | Optional site directory for email links. When empty, the current page's directory is used, which is correct on Pages |
 | `VITE_NEWTON_AI`                                     | `true` shows the AI hint button. Unset in this repository                                                            |
 
@@ -52,13 +52,15 @@ Browser settings live in the root `.env*` files. Vite embeds every `VITE_` value
 | `.env.example`                                | Yes    | Reference            |
 | `.env.local`                                  | No     | Your own overrides   |
 
-Server settings are Supabase Edge Function Secrets. [`supabase/.env.example`](../supabase/.env.example) lists the names. Never put a service-role key, Casso key, OpenAI key, SMTP password or bank account in a `VITE_` variable or in Git.
+Server settings are Supabase Edge Function Secrets. [`supabase/.env.example`](../supabase/.env.example) lists the names. Never put a service-role key, SePay key, OpenAI key, SMTP password or bank account in a `VITE_` variable or in Git.
 
 ## Supabase
 
-The hosted project already has the three migrations in `supabase/migrations/`. Do not edit, rename or re-run them. For a new project, apply them in file-name order, enable email sign-in, deploy the three functions with `supabase/config.toml`, and set the environment variables above.
+The site moved to the project `qmcjdkrmwzlkrydpifbl` on 25 December 2026. `node scripts/setup-donations.mjs` sets it up from empty: tables, the two donation functions, their settings, the sign-in addresses below and the public key in `.env`. Nothing was copied from the old project, `tmpxlcfgoxirvrjwakxh`, which the published site uses until this version is published. Do not edit or rename an applied migration.
 
-Auth redirect URLs are full page addresses. Add both pages for every address that hosts the site, under Authentication → URL Configuration:
+To use another project, change `project` in the script, the address in `.env.example` and the webhook address in [the donation runbook](DONATIONS.md).
+
+Auth redirect URLs are full page addresses. Both pages of every address that hosts the site are listed in `supabase/config.toml`, which the script pushes:
 
 ```text
 http://127.0.0.1:5173/auth-callback.html
@@ -69,13 +71,13 @@ https://huypham-cse.github.io/corelab-web/auth-callback.html
 https://huypham-cse.github.io/corelab-web/reset-password.html
 ```
 
-Supabase accepted both published addresses on 24 December 2026, and the Site URL points to the live site. Registration and recovery from the live site still need a test with a real inbox.
+Registration and recovery from the live site still need a test with a real inbox.
 
 `CORELAB_SITE_ORIGINS` is a different setting. It takes origins only, such as `https://huypham-cse.github.io`, with no path or trailing slash.
 
 ### Sending Auth email
 
-Supabase's built-in mail service [delivers only to members of the project's organization](https://supabase.com/docs/guides/auth/auth-smtp), and only two messages an hour. For this reason the owner turned off email confirmation on 24 December 2026: a new account can sign in at once, and nobody has proved that they own its address. Password recovery emails still do not reach students.
+Supabase's built-in mail service [delivers only to members of the project's organization](https://supabase.com/docs/guides/auth/auth-smtp), and only two messages an hour. For this reason the owner turned off email confirmation in the old project on 24 December 2026: a new account could sign in at once, and nobody had proved that they own its address. The new project starts with confirmation on, so students cannot finish registration until the owner turns it off there or connects an email service. Password recovery emails do not reach students either way.
 
 Before inviting students:
 

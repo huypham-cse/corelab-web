@@ -1,5 +1,5 @@
 // Homepage: the kit story, the ruler that can be read, and the paper-to-screen comparison.
-import { canShow3d } from '../lib/device.js';
+import { calm, canShow3d } from '../lib/device.js';
 import { hookeLength } from '../lab/models.js';
 
 const decimals = (value, digits) =>
@@ -12,7 +12,6 @@ function initReading(section) {
   const grown = band.querySelector('.big-delta');
   const nuts = [...section.querySelectorAll('[data-nut]')];
   const out = (name) => section.querySelector(`[data-${name}]`);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let from = 7.45; // centimetres at the left edge
   let across = 1.2; // centimetres visible
   let count = 2;
@@ -31,8 +30,10 @@ function initReading(section) {
         observer.disconnect();
         import('../kit/reading.js')
           .then(({ createReading }) => {
-            live = createReading(board, count);
-            still.hidden = true;
+            const reading = createReading(board, count);
+            live = reading.hang;
+            // The picture stays until the first frame is ready to take its place.
+            reading.ready.then(() => (still.hidden = true));
           })
           .catch(() => {
             /* The pictures stay in use. */
@@ -104,7 +105,7 @@ function initReading(section) {
       count === 2
         ? 'Đây là mốc. Hãy treo thêm.'
         : `Dài thêm ${decimals(extra, 2)} cm so với lúc treo 2 đai ốc. Tính ra mỗi đai ốc kéo thêm khoảng ${decimals((extra * 10) / (count - 2), 1)} mm.`;
-    if (calm.matches) {
+    if (calm()) {
       shown = hookeLength(count);
       place();
     } else if (!frame) {
@@ -128,7 +129,7 @@ function initTrack(track) {
       import('../kit/carts.js')
         .then(({ createCarts }) => {
           carts = createCarts(track.querySelector('.track-stage'));
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (calm()) return;
           // One push when the band comes into view shows that they roll.
           new IntersectionObserver(
             ([seen], once) => {
@@ -153,12 +154,58 @@ function initWipe(figure) {
   });
 }
 
+/** Drawn boxes near the pointer turn into real ones. One slow pass on first sight shows it on phones too. */
+function initLamp(field) {
+  const section = field.closest('.giving');
+  const lamp = field.lastElementChild;
+  let goal = [0.3, 0.7, 0]; // x and y as fractions of the picture, and how far the lamp is open
+  let now = goal;
+  let frame = 0;
+  let tour = 0; // when the pass started, 0 when there is none
+  function tick(time) {
+    if (tour) {
+      const t = Math.min(1, Math.max(0, time - tour) / 3600);
+      goal = [0.05 + t * 0.75, 0.7 - Math.sin(t * Math.PI) * 0.22, t < 1 ? 1 : 0];
+      if (t === 1) tour = 0;
+    }
+    now = now.map((v, i) => (calm() ? goal[i] : v + (goal[i] - v) * 0.13));
+    lamp.style.setProperty('--x', now[0] * 100 + '%');
+    lamp.style.setProperty('--y', now[1] * 100 + '%');
+    lamp.style.setProperty('--r', now[2]);
+    frame = tour || now.some((v, i) => Math.abs(v - goal[i]) > 0.001) ? requestAnimationFrame(tick) : 0;
+  }
+  function move(next) {
+    goal = next;
+    frame ||= requestAnimationFrame(tick);
+  }
+  section.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    tour = 0;
+    const box = field.getBoundingClientRect();
+    move([(event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height, 1]);
+  });
+  section.addEventListener('pointerleave', () => {
+    if (!tour) move([goal[0], goal[1], 0]);
+  });
+  if (calm()) return;
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      tour = performance.now();
+      move(goal);
+    },
+    { threshold: 0.45 },
+  ).observe(field);
+}
+
 export function initHome() {
   const story = document.querySelector('.kit-story');
   if (!story) return;
   initReading(document.querySelector('.reading-band'));
   initWipe(document.querySelector('[data-wipe]'));
   initTrack(document.querySelector('[data-track]'));
+  initLamp(document.querySelector('[data-lamp]'));
   // A phone held sideways is too short for a pinned scene with text, so it reads as a normal page.
   const short = matchMedia('(max-height: 479px)');
   let failed = !canShow3d();

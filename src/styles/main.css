@@ -41,12 +41,9 @@
   --grid: #c3d2e6;
   --line: #d5dfec;
   --sky: #eaf2fb;
-  --sky-deep: #dfeaf7;
   --cream: #fff6e5;
-  --cream-line: #f0c977;
   --brown: #7a4300;
   --leaf: #f1f7ec;
-  --leaf-line: #b7d6a4;
   --green: #17603f;
   --gutter: clamp(1.25rem, 4.6vw, 5.5rem);
   --gap: clamp(1.5rem, 3vw, 3.5rem);
@@ -683,6 +680,46 @@ dialog .actions {
 #main-nav .nav-give:active {
   box-shadow: none;
   transform: translateY(3px);
+}
+/* With JavaScript one line slides from link to link; src/ui/menu.js sets its place. */
+.nav-line {
+  display: none;
+}
+@media (min-width: 1021px) {
+  #main-nav {
+    position: relative;
+  }
+  #main-nav:has(.nav-line) a:not(.nav-give)::after {
+    content: none;
+  }
+  .nav-line {
+    position: absolute;
+    left: 0;
+    top: calc(50% + 0.95rem);
+    display: block;
+    width: 1px;
+    height: 3px;
+    background: var(--orange);
+    transform-origin: left;
+    translate: var(--x, 0) 0;
+    scale: var(--w, 0) 1;
+    opacity: 0;
+    view-transition-name: nav-line;
+  }
+  .nav-line[data-live] {
+    transition:
+      translate 0.5s cubic-bezier(0.3, 1.45, 0.5, 1),
+      scale 0.5s cubic-bezier(0.3, 1.25, 0.5, 1),
+      opacity 0.2s;
+  }
+  .nav-line[data-on] {
+    opacity: 1;
+  }
+}
+::view-transition-group(nav-line) {
+  z-index: 1;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .menu-button {
   display: none;

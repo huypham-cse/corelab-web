@@ -28,6 +28,7 @@ export const images = {
   'luc-huong-tam': render(1000, 700),
   'dinh-luat-hooke': render(1000, 700),
   'class-boxes': render(2400, 1200),
+  'class-boxes-given': render(1720, 860),
   'hook-drawn': render(900, 2000),
   'hook-solid': render(900, 2000),
   'steel-nut': render(260, 240),

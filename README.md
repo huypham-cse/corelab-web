@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173/. The committed `.env` contains only public browser settings, so no configuration is needed. Open pages through Vite; `file://` and Live Server do not process the CSS and modules.
+Open http://127.0.0.1:5173/. The committed `.env` contains only public browser settings. The Supabase key in it is filled in by `node scripts/setup-donations.mjs`. Open pages through Vite; `file://` and Live Server do not process the CSS and modules.
 
 ## What works today
 
@@ -24,7 +24,7 @@ Open http://127.0.0.1:5173/. The committed `.env` contains only public browser s
 | Homepage, origin story, six handbook experiments, Newton lesson, design system | Implemented                                            |
 | Accounts, profile, lab history, contact form                                   | Implemented. Live emails need a test with a real inbox |
 | AI hints in the Newton lesson                                                  | Built, disabled                                        |
-| Donations through VietQR and Casso                                             | Built, disabled                                        |
+| Donations through VietQR and SePay                                             | Built, disabled                                        |
 | Private Google Sheets ledger                                                   | Planned                                                |
 
 [Project status](docs/STATUS.md) has the evidence and known gaps.
@@ -61,7 +61,7 @@ design/          Figma exports and the original page mapping
 | [The origin story](docs/ORIGIN-STORY.md)                | Storyboard, first-visit rules, sources and image rights               |
 | [The six experiments](docs/EXPERIMENTS.md)              | Physics models, assumptions, how a lesson works                       |
 | [Experiment specification](docs/EXPERIMENT-TEMPLATE.md) | Designing, building and reviewing a physics lesson                    |
-| [Donation runbook](docs/DONATIONS.md)                   | Bank account, VietQR, Casso, reconciliation, Sheets                   |
+| [Donation runbook](docs/DONATIONS.md)                   | Bank account, VietQR, SePay, reconciliation, Sheets                   |
 | [Status](docs/STATUS.md)                                | What is implemented, disabled, planned or unverified                  |
 | [Roadmap](docs/ROADMAP.md)                              | The next three workstreams                                            |
 | [Figma mapping](design/IMPLEMENTATION.md)               | Which design frame became which page                                  |

@@ -3,12 +3,12 @@ import { doc, field } from './components.js';
 // Public contact channels, shown first on this page. Each one appears only once it is filled in.
 const channels = {
   email: 'corelab.opc2026@gmail.com',
-  fanpage: '', // full address, for example 'https://www.facebook.com/example'
+  fanpage: 'https://www.facebook.com/profile.php?id=61596326316581',
 };
 const direct = [
   channels.email && `<li><span>Email</span><a href="mailto:${channels.email}">${channels.email}</a></li>`,
   channels.fanpage &&
-    `<li><span>Fanpage</span><a href="${channels.fanpage}" target="_blank" rel="noopener">${channels.fanpage.replace(/^https?:\/\/(www\.)?/, '')}<span class="sr-only"> (mở tab mới)</span></a></li>`,
+    `<li><span>Fanpage</span><a href="${channels.fanpage}" target="_blank" rel="noopener">CoreLab trên Facebook<span class="sr-only"> (mở tab mới)</span></a></li>`,
 ].filter(Boolean);
 
 export const contactPages = {};

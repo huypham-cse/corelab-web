@@ -1,8 +1,41 @@
 // Verified fund total. The only source is corelab_fund_total(), which counts reconciled transfers.
+import { calm } from '../lib/device.js';
+import { backend } from '../lib/supabase.js';
+
 const money = (n) => new Intl.NumberFormat('vi-VN').format(n) + ' ₫';
 const POLL_MS = 15_000;
 
-export function initFund(supabase) {
+/** One slip goes through the four stages: with the scroll beside the list, by itself where it sits above it. */
+function initSlip() {
+  const slip = document.querySelector('.slip');
+  if (!slip || calm()) return;
+  const stages = [...document.querySelectorAll('.fund-path li')];
+  const beside = matchMedia('(min-width: 900px)');
+  const show = (at) => {
+    if (slip.dataset.at === String(at)) return;
+    slip.dataset.at = at;
+    stages.forEach((stage, i) => stage.toggleAttribute('data-done', i < at));
+  };
+  const place = () => {
+    if (!beside.matches) return;
+    show(Math.max(1, stages.filter((stage) => stage.getBoundingClientRect().top < innerHeight * 0.62).length));
+  };
+  addEventListener('scroll', place, { passive: true });
+  addEventListener('resize', place);
+  show(1);
+  place();
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting || beside.matches) return;
+      observer.disconnect();
+      [2, 3, 4].forEach((at, i) => setTimeout(() => !beside.matches && show(at), 900 + i * 1700));
+    },
+    { threshold: 0.7 },
+  ).observe(slip);
+}
+
+export function initFund() {
+  initSlip();
   const root = document.querySelector('[data-fund]');
   if (!root) return;
   const get = (name) => root.querySelector(`[data-fund-${name}]`);
@@ -21,7 +54,7 @@ export function initFund(supabase) {
     const write = (n) => (node.textContent = money(n));
     node.style.setProperty('--digits', money(value).length);
     // Only a real increase while the page is open is animated. The first figure appears as it is.
-    if (from === null || from === value || matchMedia('(prefers-reduced-motion: reduce)').matches) return write(value);
+    if (from === null || from === value || calm()) return write(value);
     const start = performance.now();
     const tick = (now) => {
       const t = Math.min(1, (now - start) / 1200);
@@ -46,8 +79,8 @@ export function initFund(supabase) {
   async function load() {
     let data = null;
     try {
-      const result = supabase && (await supabase.rpc('corelab_fund_total').single());
-      if (result && !result.error) data = result.data;
+      const { supabase } = await backend();
+      ({ data } = await supabase.rpc('corelab_fund_total').single());
     } catch {
       /* Handled below as an unavailable state. */
     }

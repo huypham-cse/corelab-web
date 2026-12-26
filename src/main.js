@@ -1,37 +1,39 @@
-// Entry point for every page. Modules do nothing when their markup is absent; the 3D code loads only where it is used.
+// Entry point for every page. Modules do nothing when their markup is absent. Forms are ready at once;
+// what only one kind of page needs is loaded there.
 import '@fontsource-variable/montserrat';
 import './styles/main.css';
 import './styles/home.css';
 import './styles/lab.css';
 import './styles/pages.css';
-import { supabase } from './lib/supabase.js';
 import { initDesignSystem } from './ui/design-system.js';
 import { initEffects } from './ui/effects.js';
 import { initPasswordToggles, initValidation } from './ui/forms.js';
 import { initMenu } from './ui/menu.js';
 import { initPolicyDialog } from './ui/policy-dialog.js';
-import { initAccount } from './features/account.js';
 import { initAuth } from './features/auth.js';
 import { initContact } from './features/contact.js';
 import { initFund } from './features/fund.js';
 import { initHome } from './features/home.js';
-import { initLabIndex } from './features/lab-index.js';
-import { initLiveDonations } from './features/live-donations.js';
 import { initNewton } from './features/newton.js';
 
 initMenu();
 initValidation();
 initPasswordToggles();
 initAuth();
-initAccount();
 initContact();
 initDesignSystem();
 initPolicyDialog();
 initHome();
-initLabIndex();
 initEffects();
-initFund(supabase);
-initNewton(supabase);
-initLiveDonations(supabase).catch(console.error);
-if (document.querySelector('#lab')) import('./lab/lab.js').then(({ initLab }) => initLab());
-if (document.querySelector('.origin')) import('./features/origin.js').then(({ initOrigin }) => initOrigin());
+initFund();
+initNewton();
+
+const onDemand = {
+  '[data-protected]': () => import('./features/account.js').then((module) => module.initAccount()),
+  '[data-progress]': () => import('./features/lab-index.js').then((module) => module.initLabIndex()),
+  '#live-donation': () => import('./features/live-donations.js').then((module) => module.initLiveDonations()),
+  '#lab': () => import('./lab/lab.js').then((module) => module.initLab()),
+  '.origin': () => import('./features/origin.js').then((module) => module.initOrigin()),
+};
+for (const [selector, load] of Object.entries(onDemand))
+  if (document.querySelector(selector)) load().catch(console.error);

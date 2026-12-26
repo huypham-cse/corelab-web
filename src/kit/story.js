@@ -1,8 +1,9 @@
 // The homepage story: scrolling opens the kit, separates its layers, stands the box up as a measuring
 // board and then builds the six experiments on it. Storyboard: docs/DESIGN.md.
+import { calm } from '../lib/device.js';
 import { kitBox, contactShadow, pending } from './parts.js';
 import { restState, rigFactories } from './rigs.js';
-import { clamp, createStage, dimension, ease, frameView, mixRegion, mixView, reducedMotion } from './stage.js';
+import { clamp, createStage, dimension, ease, frameView, mixRegion, mixView } from './stage.js';
 import { collision, orbit, ramp } from '../lab/models.js';
 
 const span = (t, from, to) => ease(clamp((t - from) / (to - from)));
@@ -118,6 +119,7 @@ export function initKitStory(root) {
       rig.set({ ...restState[id], ...demos[id](0) }, true);
       rig.show(-1, true);
       rig.group.visible = false;
+      stage.warm(rig.group);
       stage.scene.add(rig.group);
       rigs[id] = rig;
     }
@@ -134,8 +136,7 @@ export function initKitStory(root) {
     while (i < offsets.length - 1 && top >= offsets[i + 1]) i++;
     const next = offsets[i + 1] ?? offsets[i] + 1;
     goal = Math.max(0, i + clamp((top - offsets[i]) / (next - offsets[i])));
-    if (reducedMotion.matches)
-      goal = Math.round(Math.min(goal, 4)) + (goal > 4.5 ? Math.max(0, Math.floor(goal - 4.5) + 0.5) : 0);
+    if (calm()) goal = Math.round(Math.min(goal, 4)) + (goal > 4.5 ? Math.max(0, Math.floor(goal - 4.5) + 0.5) : 0);
     stage.request();
   }
   let currentChapter = -1;
@@ -196,7 +197,7 @@ export function initKitStory(root) {
   let rigView = VIEWS[4];
 
   stage.onFrame((dt) => {
-    const still = reducedMotion.matches;
+    const still = calm();
     if (shown < 0 || still) shown = goal;
     else {
       const gap = goal - shown;
@@ -271,7 +272,7 @@ export function initKitStory(root) {
     if (!stop) return;
     scrollTo({
       top: scrollY + root.getBoundingClientRect().top + stop.offsetTop,
-      behavior: reducedMotion.matches ? 'auto' : behavior,
+      behavior: calm() ? 'auto' : behavior,
     });
   }
   rulerLinks.forEach((link, i) =>
@@ -284,7 +285,7 @@ export function initKitStory(root) {
   const textSize = new ResizeObserver(fitTall);
   texts.forEach((text) => textSize.observe(text));
   stage.start();
-  Promise.all(pending).then(() => {
+  Promise.all([stage.ready, ...pending]).then(() => {
     host.dataset.ready = 'true';
     stage.request();
   });

@@ -50,7 +50,10 @@ Every movement copies something the kit does, or answers an action. Nothing loop
 | The live board, the ruler and the needle stretch together | Nut clicked                             | `kit/reading.js`, `features/home.js`  |
 | A hung nut drops onto its hook                            | Click                                   | `.hang`                               |
 | Lid icons are drawn line by line                          | First time in view                      | `.lid-row`                            |
-| Donation path is laid stage by stage                      | First time in view                      | `.fund-path`                          |
+| A specimen slip is scanned, checked and stamped           | Scroll; by itself on phones             | `.slip`, `features/fund.js`           |
+| Drawn boxes round the pointer turn into real ones         | Pointer; one pass when first in view    | `[data-lamp]`, `features/home.js`     |
+| A sent message folds into an envelope and flies off       | Message saved                           | `.letter`, `ui/letter.js`             |
+| One orange line slides along the menu                     | Hover, focus, navigation                | `.nav-line`, `ui/menu.js`             |
 | Experiment cards rise in turn                             | First time in view                      | `.lab-index`                          |
 | Two carts roll, bump and can be pulled                    | First time in view, drag, button        | `kit/carts.js`                        |
 | The opening box turns under the pointer and coasts        | Drag, arrow keys, button                | `kit/origin.js`                       |

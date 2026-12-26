@@ -9,8 +9,8 @@ const account = {
   bin: env('CORELAB_BANK_BIN'),
   account: env('CORELAB_BANK_ACCOUNT'),
   name: env('CORELAB_BANK_NAME'),
-  // Without Casso the code still moves money, and a person confirms each transfer from the bank statement.
-  auto: !!env('CASSO_WEBHOOK_KEY') && !!env('CORELAB_CASSO_BANK_ABBREVIATION'),
+  // Without SePay the code still moves money, and a person confirms each transfer from the bank statement.
+  auto: !!env('SEPAY_WEBHOOK_KEY'),
 };
 const enabled =
   env('CORELAB_DONATIONS_ENABLED') === 'true' &&
@@ -20,7 +20,9 @@ const enabled =
 // Until the account is set and donations are enabled, donations wait and the checkout shows a trial code.
 const bank = enabled ? account : null;
 const url = env('SUPABASE_URL');
-const admin = createClient(url, env('SUPABASE_SERVICE_ROLE_KEY'));
+// Supabase retires the service_role key in 2027; projects with the new keys have SUPABASE_SECRET_KEYS.
+const secret = JSON.parse(env('SUPABASE_SECRET_KEYS') || '{}').default || env('SUPABASE_SERVICE_ROLE_KEY');
+const admin = createClient(url, secret);
 const fields = 'id,code,amount,paid_at';
 
 Deno.serve(async (req) => {
