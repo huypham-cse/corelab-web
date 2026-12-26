@@ -1,3 +1,6 @@
+import { calm } from '../lib/device.js';
+import { backend } from '../lib/supabase.js';
+
 export function measure(force, mass) {
   if (!Number.isInteger(force) || force < 0 || force > 12 || !Number.isInteger(mass) || mass < 1 || mass > 6)
     throw new RangeError('Thông số ngoài phạm vi.');
@@ -24,7 +27,7 @@ export function compareRuns(runs, prediction) {
   return 'Khi lực không đổi, tăng khối lượng làm giảm gia tốc. Hãy thử tăng đúng gấp đôi và so sánh.';
 }
 
-export function initNewton(supabase) {
+export function initNewton() {
   const lab = document.querySelector('#newton-lab');
   if (!lab) return;
   const get = (id) => document.getElementById(id);
@@ -68,13 +71,12 @@ export function initNewton(supabase) {
       'Gia tốc ' + display(run.acceleration) + ' m/s² · Quãng đường sau 2 giây ' + display(run.distance) + ' m.';
     coach.textContent = compareRuns(runs, prediction.value);
     exportButton.disabled = false;
-    aiButton.hidden = !supabase || import.meta.env.VITE_NEWTON_AI !== 'true';
+    aiButton.hidden = import.meta.env.VITE_NEWTON_AI !== 'true';
     const end = (run.distance / 24) * (cart.parentElement.clientWidth - cart.offsetWidth);
     animation?.cancel();
     // With reduced motion the cart still moves to its end position, without the two-second travel.
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     animation = cart.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + end + 'px)' }], {
-      duration: reduced ? 0 : 2000,
+      duration: calm() ? 0 : 2000,
       easing: 'ease-in',
       fill: 'forwards',
     });
@@ -108,6 +110,7 @@ export function initNewton(supabase) {
   aiButton.addEventListener('click', async () => {
     const observed = runs.at(-1);
     if (!observed) return;
+    const { supabase } = await backend();
     const {
       data: { session },
     } = await supabase.auth.getSession();

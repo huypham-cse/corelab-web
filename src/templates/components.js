@@ -5,6 +5,14 @@ export const img = (name, alt = '', cls = '', extra = '') => {
   const { size, type = 'webp' } = images[name];
   return `<img src="./assets/web/${name}.${type}" width="${size[0]}" height="${size[1]}" alt="${alt}"${cls ? ` class="${cls}"` : ''} ${extra}>`;
 };
+// The two files that every page needs, asked for before the stylesheet names them.
+const fonts = ['vietnamese', 'latin']
+  .map(
+    (set) =>
+      `<link rel="preload" as="font" type="font/woff2" crossorigin href="../node_modules/@fontsource-variable/montserrat/files/montserrat-${set}-wght-normal.woff2">`,
+  )
+  .join('');
+
 export const description =
   'CoreLab là bộ kit và phòng thí nghiệm ảo giúp học sinh lớp 10 tự lắp, tự đo sáu thí nghiệm cơ học.';
 
@@ -69,7 +77,7 @@ export const doc = (
   body = '',
   { head = '', foot = true, header = nav(active), about = descriptions[title] || description } = {},
 ) =>
-  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2c7d"><meta name="description" content="${about}"><meta property="og:type" content="website"><meta property="og:site_name" content="CoreLab"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:image" content="${site}assets/web/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hộp kit thí nghiệm Vật lí 10 của CoreLab"><meta name="twitter:card" content="summary_large_image"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/web/favicon.png">${head}<script>document.documentElement.classList.add('js')</script></head><body ${body}>${header}<main id="main">${content}</main>${foot ? footer() : ''}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog" aria-labelledby="policy-title"><button class="dialog-close" type="button" aria-label="Đóng">×</button><h2 id="policy-title"></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;
+  `<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2c7d"><meta name="description" content="${about}"><meta property="og:type" content="website"><meta property="og:site_name" content="CoreLab"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:image" content="${site}assets/web/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hộp kit thí nghiệm Vật lí 10 của CoreLab"><meta name="twitter:card" content="summary_large_image"><style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><title>${title} | CoreLab</title><link rel="icon" type="image/png" href="./assets/web/favicon.png">${fonts}${head}<script>document.documentElement.classList.add('js')</script></head><body ${body}>${header}<main id="main">${content}</main>${foot ? footer() : ''}<div class="toast" role="status" aria-live="polite" hidden></div><dialog id="policy-dialog" aria-labelledby="policy-title"><button class="dialog-close" type="button" aria-label="Đóng">×</button><h2 id="policy-title"></h2><p></p></dialog><script type="module" src="../src/main.js"></script></body></html>`;
 
 // Line icons redrawn from the lid of the box.
 const icon = (body) =>

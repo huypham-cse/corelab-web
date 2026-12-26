@@ -121,10 +121,10 @@ const mission = `
 const giving = `
 <section class="giving" aria-labelledby="giving-title">
  <h2 id="giving-title">Góp một hộp <br>cho một lớp học.</h2>
- <p class="giving-key">Hộp nét vẽ còn đang chờ người góp.</p>
+ <p class="giving-key">Hộp nét vẽ còn đang chờ người góp. <span>Rê chuột qua để xem khi hộp đã thành thật.</span></p>
  <div class="giving-card"><div class="giving-total" data-fund><p>Đã xác nhận với ngân hàng tới lúc này</p><p class="money" data-fund-total>…</p><p data-fund-note role="status">Đang tải số liệu quỹ</p></div>
  <p class="actions"><a class="button button-warm" href="./donate.html">Ủng hộ bộ kit</a><a class="text-link" href="./fund.html">Xem quỹ được ghi nhận thế nào</a></p></div>
- ${img('class-boxes', '', 'giving-field', 'loading="lazy"')}
+ <div class="giving-field" data-lamp>${img('class-boxes', '', '', 'loading="lazy"')}${img('class-boxes-given', '', '', 'loading="lazy"')}</div>
 </section>`;
 
 storyPages['index.html'] = doc(

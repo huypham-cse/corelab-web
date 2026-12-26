@@ -5,16 +5,6 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { setText } from '../lib/subscript.js';
 import { whenTextureLoads } from './parts.js';
 
-export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-export function webglAvailable() {
-  try {
-    const context = document.createElement('canvas').getContext('webgl2');
-    context?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(context);
-  } catch {
-    return false;
-  }
-}
 export const ease = (t) => t * t * (3 - 2 * t);
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -22,7 +12,10 @@ export function createStage(host, { span = 34, fov = 26 } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   const compact = matchMedia('(max-width: 760px)').matches;
   renderer.setPixelRatio(Math.min(devicePixelRatio, compact ? 1.75 : 2));
+  // Reading the error log of every shader makes the browser wait for the graphics card.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false; // See draw().
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -67,12 +60,15 @@ export function createStage(host, { span = 34, fov = 26 } = {}) {
   let last = 0;
   let visible = true;
   let dirty = true;
+  let compiled; // undefined, false while the materials are prepared, then true
+  let firstFrame;
+  const ready = new Promise((resolve) => (firstFrame = resolve));
 
+  const v = new THREE.Vector3();
   function place() {
-    const v = new THREE.Vector3();
     for (const label of labels) {
       const shown = label.when ? label.when() : true;
-      label.element.dataset.on = String(shown);
+      if (shown !== label.shown) label.element.dataset.on = String((label.shown = shown));
       if (!shown) continue;
       const point = label.at();
       v.set(point[0], point[1], point[2]).project(camera);
@@ -80,7 +76,8 @@ export function createStage(host, { span = 34, fov = 26 } = {}) {
       const y = ((1 - v.y) / 2) * size.height;
       const [dx, dy] = label.offset || [0, -34];
       // Keep the whole label on screen, and draw the leader from wherever it ends up.
-      const half = label.element.offsetWidth / 2;
+      label.width ||= label.element.offsetWidth; // Measured once: reading it on every frame forces a layout.
+      const half = label.width / 2;
       const lx = clamp(x + dx, half + 6, size.width - half - 6);
       const ly = clamp(y + dy, 16, size.height - 16);
       label.element.style.transform = `translate(${lx}px, ${ly}px) translate(-50%, -50%)`;
@@ -89,7 +86,23 @@ export function createStage(host, { span = 34, fov = 26 } = {}) {
       label.leader.style.transform = `translate(${lx}px, ${ly}px) rotate(${Math.atan2(y - ly, x - lx)}rad)`;
     }
   }
+  // Turning the camera does not move a shadow, so the shadow map is drawn again only when something in it moved.
+  let cast = [];
+  function shadowsMoved() {
+    const now = key.position.toArray();
+    scene.updateMatrixWorld();
+    scene.traverseVisible((node) => {
+      if (!node.isMesh || !node.castShadow) return;
+      const { geometry, instanceMatrix, material, matrixWorld } = node;
+      now.push(node.id, geometry.id, geometry.attributes.position.version, geometry.drawRange.count);
+      now.push(instanceMatrix?.version, material.clippingPlanes?.[0]?.constant, ...matrixWorld.elements);
+    });
+    const moved = now.length !== cast.length || now.some((value, i) => value !== cast[i]);
+    cast = now;
+    return moved;
+  }
   function draw() {
+    renderer.shadowMap.needsUpdate = shadowsMoved();
     renderer.render(scene, camera);
     place();
   }
@@ -99,7 +112,19 @@ export function createStage(host, { span = 34, fov = 26 } = {}) {
     last = now;
     let active = false;
     for (const update of updaters) if (update(dt, now)) active = true;
+    if (compiled === false) return;
+    if (!compiled) {
+      compiled = false;
+      // The graphics card prepares the materials in the background; the page stays free meanwhile.
+      const start = () => {
+        compiled = true;
+        request();
+      };
+      renderer.compileAsync(scene, camera).then(start, start);
+      return;
+    }
     draw();
+    firstFrame();
     dirty = false;
     if (active) request();
   }
@@ -107,12 +132,14 @@ export function createStage(host, { span = 34, fov = 26 } = {}) {
     dirty = true;
     if (!frame && visible) frame = requestAnimationFrame(tick);
   }
+  const forgetWidths = () => labels.forEach((label) => (label.width = 0));
   const resize = () => {
     const width = host.clientWidth;
     const height = host.clientHeight;
     if (!width || !height) return;
     size.width = width;
     size.height = height;
+    forgetWidths();
     renderer.setSize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -130,8 +157,15 @@ export function createStage(host, { span = 34, fov = 26 } = {}) {
   });
   observer.observe(host);
   whenTextureLoads(request);
+  document.fonts.ready.then(() => {
+    forgetWidths();
+    request();
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    cast = [];
+    request();
+  });
   const stage = {
-    THREE,
     scene,
     camera,
     renderer,
@@ -139,6 +173,14 @@ export function createStage(host, { span = 34, fov = 26 } = {}) {
     key,
     request,
     draw,
+    /** Resolves after the first frame. */
+    ready,
+    /** Prepares the materials of an object that comes into view later, so that its first frame does not stall. */
+    warm(object, planes = []) {
+      renderer.clippingPlanes = planes; // Part of the shader, so they must be known now.
+      renderer.compile(object, camera, scene);
+      renderer.clippingPlanes = [];
+    },
     onResize: null,
     /** Register a per-frame function. Return true while it still needs frames. */
     onFrame: (update) => {

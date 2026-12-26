@@ -1,6 +1,7 @@
 // The measuring board beside the big ruler on the homepage, live. The camera looks up at the hook.
 import { hookeRig } from './rigs.js';
-import { createStage, frameView, reducedMotion } from './stage.js';
+import { calm } from '../lib/device.js';
+import { createStage, frameView } from './stage.js';
 
 export const READING = { dir: [-13, -4, 27], at: [-1.2, 8.1, 0], w: 14, h: 12.6 };
 
@@ -13,8 +14,11 @@ export function createReading(host, n) {
   stage.onResize = () => frameView(stage, READING, { rw: 1, rh: 1 });
   stage.start();
   stage.onFrame((dt) => rig.animate(dt));
-  return (count) => {
-    rig.set({ n: count }, reducedMotion.matches);
-    stage.request();
+  return {
+    ready: stage.ready,
+    hang(count) {
+      rig.set({ n: count }, calm());
+      stage.request();
+    },
   };
 }

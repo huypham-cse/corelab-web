@@ -156,7 +156,7 @@
 }
 .fund-path {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: 2.5rem var(--gap);
   padding: var(--band) var(--gutter);
 }
@@ -165,14 +165,19 @@
 }
 .fund-path ol {
   counter-reset: path;
+  padding-top: 0.6rem;
 }
 .fund-path li {
   position: relative;
   display: grid;
-  grid-template-columns: 9.5rem 1fr;
-  gap: 0.3rem 1.5rem;
-  padding: 0 0 2.2rem 4rem;
+  align-content: start;
+  gap: 0.3rem;
+  min-height: 12.5rem;
+  padding: 0 0 2.6rem 4rem;
   counter-increment: path;
+}
+.fund-path li:last-child {
+  min-height: 9rem;
 }
 .fund-path li::before {
   content: counter(path);
@@ -184,11 +189,19 @@
   place-content: center;
   width: 2.5rem;
   height: 2.5rem;
+  border: 3px solid var(--orange);
   border-radius: 50%;
-  background: var(--orange);
-  color: #fff;
+  background: #fff;
+  color: #a84400;
   font-size: 1.3rem;
   font-weight: 800;
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+.fund-path li[data-done]::before {
+  background: var(--orange);
+  color: #fff;
 }
 .fund-path li:not(:last-child)::after {
   content: '';
@@ -198,31 +211,176 @@
   bottom: 0;
   border-left: 2px dashed var(--grid);
 }
-/* The path is laid stage by stage: number, text, then the line to the next stage. */
-.fund-path li[data-enter] > *,
-.fund-path li[data-enter]::before,
-.fund-path li[data-enter]::after {
-  transition:
-    opacity 0.4s calc(var(--order, 0) * 0.25s),
-    scale 0.45s calc(var(--order, 0) * 0.25s) cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-.fund-path li[data-enter]::after {
-  transform-origin: top;
-  transition-timing-function: linear;
-  transition-delay: calc(var(--order, 0) * 0.25s + 0.2s);
-}
-.fund-path li[data-enter='wait'] > * {
-  opacity: 0;
-}
-.fund-path li[data-enter='wait']::before {
-  scale: 0;
-}
-.fund-path li[data-enter='wait']::after {
-  scale: 1 0;
-}
 .fund-path li b {
   color: var(--navy);
-  font-size: 1.15rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+/* A specimen slip, pinned beside the stages. `data-at` is the stage that it has reached. */
+.slip-side {
+  position: sticky;
+  top: calc(var(--header) + 2rem);
+  align-self: start;
+}
+.slip {
+  position: relative;
+  width: min(100%, 25rem);
+  margin: 3.4rem 0 1rem;
+  padding: 1.9rem 1.7rem 1.5rem;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow:
+    var(--lift),
+    0 0 0 1px var(--line);
+  rotate: -1.6deg;
+  transform-origin: 50% 0;
+}
+.slip::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -0.7rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9a78 0 12%, #e2502a 34%, var(--red) 70%);
+  box-shadow: 0.2rem 0.45rem 0.4rem -0.1rem rgb(11 44 125 / 0.4);
+}
+.slip h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--navy);
+}
+.slip h3 span {
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.slip-top {
+  display: grid;
+  grid-template-columns: 1fr 8rem;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.slip dt {
+  color: var(--ink-2);
+  font-size: 0.82rem;
+}
+.slip dd {
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.slip dl > div + div {
+  margin-top: 0.7rem;
+}
+.slip dd.sum {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.slip-qr {
+  position: relative;
+  align-self: start;
+  overflow: hidden;
+  aspect-ratio: 1;
+  color: var(--navy);
+}
+.slip-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.slip-qr i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--orange);
+  box-shadow: 0 0 14px 4px rgb(232 117 26 / 0.45);
+  opacity: 0;
+}
+.slip[data-at='2'] .slip-qr i {
+  animation: scan 1.5s ease-in-out 2 alternate;
+}
+@keyframes scan {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 7.8rem;
+  }
+}
+.slip-checks {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--grid);
+  font-weight: 600;
+}
+.slip-checks p {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.slip-checks svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 2.5;
+}
+.slip-checks path {
+  stroke: #2d8a4a;
+  stroke-width: 3.4;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.35s calc(var(--i) * 0.28s);
+}
+.slip:is([data-at='3'], [data-at='4']) .slip-checks path {
+  stroke-dashoffset: 0;
+}
+.slip-stamp {
+  position: absolute;
+  right: -1.6rem;
+  bottom: 1.1rem;
+  padding: 0.45rem 0.9rem;
+  border: 4px solid var(--red);
+  border-radius: 8px;
+  color: var(--red);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  rotate: -11deg;
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+.slip[data-at='4'] .slip-stamp {
+  opacity: 1;
+  animation: stamp 0.42s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+.slip[data-at='4'] {
+  animation: jolt 0.5s 0.36s;
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    scale: 2.3;
+  }
+}
+@keyframes jolt {
+  25% {
+    rotate: 0.4deg;
+  }
+  60% {
+    rotate: -2.3deg;
+  }
 }
 .fund-open {
   display: grid;
@@ -465,7 +623,9 @@
 
 /* Contact */
 .contact {
+  position: relative;
   display: grid;
+  overflow: clip;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   gap: 3rem var(--gap);
   padding: clamp(3rem, 6vw, 6rem) var(--gutter) var(--band);
@@ -481,7 +641,7 @@
 }
 .contact-direct li {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-columns: clamp(5rem, 22vw, 5.6rem) minmax(0, 1fr);
   align-items: center;
   font-weight: 600;
 }
@@ -533,6 +693,62 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ff9a78 0 12%, #e2502a 34%, var(--red) 70%);
   box-shadow: 0.2rem 0.45rem 0.4rem -0.1rem rgb(11 44 125 / 0.4);
+}
+/* The sent sheet, folded in three. */
+.letter {
+  position: absolute;
+  z-index: 3;
+  perspective: 1800px;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 16px rgb(11 44 125 / 0.28));
+}
+.letter-part {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(var(--third) + 0.5px);
+  transform-style: preserve-3d;
+}
+.letter-front,
+.letter-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #fff;
+}
+.letter-back {
+  transform: rotateX(180deg);
+  background: linear-gradient(rgb(11 44 125 / 0.05), transparent), #fbfcfe;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.letter-cover {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: var(--third);
+  width: 100%;
+  height: var(--third);
+  opacity: 0;
+  box-shadow:
+    0 0 0 1px var(--grid),
+    0 24px 40px -18px rgb(11 44 125 / 0.45);
+}
+.letter-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.letter-cover i {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 2.6rem;
+  height: 2.6rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9a78 0 12%, #e2502a 34%, var(--red) 70%);
 }
 .form-status {
   font-weight: 600;
@@ -947,6 +1163,24 @@ main > .ds:last-child {
 }
 
 @media (max-width: 899px) {
+  .slip-side {
+    position: static;
+  }
+  .slip-top {
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 28vw, 8rem);
+  }
+  .slip-top dd:not(.sum) {
+    font-size: clamp(0.8rem, 3.9vw, 1.05rem);
+  }
+  .slip-stamp {
+    right: 0.4rem;
+    bottom: -2rem;
+    background: #fff;
+  }
+  .fund-path li,
+  .fund-path li:last-child {
+    min-height: 0;
+  }
   .plain-head,
   .fund-path,
   .fund-open,
@@ -1020,9 +1254,6 @@ main > .ds:last-child {
   }
   .donate-progress li {
     font-size: 0.82rem;
-  }
-  .fund-path li {
-    grid-template-columns: 1fr;
   }
   .profile {
     grid-template-columns: 1fr;

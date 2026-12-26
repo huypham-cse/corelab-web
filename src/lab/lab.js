@@ -2,7 +2,8 @@
 import { diagram } from './diagrams.js';
 import { done, lessonById, lessons, number, STEPS } from './lessons.js';
 import { LOOPS } from './models.js';
-import { auth, supabase } from '../lib/supabase.js';
+import { calm } from '../lib/device.js';
+import { backend } from '../lib/supabase.js';
 import { setText, subHtml, subSvg } from '../lib/subscript.js';
 import { toast } from '../ui/toast.js';
 
@@ -21,7 +22,6 @@ const el = (tag, props = {}, ...children) => {
 };
 const button = (label, onclick, props = {}) =>
   el('button', { type: 'button', class: 'button', onclick, html: label, ...props });
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const stacked = matchMedia('(max-width: 899px)');
 const read = (key) => {
   try {
@@ -94,7 +94,7 @@ export async function initLab() {
     if (flat) sketch.innerHTML = diagram(lesson.id, state, scene && { length: scene.rig.length?.() });
   };
   function show(instant = false) {
-    scene?.set(state, instant || reduced.matches);
+    scene?.set(state, instant || calm());
     drawSketch();
   }
   function change(patch, { rerender = true, instant = false } = {}) {
@@ -149,7 +149,7 @@ export async function initLab() {
     const current = rail.children[step];
     rail.scrollTo({
       left: current.offsetLeft - rail.clientWidth / 2 + current.offsetWidth / 2,
-      behavior: reduced.matches ? 'auto' : 'smooth',
+      behavior: calm() ? 'auto' : 'smooth',
     });
   }
   function go(next, focus = true) {
@@ -186,7 +186,7 @@ export async function initLab() {
     if (focus) {
       reveal(heading);
       panel.scrollTop = 0;
-      if (!reduced.matches)
+      if (!calm())
         panel.animate({ opacity: [0, 1], translate: ['1.2rem 0', '0 0'] }, { duration: 280, easing: 'ease-out' });
     } else if (active) panel.querySelector(`[data-key="${active}"]`)?.focus({ preventScroll: true });
   }
@@ -525,7 +525,7 @@ export async function initLab() {
       go(4);
       filmFrame(0);
     };
-    if (reduced.matches) return finish();
+    if (calm()) return finish();
     const slow = 2.4; // Shown slower than real time, as slow-motion video would be.
     const started = performance.now();
     cancelAnimationFrame(playing);
@@ -1114,6 +1114,7 @@ export async function initLab() {
     const target = event.currentTarget;
     target.disabled = true;
     try {
+      const { auth, supabase } = await backend();
       const user = await auth.user();
       if (!user) {
         toast('Phiếu đang được lưu trên trình duyệt này. Đăng nhập để lưu vào tài khoản.', {

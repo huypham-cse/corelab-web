@@ -1,5 +1,6 @@
 import { authError } from '../lib/auth-core.js';
 import { $, $$ } from '../lib/dom.js';
+import { backend } from '../lib/supabase.js';
 
 export function status(form, text, error = false) {
   const el = $('.form-status', form);
@@ -59,6 +60,7 @@ export function initValidation() {
 export function onForm(selector, handler) {
   const form = $(selector);
   if (!form) return;
+  backend().catch(() => {}); // Loads while the visitor types. A failure is reported on submit.
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (form.dataset.busy || !validate(form)) return;

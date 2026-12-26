@@ -50,8 +50,8 @@ function wires(geometry, material, radius) {
   }
   return mesh;
 }
-/** A field of drawn boxes, one per class still waiting, and the one real kit. */
-function classBoxes({ scene, key }) {
+/** A field of drawn boxes, one per class still waiting, and the one real kit. `given` shows them all real. */
+function classBoxes({ scene, key }, given) {
   scene.fog = new THREE.Fog('#eaf2fb', 120, 330);
   const line = ink('#4f7fc6');
   const paper = ink('#f3f8fe', { polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
@@ -62,6 +62,15 @@ function classBoxes({ scene, key }) {
   for (let row = 0; row < 7; row++)
     for (let column = -8; column < 7; column++) {
       if (row === 0 && (column === 0 || column === 1)) continue;
+      const [x, z] = [column * 46 + 10, 2 - row * 44];
+      if (given) {
+        const real = kitBox();
+        real.root.position.set(x, 0, z);
+        const under = contactShadow(30, 20, 0.35);
+        under.position.set(x, 0.02, z);
+        scene.add(real.root, under);
+        continue;
+      }
       const drawn = new THREE.Group();
       for (const [shape, x, z] of shapes) {
         const part = new THREE.Group();
@@ -69,7 +78,7 @@ function classBoxes({ scene, key }) {
         part.position.set(x, 2.5, z);
         drawn.add(part);
       }
-      drawn.position.set(column * 46 + 10, 0, 2 - row * 44);
+      drawn.position.set(x, 0, z);
       scene.add(drawn);
     }
   const kit = kitBox();
@@ -113,7 +122,8 @@ function steelNut({ scene }) {
   return { dir: [0, 0, 20], at: [0, 0, 0], w: 1.75, h: 1.6 };
 }
 const scenes = {
-  'class-boxes': classBoxes,
+  'class-boxes': (stage) => classBoxes(stage, false),
+  'class-boxes-given': (stage) => classBoxes(stage, true),
   'hook-drawn': (stage) => fundHook(stage, false),
   'hook-solid': (stage) => fundHook(stage, true),
   'steel-nut': steelNut,
@@ -130,9 +140,9 @@ export async function renderStill(name, [width, height]) {
   let view;
   if (scenes[name]) {
     view = scenes[name](stage);
-    region = name === 'class-boxes' ? { cy: 0.6, rw: 1, rh: 1 } : { rw: 0.95, rh: 0.95 };
+    region = name.startsWith('class-boxes') ? { cy: 0.6, rw: 1, rh: 1 } : { rw: 0.95, rh: 0.95 };
     // Cut-outs have no floor to throw a shadow on.
-    if (name !== 'class-boxes')
+    if (!name.startsWith('class-boxes'))
       stage.scene.traverse((node) => node.material?.isShadowMaterial && (node.visible = false));
   } else if (name.startsWith('reading-')) {
     const rig = rigFactories['dinh-luat-hooke']();

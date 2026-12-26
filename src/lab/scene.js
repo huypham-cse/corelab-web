@@ -1,8 +1,9 @@
 // 3D view of one experiment: orbit camera, view presets, labels and direct dragging of parts.
+import { calm, webglAvailable } from '../lib/device.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { pending, THREE } from '../kit/parts.js';
 import { restState, rigFactories } from '../kit/rigs.js';
-import { createStage, frameView, reducedMotion, webglAvailable } from '../kit/stage.js';
+import { createStage, frameView } from '../kit/stage.js';
 
 export async function createLabScene(host, id, { initial, onGrip }) {
   if (!webglAvailable()) return null;
@@ -17,7 +18,7 @@ export async function createLabScene(host, id, { initial, onGrip }) {
   const { camera, renderer } = stage;
   const controls = new OrbitControls(camera, renderer.domElement);
   Object.assign(controls, {
-    enableDamping: !reducedMotion.matches,
+    enableDamping: !calm(),
     dampingFactor: 0.12,
     enablePan: false,
     maxPolarAngle: 1.54,
@@ -75,7 +76,7 @@ export async function createLabScene(host, id, { initial, onGrip }) {
     flight = aim(name);
     controls.minDistance = 0;
     controls.maxDistance = Infinity;
-    if (instant || reducedMotion.matches) land();
+    if (instant || calm()) land();
     host
       .closest('#lab')
       ?.querySelectorAll('[data-view]')
@@ -167,7 +168,7 @@ export async function createLabScene(host, id, { initial, onGrip }) {
   });
   stage.start();
   view('angle', true);
-  await Promise.race([Promise.all(pending), new Promise((resolve) => setTimeout(resolve, 6000))]);
+  await Promise.race([Promise.all([stage.ready, ...pending]), new Promise((resolve) => setTimeout(resolve, 6000))]);
   host.dataset.ready = 'true';
   return {
     rig,
@@ -181,7 +182,7 @@ export async function createLabScene(host, id, { initial, onGrip }) {
     },
     assemble(to, instant = false) {
       shownStage = to;
-      rig.show(to, instant || reducedMotion.matches);
+      rig.show(to, instant || calm());
       stage.request();
     },
   };

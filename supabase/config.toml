@@ -1,9 +1,20 @@
 project_id = "corelab-web"
 
+[auth]
+site_url = "https://huypham-cse.github.io/corelab-web/"
+additional_redirect_urls = [
+  "http://127.0.0.1:5173/auth-callback.html",
+  "http://127.0.0.1:5173/reset-password.html",
+  "http://localhost:5173/auth-callback.html",
+  "http://localhost:5173/reset-password.html",
+  "https://huypham-cse.github.io/corelab-web/auth-callback.html",
+  "https://huypham-cse.github.io/corelab-web/reset-password.html",
+]
+
 [functions.corelab-donate]
 verify_jwt = false
 
-[functions.casso-webhook]
+[functions.sepay-webhook]
 verify_jwt = false
 
 [functions.newton-coach]

@@ -1,7 +1,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.120.1';
 
 const env = (key: string) => Deno.env.get(key) ?? '';
-const admin = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
+// Supabase retires the service_role key in 2027; projects with the new keys have SUPABASE_SECRET_KEYS.
+const secret = JSON.parse(env('SUPABASE_SECRET_KEYS') || '{}').default || env('SUPABASE_SERVICE_ROLE_KEY');
+const admin = createClient(env('SUPABASE_URL'), secret);
 const allowed = env('CORELAB_SITE_ORIGINS')
   .split(',')
   .map((value) => value.trim());

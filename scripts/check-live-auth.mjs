@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import { createClient } from '@supabase/supabase-js';
-import { projectConfig } from '../src/lib/project-config.js';
 import { loadEnv } from 'vite';
 
 const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), 'VITE_');
 const config = {
-  url: process.env.VITE_SUPABASE_URL || env.VITE_SUPABASE_URL || projectConfig.url,
-  key: process.env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || projectConfig.publishableKey,
+  url: process.env.VITE_SUPABASE_URL || env.VITE_SUPABASE_URL,
+  key: process.env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY,
 };
 
 // Read-only smoke checks. Does not create accounts or send email.

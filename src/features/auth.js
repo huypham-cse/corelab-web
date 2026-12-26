@@ -1,6 +1,6 @@
 import { authError, safeNext } from '../lib/auth-core.js';
 import { $, $$ } from '../lib/dom.js';
-import { auth } from '../lib/supabase.js';
+import { backend } from '../lib/supabase.js';
 import { onForm, status } from '../ui/forms.js';
 import { toast } from '../ui/toast.js';
 
@@ -11,6 +11,7 @@ const deadResetLink =
 
 function initAuthForms() {
   onForm('#register-form', async (data, form) => {
+    const { auth } = await backend();
     const result = await auth.register({
       fullName: data.get('full-name'),
       username: data.get('username'),
@@ -29,6 +30,7 @@ function initAuthForms() {
     const resend = $('#resend-confirmation');
     resend.hidden = true;
     try {
+      const { auth } = await backend();
       await auth.login(data.get('email'), data.get('password'));
     } catch (error) {
       resend.hidden = error?.code !== 'email_not_confirmed';
@@ -42,6 +44,7 @@ function initAuthForms() {
     button.disabled = true;
     status(form, 'Đang gửi…');
     try {
+      const { auth } = await backend();
       await auth.resendConfirmation(form.elements.email.value);
       status(form, 'Đã gửi lại email xác nhận. Kiểm tra cả mục thư rác.');
     } catch (error) {
@@ -51,10 +54,12 @@ function initAuthForms() {
     }
   });
   onForm('#forgot-form', async (data, form) => {
+    const { auth } = await backend();
     await auth.reset(data.get('email'));
     status(form, 'Nếu email đã được đăng ký, bạn sẽ nhận được liên kết khôi phục. Kiểm tra cả mục thư rác.');
   });
   onForm('#reset-form', async (data, form) => {
+    const { auth } = await backend();
     if (!(await auth.user())) throw new Error(deadResetLink);
     await auth.updatePassword(data.get('password'), data.get('confirm-password'));
     await auth.logout();
@@ -68,6 +73,7 @@ async function checkResetLink() {
   const form = $('#reset-form');
   if (!form) return;
   try {
+    const { auth } = await backend();
     if (!(await auth.user())) status(form, deadResetLink, true);
   } catch (error) {
     status(form, authError(error), true);
@@ -82,6 +88,7 @@ async function callback() {
     return;
   }
   try {
+    const { auth } = await backend();
     const user = await auth.user();
     // Supabase adds a code only after it has confirmed the email. The session itself
     // opens only in the browser that registered, so elsewhere the student signs in.
@@ -109,6 +116,7 @@ function initSignOut() {
       }
       button.disabled = true;
       try {
+        const { auth } = await backend();
         await auth.logout();
         location.assign('./login.html');
       } catch (e) {

@@ -1,10 +1,9 @@
 // Behaviour of story.html. Everything here is an addition: without it the page is a readable article.
 import { hookeLength } from '../lab/models.js';
 import { $, $$ } from '../lib/dom.js';
-import { canShow3d } from '../lib/device.js';
+import { calm, canShow3d } from '../lib/device.js';
 import { finishIntro } from '../lib/intro.js';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const number = (value, digits) =>
   value.toLocaleString('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -27,7 +26,7 @@ function createBand(start, paint) {
     paint(band);
   }
   function wake() {
-    if (calm.matches) {
+    if (calm()) {
       band.length = hookeLength(band.n) + band.pull;
       speed = 0;
       paint(band);
@@ -111,7 +110,7 @@ function initSpin(slot, view) {
   });
   const release = (event) => {
     if (!last) return;
-    const paused = calm.matches || event.timeStamp - last.timeStamp > 80;
+    const paused = calm() || event.timeStamp - last.timeStamp > 80;
     last = null;
     delete slot.dataset.held;
     view.world.spin(0, 0, false, ...(paused ? [0, 0] : speed.map((v) => clamp(v, -7, 7))));
@@ -128,7 +127,7 @@ function initSpin(slot, view) {
   });
   button.addEventListener('click', () => {
     slot.dataset.turned = '';
-    if (calm.matches) view.world?.spin(Math.PI / 2, 0, false);
+    if (calm()) view.world?.spin(Math.PI / 2, 0, false);
     else view.world?.spin(0, 0, false, 4.1);
   });
 }
@@ -146,7 +145,7 @@ function initNumbers(root) {
   $$('[data-watch]', root).forEach((node) => seen.observe(node));
   const counter = $('[data-count]', root);
   const total = Number(counter.dataset.count);
-  if (calm.matches) return;
+  if (calm()) return;
   new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
@@ -198,10 +197,10 @@ export function initOrigin() {
     }
     if (i === tops.length - 1) finishIntro();
   }
-  const covers = (section) => {
-    const box = section.getBoundingClientRect();
-    return box.top <= innerHeight / 2 && box.bottom > innerHeight / 2;
-  };
+  // Set where they are read: on the root, each change would restyle the whole article.
+  const stageHost = $('.o-stage', root);
+  const paper = $('.o-open [data-slot]', root);
+  let shownNight;
   function scroll() {
     progress();
     const middle = innerHeight / 2;
@@ -213,13 +212,13 @@ export function initOrigin() {
       const travel = box.height - innerHeight;
       let q = travel > 4 ? clamp(-box.top / travel) * (beats - 1) : 0;
       const beat = Math.round(q);
-      if (calm.matches && name !== 'end') q = beat;
-      if (calm.matches && name === 'end') q = beats - 1;
+      if (calm() && name !== 'end') q = beat;
+      if (calm() && name === 'end') q = beats - 1;
       if (parts.length > 1) for (const [node, on] of parts) node.toggleAttribute('data-on', on.includes(beat));
       things.forEach((node) => node.toggleAttribute('data-on', Number(node.dataset.thing) === beat));
       if (name === 'room') night = 1 - clamp((q - 1.15) / 0.6);
       if (name === 'room' && q < 1.5 && box.top < 60 && box.bottom > middle) tone = 'night';
-      if (covers(section)) {
+      if (box.top <= middle && box.bottom > middle) {
         if (view.scene !== name) {
           view.scene = name;
           if (name === 'open') opening.paint();
@@ -227,8 +226,8 @@ export function initOrigin() {
         view.world?.show(name, slot, q);
       } else if (view.scene === name) view.world?.show(name, slot, q);
     }
-    root.style.setProperty('--night', String(night));
-    page.dataset.tone = tone;
+    if (night !== shownNight) stageHost.style.setProperty('--night', (shownNight = night));
+    if (page.dataset.tone !== tone) page.dataset.tone = tone;
   }
   addEventListener('scroll', scroll, { passive: true });
   new ResizeObserver(scroll).observe(root);
@@ -239,7 +238,7 @@ export function initOrigin() {
     if (root.hasAttribute('data-still')) return;
     event.preventDefault();
     const { section } = scenes[0];
-    scrollTo({ top: section.offsetHeight - innerHeight, behavior: calm.matches ? 'auto' : 'smooth' });
+    scrollTo({ top: section.offsetHeight - innerHeight, behavior: calm() ? 'auto' : 'smooth' });
   });
 
   // Leaving for any page of the site counts as having seen the introduction.
@@ -258,8 +257,8 @@ export function initOrigin() {
       started = true;
       import('../kit/origin.js')
         .then(async ({ createOriginStage }) => {
-          const world = createOriginStage($('.o-stage', root), {
-            onTurn: (turn) => root.style.setProperty('--turn', turn.toFixed(3)),
+          const world = createOriginStage(stageHost, {
+            onTurn: (turn) => paper.style.setProperty('--turn', turn.toFixed(3)),
           });
           view.world = world;
           // Draw the first scene unseen, then let it replace the drawing it lines up with.
@@ -283,7 +282,7 @@ export function initOrigin() {
   }
   // The printed figure starts to lift off the page by itself, a moment after it has been read.
   function rise(world) {
-    if (calm.matches || scrollY > innerHeight / 2) return world.setLift(1);
+    if (calm() || scrollY > innerHeight / 2) return world.setLift(1);
     const start = performance.now() + 700;
     const step = (now) => {
       const t = clamp((now - start) / 2200);

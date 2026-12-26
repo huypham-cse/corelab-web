@@ -878,8 +878,27 @@
   position: absolute;
   z-index: -1;
   inset: auto 0 0;
+}
+.giving-field img {
+  display: block;
   width: 100%;
   height: auto;
+}
+/* The same field with every box given, seen only round the pointer. */
+.giving-field img + img {
+  --r: 0;
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(
+    ellipse calc(var(--r) * 30vw + 0.1px) calc(var(--r) * 19vw + 0.1px) at var(--x, 0) var(--y, 0),
+    #000 62%,
+    transparent
+  );
+}
+@media (hover: none) {
+  .giving-key span {
+    display: none;
+  }
 }
 .giving-key {
   margin-top: 1rem;
@@ -979,11 +998,12 @@
   }
   /* The field runs on under the card, and keeps the real box in view. */
   .giving-field {
-    position: static;
-    width: calc(100% + 2 * var(--gutter));
-    max-width: none;
+    position: relative;
     height: clamp(17rem, 62vw, 28rem);
     margin: 1rem calc(var(--gutter) * -1) 0;
+  }
+  .giving-field img {
+    height: 100%;
     object-fit: cover;
     object-position: 86% 100%;
   }
@@ -1053,6 +1073,10 @@
   offset-path: inset(0 round 10px);
   offset-rotate: 0deg;
   animation: journey-round 4s linear infinite;
+}
+/* Out of sight it stands still, so scrolling has every frame to itself. */
+.chapter:is([data-state='past'], [data-state='next']) .journey::before {
+  animation-play-state: paused;
 }
 .journey span {
   position: relative;

@@ -1,9 +1,10 @@
 // The three 3D scenes of story.html, drawn on one canvas that stays behind the page. Each scene is a
 // function of its scroll position, and is framed inside the rectangle its page section reserves for it.
+import { calm } from '../lib/device.js';
 import { contactShadow, kitBox, pending, THREE } from './parts.js';
 import { hookeRig } from './rigs.js';
 import { roomDrawing } from './room.js';
-import { clamp, createStage, dimension, ease, frameView, mixView, reducedMotion } from './stage.js';
+import { clamp, createStage, dimension, ease, frameView, mixView } from './stage.js';
 
 const span = (t, from, to) => ease(clamp((t - from) / (to - from)));
 const FOV = 26;
@@ -162,7 +163,7 @@ export function createOriginStage(host, { onTurn = () => {} } = {}) {
     if (!scene || !slot) return false;
     const from = at[scene] ?? goal;
     const gap = goal - from;
-    const settled = reducedMotion.matches || Math.abs(gap) < 0.001;
+    const settled = calm() || Math.abs(gap) < 0.001;
     at[scene] = settled ? goal : from + gap * (1 - Math.exp(-dt * 8));
     const kitOn = scene === 'room' || scene === 'end';
     if (hooke) hooke.group.visible = !kitOn;
@@ -191,11 +192,13 @@ export function createOriginStage(host, { onTurn = () => {} } = {}) {
   return {
     stage,
     /** Resolves when the textures requested so far have loaded. */
-    ready: () => Promise.all(pending),
+    ready: () => Promise.all([stage.ready, ...pending]),
     /** Builds the box ahead of time, so that scrolling to it does not stall. */
     prepare: () => {
       kitScene();
       kit.root.visible = room.group.visible = false;
+      stage.warm(kit.root, [rise]);
+      stage.warm(room.group);
     },
     show(name, element, position) {
       scene = name;

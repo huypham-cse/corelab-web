@@ -30,6 +30,20 @@
     </style>
     <title>Ủng hộ bộ kit | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="../node_modules/@fontsource-variable/montserrat/files/montserrat-vietnamese-wght-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"
+    />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -184,6 +198,7 @@
               ><button class="button" type="button" id="live-payment-check">Tôi đã chuyển, kiểm tra giúp</button
               ><button class="button button-quiet" type="button" id="live-payment-new">Tạo khoản khác</button>
             </div>
+            <p id="live-payment-result" role="status"></p>
           </section>
         </div>
       </section>
