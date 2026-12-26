@@ -24,6 +24,20 @@
     <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <title>Bộ kit thí nghiệm Vật lí 10 | CoreLab</title>
     <link rel="icon" type="image/png" href="./assets/web/favicon.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="./assets/montserrat-vietnamese-wght-normal-k7S-YeeD.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="./assets/montserrat-latin-wght-normal-l_AIctKy.woff2"
+    />
     <script>
       (function (l, k, s) {
         try {
@@ -44,8 +58,8 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script type="module" crossorigin src="./assets/main-BdxQpEDY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-Dop-kyRs.css">
+    <script type="module" crossorigin src="./assets/main-C7-ylmIc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-FnV_xIO3.css">
   </head>
   <body class="home">
     <a class="skip-link" href="#main">Đến nội dung chính</a>
@@ -795,7 +809,9 @@
       </section>
       <section class="giving" aria-labelledby="giving-title">
         <h2 id="giving-title">Góp một hộp <br />cho một lớp học.</h2>
-        <p class="giving-key">Hộp nét vẽ còn đang chờ người góp.</p>
+        <p class="giving-key">
+          Hộp nét vẽ còn đang chờ người góp. <span>Rê chuột qua để xem khi hộp đã thành thật.</span>
+        </p>
         <div class="giving-card">
           <div class="giving-total" data-fund>
             <p>Đã xác nhận với ngân hàng tới lúc này</p>
@@ -807,14 +823,15 @@
             ><a class="text-link" href="./fund.html">Xem quỹ được ghi nhận thế nào</a>
           </p>
         </div>
-        <img
-          src="./assets/web/class-boxes.webp"
-          width="2400"
-          height="1200"
-          alt=""
-          class="giving-field"
-          loading="lazy"
-        />
+        <div class="giving-field" data-lamp>
+          <img src="./assets/web/class-boxes.webp" width="2400" height="1200" alt="" loading="lazy" /><img
+            src="./assets/web/class-boxes-given.webp"
+            width="1720"
+            height="860"
+            alt=""
+            loading="lazy"
+          />
+        </div>
       </section>
     </main>
     <footer class="site-footer">

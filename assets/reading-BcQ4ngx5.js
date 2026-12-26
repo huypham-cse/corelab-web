@@ -1,1 +1,0 @@
-import{t as e}from"./rigs-BOeNHpw2.js";import{a as t,c as n,n as r}from"./stage-dgFpCGT-.js";var i={dir:[-13,-4,27],at:[-1.2,8.1,0],w:14,h:12.6};function a(a,o){let s=r(a),c=e();return c.set({n:o},!0),c.show(99,!0),s.scene.add(c.group),s.onResize=()=>t(s,i,{rw:1,rh:1}),s.start(),s.onFrame(e=>c.animate(e)),e=>{c.set({n:e},n.matches),s.request()}}export{a as createReading};
