@@ -1,6 +1,6 @@
 import { doc, field, img } from './components.js';
 
-const presets = [50000, 100000, 200000, 500000];
+const presets = [10000, 20000, 50000, 100000];
 const vnd = (n) => new Intl.NumberFormat('vi-VN').format(n);
 const page = `
 <section class="give" id="live-donation" data-state="checking">
